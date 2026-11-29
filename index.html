@@ -3049,8 +3049,19 @@ body.on-eval .eval-fab{
 @media (min-width:900px){
   body.on-eval .eval-fab{display:none;}
   body.on-eval .app > #evaluasiListPage{max-width:none;margin-left:0;margin-right:0;}
-  body.on-eval #evaluasiListPage .eval-top,
   body.on-eval #evaluasiListPage .eval-scroll{padding-right:444px;}
+  /* Filter Semua/Benar/Salah/Belum: pindah ke kolom kanan, sejajar skor Total & tepat di atas Daftar Soal */
+  body.on-eval #evaluasiListPage .eval-top{
+    display:grid;grid-template-columns:minmax(0,1fr) 420px;column-gap:12px;align-items:center;
+    padding-right:12px;
+  }
+  body.on-eval #evaluasiListPage .eval-top #evalListTitle{grid-column:1;grid-row:1;}
+  body.on-eval #evaluasiListPage .eval-top #evalListScoreSummary{grid-column:1;grid-row:2;}
+  body.on-eval #evaluasiListPage .eval-top .eval-filter{
+    grid-column:2;grid-row:2;margin-top:5px;padding-bottom:0;gap:4px;overflow:visible;flex-wrap:nowrap;
+  }
+  body.on-eval #evaluasiListPage .eval-top .eval-chip{flex:1 1 auto;min-width:0;justify-content:center;gap:5px;padding:5px 6px;font-size:12px;}
+  body.on-eval #evaluasiListPage .eval-top .eval-chip b{padding:1px 6px;}
   body.on-eval #evalSidebar{
     right:12px !important;top:var(--ev-top,130px);bottom:12px;height:auto;width:420px;transition:none;
     border-radius:18px;z-index:60;box-shadow:0 14px 30px -18px rgba(13,71,161,.5);border:1px solid #E6ECF8;
@@ -6863,7 +6874,7 @@ function refreshPencapaian(){
 // ========== QUIZ LIST ==========
 const quizMeta=[
   {id:1,name:'Paket 1',icon:'icon_menu_latihan'},{id:2,name:'Paket 2',icon:'icon_menu_latihan'},
-  {id:3,name:'Paket 3',icon:'icon_menu_latihan'},{id:4,name:'Paket 4',icon:'icon_menu_latihan'},{id:5,name:'Paket 5',icon:'icon_menu_latihan'},{id:6,name:'Paket 6',icon:'icon_menu_latihan',tag:'TIU Terbaru'},{id:7,name:'Paket 7',icon:'icon_menu_latihan',tag:'Terbaru'}
+  {id:3,name:'Paket 3',icon:'icon_menu_latihan'},{id:4,name:'Paket 4',icon:'icon_menu_latihan'},{id:5,name:'Paket 5',icon:'icon_menu_latihan'},{id:6,name:'Paket 6',icon:'icon_menu_latihan',tag:'TIU Terbaru'},{id:7,name:'Paket 7',icon:'icon_menu_latihan',tag:'TIU Terbaru'}
 ];
 function getLatihanView(){try{return localStorage.getItem('latihanView')==='kategori'?'kategori':'paket';}catch(e){return 'paket';}}
 function setLatihanView(v){playSound('menu');try{localStorage.setItem('latihanView',v);}catch(e){}refreshQuizList();}
