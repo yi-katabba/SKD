@@ -336,6 +336,7 @@ body{
 
 /* ========== AKUN PAGE ========== */
 .akun-wrap{padding:16px;}
+.pf-col{display:contents;}
 .akun-hero{
   background:linear-gradient(135deg,#0D47A1,#1976D2);
   border-radius:20px;padding:28px 20px;text-align:center;
@@ -2859,10 +2860,20 @@ input:checked+.slider:before{transform:translateX(22px);}
   #pencapaianPage .pc-top{margin-bottom:6px;}
 
   /* Profil: hero lebar penuh + dua kolom */
-  #akunPage .akun-wrap{column-count:2;column-gap:24px;}
-  #akunPage .akun-wrap > *{break-inside:avoid;}
-  #akunPage .akun-wrap > .pf-hero{column-span:all;margin-bottom:16px;}
+  #akunPage .akun-wrap{
+    display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);column-gap:24px;align-items:start;
+  }
+  #akunPage .akun-wrap > .pf-hero{grid-column:1 / -1;margin-bottom:18px;padding:28px 24px 22px;}
+  #akunPage .akun-wrap > .pf-hero .pf-avatar{width:80px;height:80px;font-size:34px;}
+  #akunPage .akun-wrap > .pf-hero .pf-name{font-size:24px;}
+  #akunPage .pf-rankbar{margin:16px 6px 8px;}
+  #akunPage .pf-col{display:flex;flex-direction:column;min-width:0;}
+  #akunPage .pf-col > :last-child{margin-bottom:0;}
   #akunPage .pf-grid{grid-template-columns:repeat(3,1fr) !important;}
+  #akunPage .pf-tile{padding:18px 8px 16px;}
+  #akunPage .pf-card,#akunPage .apk-card{margin-bottom:16px;}
+  /* tombol kembali tidak diperlukan di tampilan PC (navigasi sudah ada di bar atas) */
+  #akunPage > div > div[style*="position:fixed"] .btn-back{display:none !important;}
 }
 </style>
 </head>
@@ -3145,6 +3156,7 @@ input:checked+.slider:before{transform:translateX(22px);}
         <div class="pf-ranknote" id="pfRankNote"></div>
       </div>
 
+      <div class="pf-col pf-col-l">
       <div class="pf-card pf-streak">
         <div class="pf-streak-top">
           <div class="pf-streak-main"><span class="pf-flame" id="pfFlame">🔥</span><span><b id="pfStreak">0</b> hari beruntun</span></div>
@@ -3174,7 +3186,9 @@ input:checked+.slider:before{transform:translateX(22px);}
         <div class="pf-ach-bar"><div class="pf-ach-fill" id="pfAchFill"></div></div>
         <div class="pf-ach-icons" id="pfAchIcons"></div>
       </div>
+      </div>
 
+      <div class="pf-col pf-col-r">
       <div class="apk-card">
         <div class="apk-top">
           <div class="apk-ic"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16"><path d="M11 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM5 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z"/><path d="M8 14a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/></svg></div>
@@ -3198,6 +3212,7 @@ input:checked+.slider:before{transform:translateX(22px);}
 
       <button class="btn-logout" onclick="playSound('back');showLogoutModal()"><span data-icon="icon_akun_logout"></span> Logout dari User Ini</button>
       <button id="btnKeluarApp" class="btn-logout" style="display:none;background:var(--gray-light);color:var(--dark);margin-top:10px;" onclick="playSound('back');showExitAppModal()">🚪 Keluar dari Aplikasi</button>
+      </div>
     </div>
     
   </div>
