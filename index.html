@@ -3024,6 +3024,43 @@ input:checked+.slider:before{transform:translateX(22px);}
   #quizPage .quiz-nav2 button{padding:12px 10px !important;font-size:15px;}
   #quizPage .quiz-nav2 .btn-daftar-soal{display:none !important;}
 }
+
+/* =====================================================================
+   EVALUASI JAWABAN — Daftar Soal (gaya sama dengan halaman Latihan)
+   PC: panel permanen di kanan (10 kolom) | Mobile: drawer dari kanan (5 kolom)
+   ===================================================================== */
+.grid-soal.benar{background:linear-gradient(135deg,#00796B,#4DB6AC);color:#fff;border-color:transparent;}
+.grid-soal.salah{background:linear-gradient(135deg,#C62828,#EF5350);color:#fff;border-color:transparent;}
+.grid-soal.belum{background:#fff;color:#E65100;border:1.5px solid #FFE0B2;box-shadow:none;}
+.grid-soal.benar::after,.grid-soal.salah::after{background:rgba(255,255,255,.75);}
+.grid-soal.dim{opacity:.28;}
+.grid-soal.cur{box-shadow:0 0 0 3px rgba(21,101,192,.45);}
+.eval-fab{display:none;}
+body.on-eval .eval-fab{
+  display:flex;align-items:center;gap:8px;position:fixed;z-index:300;
+  right:max(16px,calc(50% - 215px + 16px));
+  bottom:calc(78px + env(safe-area-inset-bottom));
+  background:linear-gradient(135deg,#1565C0,#1976D2);color:#fff;border:2px solid rgba(255,255,255,.35);
+  border-radius:50px;padding:11px 18px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;
+  box-shadow:0 6px 18px rgba(21,101,192,.45);
+}
+.eval-fab:active{transform:scale(.96);}
+@media (min-width:900px){
+  body.on-eval .eval-fab{display:none;}
+  body.on-eval .app > #evaluasiListPage{max-width:none;margin-left:0;margin-right:0;}
+  body.on-eval #evaluasiListPage .eval-top,
+  body.on-eval #evaluasiListPage .eval-scroll{padding-right:444px;}
+  body.on-eval #evalSidebar{
+    right:12px !important;top:var(--ev-top,130px);bottom:12px;height:auto;width:420px;transition:none;
+    border-radius:18px;z-index:60;box-shadow:0 14px 30px -18px rgba(13,71,161,.5);border:1px solid #E6ECF8;
+  }
+  body.on-eval #evalSidebar .close-sidebar{display:none;}
+  body.on-eval #evalSidebar .sidebar-header{padding:14px 18px;}
+  body.on-eval #evalSidebar .soal-grid{grid-template-columns:repeat(10,1fr);gap:6px;padding:12px;}
+  body.on-eval #evalSidebar .grid-soal{border-radius:9px;font-size:12px;}
+  body.on-eval #evalSidebar .grid-soal::after{width:10px;bottom:3px;}
+  body.on-eval #evalOverlay{display:none !important;}
+}
 </style>
 </head>
 <body>
@@ -4219,6 +4256,28 @@ input:checked+.slider:before{transform:translateX(22px);}
 </div>
 <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
 
+<!-- =========== DAFTAR SOAL — EVALUASI =========== -->
+<button type="button" class="eval-fab" id="evalFab" onclick="toggleEvalSidebar()"><span data-icon="icon_daftar_soal"></span> Daftar Soal</button>
+<div class="sidebar" id="evalSidebar">
+  <div class="sidebar-header">
+    <h3><span data-icon="icon_daftar_soal" class="ic-sm"></span> Daftar Soal</h3>
+    <button class="close-sidebar" onclick="toggleEvalSidebar()">×</button>
+  </div>
+  <div style="display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden;">
+    <div class="soal-grid" id="evalGrid" style="flex:1;min-height:0;overflow-y:auto;align-content:flex-start;"></div>
+    <div style="flex-shrink:0;padding:10px 14px;border-top:1px solid var(--border);font-size:11px;color:var(--gray);">
+      <p style="font-weight:700;color:var(--dark);margin-bottom:5px;">Legend:</p>
+      <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:5px;">
+        <span style="background:#00897B;color:#fff;padding:2px 8px;border-radius:10px;font-size:11px;">Benar</span>
+        <span style="background:#C62828;color:#fff;padding:2px 8px;border-radius:10px;font-size:11px;">Salah</span>
+        <span style="background:#fff;color:#E65100;border:1px solid #FFE0B2;padding:2px 8px;border-radius:10px;font-size:11px;">Belum</span>
+      </div>
+      <p>Garis bawah nomor: 🟣 TWK | 🟠 TIU | 🟢 TKP</p>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="evalOverlay" onclick="toggleEvalSidebar()"></div>
+
 <!-- =========== NOTIF PANEL =========== -->
 <div class="notif-panel" id="notifPanel">
   <div class="notif-panel-header">
@@ -5292,6 +5351,8 @@ function _showPage(pageId){
 
   // Mode PC: Daftar Soal tampil permanen di kanan halaman soal
   document.body.classList.toggle('on-quiz', pageId==='quizPage');
+  document.body.classList.toggle('on-eval', pageId==='evaluasiListPage');
+  if(pageId!=='evaluasiListPage'){try{toggleEvalSidebar(false);}catch(e){}}
   if(pageId==='quizPage'){setTimeout(function(){try{syncQuizPanel_();}catch(e){}},0);setTimeout(function(){try{syncQuizPanel_();}catch(e){}},300);}
   // Kelola sidebar toggle
   if(PAGES_WITH_SIDEBAR.includes(pageId)) showSidebarToggle();
@@ -5338,6 +5399,8 @@ function goTo(pageId){
 function navigateBack_(){
   const sb=document.getElementById('sidebar');
   if(sb&&sb.classList.contains('open')){toggleSidebar();return 'handled';}
+  const esb=document.getElementById('evalSidebar');
+  if(esb&&esb.classList.contains('open')){toggleEvalSidebar(false);return 'handled';}
   let mc=false;
   document.querySelectorAll('.modal-backdrop.show').forEach(m=>{m.classList.remove('show');mc=true;});
   if(mc)return 'handled';
@@ -6993,6 +7056,7 @@ function showEvaluasiFromList(setId,kat){
   else document.getElementById('evalListScoreSummary').innerHTML=`<div class="score-summary-row"><span class="score-pill twk"><span class="ic-inline">${IMAGES.icon_twkm}</span> ${sTWK}/${mTWK}</span><span class="score-pill tiu"><span class="ic-inline">${IMAGES.icon_tium}</span> ${sTIU}/${mTIU}</span><span class="score-pill tkp"><span class="ic-inline">${IMAGES.icon_tkpm}</span> ${sTKP}/${mTKP}</span><span class="score-pill total">✅ Total ${sTot}/${mTot}</span></div>`;
   let html='<h3 style="color:var(--blue);margin-bottom:12px;font-size:15px;">📝 Evaluasi Jawaban & Pembahasan</h3>';
   const cnt={benar:0,salah:0,belum:0};
+  evalGridData=[];
   evalBmSrc.l=eq;
   for(let i=0;i<eq.length;i++){
     const n=i+1,q=eq[i],cat=q.kategori?{name:q.kategori}:getCat(n),pb=q.pembahasan||'';
@@ -7001,7 +7065,7 @@ function showEvaluasiFromList(setId,kat){
     if(q.isTKP){const uS=(savedScores[i]!==undefined&&savedScores[i]!==null)?savedScores[i]:null;if(uS!==null){const idx=q.optionScores.findIndex(s=>s===uS);userIdx=idx>=0?idx:null;const mS=Math.max(...q.optionScores);stCls=uS===mS?'benar':'salah';stIcon=uS===mS?'✅':'❌';}}
     else{const uA=(savedAnswers[i]!==undefined&&savedAnswers[i]!==null)?savedAnswers[i]:null;if(uA!==null){userIdx=uA;stCls=uA===q.answer?'benar':'salah';stIcon=uA===q.answer?'✅':'❌';}}
     let stLabel=stCls==='benar'?'<span style="color:#00897B;font-weight:700;font-size:12px;">✅ BENAR</span>':stCls==='salah'?'<span style="color:#C62828;font-weight:700;font-size:12px;">❌ SALAH</span>':'<span style="color:#F57C00;font-weight:700;font-size:12px;">⏳ BELUM</span>';
-    cnt[stCls]++;html+=`<div class="evaluasi-item ${stCls}" data-st="${stCls}"><div class="eval-head"><div class="soal-teks">${stIcon} Soal ${n} [${cat.name}] — ${stLabel}</div>${evalBmBtn('l',i)}</div><div class="soal-isi">${formatSoal(q.question)}</div>${renderEvalOptions(q,userIdx)}${pb?`<div class="pembahasan-box"><strong>💡 Pembahasan</strong>${formatSoal(pb)}</div>`:''}</div>`;
+    cnt[stCls]++;evalGridData[i]={st:stCls,kat:String(cat.name).toLowerCase()};html+=`<div class="evaluasi-item ${stCls}" data-st="${stCls}" data-n="${i}"><div class="eval-head"><div class="soal-teks">${stIcon} Soal ${n} [${cat.name}] — ${stLabel}</div>${evalBmBtn('l',i)}</div><div class="soal-isi">${formatSoal(q.question)}</div>${renderEvalOptions(q,userIdx)}${pb?`<div class="pembahasan-box"><strong>💡 Pembahasan</strong>${formatSoal(pb)}</div>`:''}</div>`;
   }
   html+='<div class="eval-empty" id="evalEmpty">Tidak ada soal pada filter ini.</div>';
   document.getElementById('evalListContent').innerHTML=html;
@@ -7009,13 +7073,76 @@ function showEvaluasiFromList(setId,kat){
   document.getElementById('evalFilter').innerHTML=chip('all','Semua',eq.length)+chip('benar','Benar',cnt.benar)+chip('salah','Salah',cnt.salah)+chip('belum','Belum',cnt.belum);
   goTo('evaluasiListPage');
   document.getElementById('evalListContent').scrollTop=0;
+  renderEvalGrid_();
+  setTimeout(syncEvalPanel_,0);setTimeout(syncEvalPanel_,300);
 }
+
+// ========== DAFTAR SOAL — HALAMAN EVALUASI ==========
+let evalGridData=[];
+function evalPanelPermanen_(){try{return window.matchMedia('(min-width:900px)').matches&&document.body.classList.contains('on-eval');}catch(e){return false;}}
+function syncEvalPanel_(){
+  if(!evalPanelPermanen_())return;
+  try{
+    const top=document.querySelector('#evaluasiListPage .eval-top').getBoundingClientRect().bottom;
+    document.documentElement.style.setProperty('--ev-top',Math.round(top+12)+'px');
+  }catch(e){}
+}
+window.addEventListener('resize',function(){syncEvalPanel_();});
+function toggleEvalSidebar(force){
+  if(evalPanelPermanen_())return; // PC: panel selalu terlihat
+  const sb=document.getElementById('evalSidebar'),ov=document.getElementById('evalOverlay');
+  if(!sb||!ov)return;
+  const open=typeof force==='boolean'?force:!sb.classList.contains('open');
+  sb.classList.toggle('open',open);ov.classList.toggle('show',open);
+}
+function renderEvalGrid_(){
+  const grid=document.getElementById('evalGrid');if(!grid)return;
+  grid.innerHTML=evalGridData.map((d,i)=>`<div class="grid-soal ${d.st} ${d.kat}" data-n="${i}" onclick="goToEvalSoal(${i})">${i+1}</div>`).join('');
+  applyEvalGridFilter_();
+  updateEvalSpy_();
+  syncEvalPanel_();
+}
+function applyEvalGridFilter_(){
+  const a=document.querySelector('#evalFilter .eval-chip.active'),f=a?a.dataset.f:'all';
+  document.querySelectorAll('#evalGrid .grid-soal').forEach(c=>c.classList.toggle('dim',f!=='all'&&!c.classList.contains(f)));
+}
+function goToEvalSoal(i){
+  playSound('select');
+  const a=document.querySelector('#evalFilter .eval-chip.active');
+  const it=document.querySelector('#evalListContent .evaluasi-item[data-n="'+i+'"]');
+  if(it&&it.style.display==='none'&&a&&a.dataset.f!=='all')setEvalFilter('all'); // nomor yang diredupkan -> tampilkan semua
+  toggleEvalSidebar(false);
+  setTimeout(function(){
+    const wrap=document.getElementById('evalListContent'),el=wrap.querySelector('.evaluasi-item[data-n="'+i+'"]');
+    if(!el)return;
+    const y=el.getBoundingClientRect().top-wrap.getBoundingClientRect().top+wrap.scrollTop-6;
+    wrap.scrollTo({top:Math.max(0,y),behavior:Math.abs(y-wrap.scrollTop)>1500?'auto':'smooth'});
+  },60);
+}
+// Tandai nomor yang sedang terlihat di daftar (scroll-spy)
+let _evalSpyRaf=0;
+function updateEvalSpy_(){
+  const wrap=document.getElementById('evalListContent');if(!wrap)return;
+  const wt=wrap.getBoundingClientRect().top;let cur=-1;
+  const items=wrap.querySelectorAll('.evaluasi-item');
+  for(const el of items){
+    if(el.style.display==='none')continue;
+    const r=el.getBoundingClientRect();
+    if(r.bottom-wt>40){cur=+el.dataset.n;break;}
+  }
+  document.querySelectorAll('#evalGrid .grid-soal').forEach(c=>c.classList.toggle('cur',+c.dataset.n===cur));
+}
+document.addEventListener('DOMContentLoaded',function(){
+  const w=document.getElementById('evalListContent');
+  if(w)w.addEventListener('scroll',function(){if(_evalSpyRaf)return;_evalSpyRaf=requestAnimationFrame(function(){_evalSpyRaf=0;updateEvalSpy_();});},{passive:true});
+});
 function setEvalFilter(f){
   const wrap=document.getElementById('evalListContent');let shown=0;
   wrap.querySelectorAll('.evaluasi-item').forEach(el=>{const ok=f==='all'||el.dataset.st===f;el.style.display=ok?'':'none';if(ok)shown++;});
   const em=document.getElementById('evalEmpty');if(em)em.style.display=shown?'none':'block';
   document.querySelectorAll('#evalFilter .eval-chip').forEach(c=>c.classList.toggle('active',c.dataset.f===f));
   wrap.scrollTop=0;
+  applyEvalGridFilter_();updateEvalSpy_();
 }
 
 function escHtmlStat(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
