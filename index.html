@@ -1543,6 +1543,19 @@ input:checked+.slider:before{transform:translateX(22px);}
   box-shadow:0 8px 18px -14px rgba(21,101,192,.55);
 }
 #quizCepatSubPage .qcs-group + .qcs-row{margin-top:0;}
+#quizCepatSubPage .qcs-grp{margin-top:12px;}
+#quizCepatSubPage .qcs-ghead{
+  display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;
+  background:#fff;border:1px solid #E6ECF8;border-left:5px solid var(--ac);border-radius:18px;
+  box-shadow:0 8px 18px -14px rgba(21,101,192,.55);
+}
+#quizCepatSubPage .qcs-gtxt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
+#quizCepatSubPage .qcs-gtxt b{font-size:calc(15px * var(--fs-scale-umum));font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--ac);}
+#quizCepatSubPage .qcs-gtxt small{font-size:calc(11.5px * var(--fs-scale-umum));font-weight:600;color:#64748b;}
+#quizCepatSubPage .qcs-chev{font-size:26px;font-weight:800;line-height:1;color:var(--ac);transition:transform .2s;}
+#quizCepatSubPage .qcs-grp.open .qcs-chev{transform:rotate(90deg);}
+#quizCepatSubPage .qcs-gbody{display:none;}
+#quizCepatSubPage .qcs-grp.open .qcs-gbody{display:block;}
 #quizCepatSubPage .qcs-row:active{transform:scale(.98);}
 #quizCepatSubPage .qcs-no{
   width:34px;height:34px;border-radius:11px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
@@ -2545,6 +2558,9 @@ input:checked+.slider:before{transform:translateX(22px);}
   #quizPage .quiz-card,#quizCepatPlayPage .quiz-card{max-width:900px;margin-left:auto;margin-right:auto;}
   #materiContentPage .materi-full{max-width:860px;margin-left:auto;margin-right:auto;font-size:calc(15.5px * var(--fs-scale-umum));}
   #quizCepatGrid,#quizCepatSubGrid,#qcSubList{display:grid;grid-template-columns:repeat(2,1fr);gap:0 16px;}
+  #qcSubList.qcs-grouped{display:block;}
+  #qcSubList{grid-template-columns:repeat(3,1fr);}
+  #quizCepatSubPage .qcs-grp.open .qcs-gbody{display:grid;grid-template-columns:repeat(3,1fr);gap:0 16px;}
   .option:hover,.qcs-row:hover,.qc-cat-card:hover{box-shadow:0 10px 22px -12px rgba(21,101,192,.5);cursor:pointer;}
   .btn-masuk:hover,.btn-lanjut:hover{filter:brightness(1.06);}
 }
@@ -2832,7 +2848,7 @@ input:checked+.slider:before{transform:translateX(22px);}
   /* Latihan Cepat: 3 kartu sejajar */
   #quizCepatPage .qc-intro{margin-bottom:14px;}
   #statsPaketKat{border-radius:22px;overflow:hidden;margin:0 0 14px !important;}
-  #quizCepatGrid{grid-template-columns:repeat(3,1fr) !important;gap:0 20px !important;align-items:start;}
+  #quizCepatGrid,#quizCepatSubGrid{grid-template-columns:repeat(3,1fr) !important;gap:0 20px !important;align-items:start;}
 
   /* Simulasi CAT: dua kolom */
   #simulasiPage .sim-wrap{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;align-items:start;}
@@ -3088,6 +3104,11 @@ body.on-eval .eval-fab{
   body.on-eval .eval-fab{right:calc(50% - min(50%, var(--app-w) / 2) + 16px);}
 }
 
+/* ===== PC: animasi pindah halaman hanya fade (tanpa translate) ===== */
+@keyframes fadeInPC{from{opacity:0}to{opacity:1}}
+@media (min-width:900px) and (hover:hover) and (pointer:fine){
+  .page.active{animation:fadeInPC .25s ease;}
+}
 /* ===== PC: header/breadcrumb semua menu = bar rata selebar layar (seperti Pilih Latihan SKD) ===== */
 @media (min-width:900px) and (hover:hover) and (pointer:fine){
   /* Materi (daftar & isi): breadcrumb jadi bar datar yang menempel di bawah navbar */
@@ -3176,7 +3197,7 @@ body.on-eval .eval-fab{
         <div class="hero-label"><span><span class="ic-sm" data-icon="icon_menu_latihan" style="display:inline-flex;"></span> Progress Belajar</span></div>
         <div class="hero-count" id="heroCount"><strong>0</strong> dari 110 soal selesai</div>
         <div class="hero-progbar"><div class="hero-progbar-fill" id="heroProgbar" style="width:0%"></div></div>
-        <button class="btn-lanjut" onclick="playSound('start');goTo('quizlistPage')">
+        <button class="btn-lanjut" onclick="continueLearning()">
           <span class="play-icon" data-icon="icon_simulasi_mulai"></span> Lanjut Belajar <span style="color:#90CAF9;">›</span>
         </button>
       </div>
@@ -3354,7 +3375,7 @@ body.on-eval .eval-fab{
     <div class="hw-trio">
       <div class="hw-card"><h4 class="b1">Lanjutkan Belajar</h4>
         <div class="hw-row"><span class="hw-ic sm" data-icon="icon_menu_latihan"></span><div class="hw-info"><b id="hwLjTitle">Latihan</b><small id="hwLjSub"></small><div class="hw-mini"><i id="hwLjBar"></i></div><em id="hwLjCnt"></em></div><span class="hw-chev" data-icon="icon_chevron"></span></div>
-        <button class="hw-btn blue" onclick="playSound('start');goTo('quizlistPage')">▶ Lanjutkan</button></div>
+        <button class="hw-btn blue" id="hwLjBtn" onclick="continueLearning()">▶ Lanjutkan</button></div>
       <div class="hw-card"><h4 class="b2">🕒 Aktivitas Terakhir</h4>
         <div class="hw-row"><span class="hw-ic sm" data-icon="icon_menu_latihan"></span><div class="hw-info"><b id="hwAkTitle">—</b><small id="hwAkSub">Belum ada aktivitas</small></div><span class="hw-chev" data-icon="icon_chevron"></span></div>
         <button class="hw-btn light" onclick="playSound('menu');goTo('statistikPage')">☰ Lihat Riwayat</button></div>
@@ -5782,17 +5803,23 @@ function refreshHomeWeb_(){
     $('hwStreak').textContent=calcStreak().cur;
     const q=$('randomQuote'),qa=$('quoteAuthor');
     if(q)$('hwQuote').textContent=q.textContent;if(qa)$('hwQAuthor').textContent=qa.textContent;
-    // Lanjutkan belajar
-    if(next){
-      $('hwLjTitle').textContent='Latihan '+next;
-      $('hwLjSub').textContent='Kategori: '+cat;
-      $('hwLjBar').style.width=(totSoal?Math.round(doneSoal/totSoal*100):0)+'%';
-      $('hwLjCnt').textContent=doneSoal+' / '+totSoal+' soal';
+    // Lanjutkan belajar: progres tersimpan -> paket berikutnya -> ulangi paket skor terendah
+    const L=getLearnTarget_(),ljEl=$('hwLjBtn');
+    let ljT='Latihan',ljS='',ljB=0,ljC='',ljTxt='▶ Lanjutkan';
+    if(L.type==='resume'){
+      ljT=L.kat?L.kat+' · Paket '+L.set:'Latihan '+L.set;
+      ljS='Soal '+Math.min(L.cur+1,L.n)+' dari '+L.n+(L.timer&&L.tl>0?' · sisa '+fmtTime(L.tl):'');
+      ljB=L.n?Math.round(L.done/L.n*100):0;ljC=L.done+' / '+L.n+' soal dijawab';ljTxt='▶ Lanjutkan';
+    }else if(L.type==='next'){
+      ljT='Latihan '+L.id;ljS='Belum dikerjakan · '+L.tot+' soal';ljB=0;ljC='';ljTxt='▶ Mulai Latihan';
+    }else if(L.type==='repeat'){
+      ljT='Ulangi Latihan '+L.id;ljS='Skor terbaik '+L.best+' / '+L.mx+' · coba tingkatkan';ljB=L.mx?Math.round(L.best/L.mx*100):0;ljC='';ljTxt='▶ Ulangi';
     }else{
-      $('hwLjTitle').textContent='Semua paket selesai';
-      $('hwLjSub').textContent='Ulangi paket untuk meningkatkan skor';
-      $('hwLjBar').style.width='100%';$('hwLjCnt').textContent='';
+      ljT='Belum ada paket';ljS='Buka menu Latihan';ljTxt='▶ Buka Latihan';
     }
+    $('hwLjTitle').textContent=ljT;$('hwLjSub').textContent=ljS;
+    $('hwLjBar').style.width=ljB+'%';$('hwLjCnt').textContent=ljC;
+    if(ljEl)ljEl.textContent=ljTxt;
     // Aktivitas terakhir
     const last=att[att.length-1];
     if(last){
@@ -6774,22 +6801,49 @@ function renderQCSubList(cat){
   const intro=document.getElementById('qcSubIntro');
   intro.innerHTML=`<div class="qc-intro-ic" data-icon="${c.icon}"></div><div class="qc-intro-txt"><b>${c.name} — ${c.fullName}</b><span>Pilih sub label. Soal yang muncul hanya dari sub label tersebut.</span></div>`;
   fillIcons(intro);
-  let html='',lastGroup=null;
-  subs.forEach((x,i)=>{
-    if(cat==='tiu'){const g=qcSubGroup(x.sub);if(g!==lastGroup){html+=`<div class="qcs-group">${_mtEsc(g)}</div>`;lastGroup=g;}}
+  const rowHtml=(x,i)=>{
     const best=Math.max(...[1,3,5,10].map(m=>getQCSubBest(cat,x.sub,m)));
-    html+=`<div class="qcs-row" onclick="playSound('menu');pilihQCSub('${cat}',${i})">
+    return `<div class="qcs-row" onclick="playSound('menu');pilihQCSub('${cat}',${i})">
       <div class="qcs-no">${i+1}</div>
       <div class="qcs-info"><b>${_mtEsc(x.sub)}</b><small>${x.count} soal${best>0?` · 🏆 Rekor ${best}`:''}</small></div>
       <span class="qcs-go">›</span>
     </div>`;
-  });
+  };
+  let html='';
+  if(cat==='tiu'){
+    // TIU: tampil per judul (Verbal, Numerik, dst). Pilih judul untuk membuka sub label di dalamnya.
+    const groups=[];
+    subs.forEach((x,i)=>{
+      const g=qcSubGroup(x.sub);
+      let G=groups[groups.length-1];
+      if(!G||G.name!==g){G={name:g,items:[],total:0};groups.push(G);}
+      G.items.push({x,i});G.total+=x.count;
+    });
+    groups.forEach(G=>{
+      html+=`<div class="qcs-grp">
+        <div class="qcs-ghead" onclick="playSound('menu');toggleQCGroup(this)">
+          <div class="qcs-gtxt"><b>${_mtEsc(G.name)}</b><small>${G.items.length} sub label · ${G.total} soal</small></div>
+          <span class="qcs-chev">›</span>
+        </div>
+        <div class="qcs-gbody">${G.items.map(o=>rowHtml(o.x,o.i)).join('')}</div>
+      </div>`;
+    });
+  }else{
+    subs.forEach((x,i)=>{html+=rowHtml(x,i);});
+  }
+  const listEl=document.getElementById('qcSubList');
+  listEl.classList.toggle('qcs-grouped',cat==='tiu');
   document.getElementById('qcSubList').innerHTML=html;
 }
 function openQCSub(cat){
   qcSubCat=cat;qcMode='sub';
   renderQCSubList(cat);
   goTo('quizCepatSubPage');
+}
+function toggleQCGroup(head){
+  const g=head.parentNode,was=g.classList.contains('open');
+  document.querySelectorAll('#qcSubList .qcs-grp.open').forEach(x=>x.classList.remove('open'));
+  if(!was)g.classList.add('open');
 }
 function pilihQCSub(cat,i){const x=getQCSubs(cat)[i];if(x)pilihanQC(cat,x.sub);}
 function qcBackToList(){
@@ -7407,7 +7461,108 @@ function onKatTimeInput(kat,el){
   if(typeof scheduleProgressSync==='function')scheduleProgressSync();
 }
 function resetKatTimes(){['TWK','TIU','TKP'].forEach(k=>localStorage.removeItem('katTime_'+k));syncKatTimeInputs();if(typeof scheduleProgressSync==='function')scheduleProgressSync();}
+// ========== LANJUTKAN LATIHAN: simpan progres di tengah latihan ==========
+// Satu slot progres (latihan paket penuh atau per kategori) disimpan di localStorage setiap kali
+// jawaban berubah. Urutan acak pilihan jawaban disimpan sebagai permutasi supaya soal yang sama persis
+// bisa dipulihkan. Simulasi CAT dan latihan ulang (bank soal salah / bookmark) tidak disimpan.
+function quizPermOf_(o,q){const used={};return q.options.map(function(t){for(let k=0;k<o.options.length;k++){if(!used[k]&&o.options[k]===t){used[k]=1;return k;}}return -1;});}
+function quizAnsweredCount_(){let n=0;for(let i=0;i<questions.length;i++){if(questions[i].isTKP?userScores[i]!==null:userAnswers[i]!==null)n++;}return n;}
+function saveQuizProgress_(){
+  try{
+    if(simulasiMode||reviewMode||quizSource!=='quizlist'||!(activeSet>0))return;
+    if(currentPage!=='quizPage'||!questions.length||originals.length!==questions.length)return;
+    const done=quizAnsweredCount_();
+    if(done===0)return;
+    localStorage.setItem('skd_resume',JSON.stringify({v:1,set:activeSet,kat:katMode?katMode.kat:null,cur:curQ,n:questions.length,done:done,
+      ans:userAnswers,sc:userScores,perm:questions.map(function(q,i){return quizPermOf_(originals[i],q);}),
+      tl:timeLeft,timer:getTimerEnabled(),t:Date.now()}));
+  }catch(e){}
+}
+function getQuizResume_(){
+  try{
+    const r=JSON.parse(localStorage.getItem('skd_resume')||'null');
+    if(!r||!(r.set>0)||!Array.isArray(r.perm)||!Array.isArray(r.ans)||!Array.isArray(r.sc))return null;
+    const bk=getSoalBank(r.set);if(bk.twk.length+bk.tiu.length+bk.tkp.length===0)return null;
+    return r;
+  }catch(e){return null;}
+}
+function clearQuizResume_(){try{localStorage.removeItem('skd_resume');}catch(e){}}
+function resumeQuiz(){
+  const r=getQuizResume_();if(!r)return false;
+  const full=buildOriginals(r.set);
+  const orig=r.kat?full.filter(function(q){return q.kategori===r.kat;}):full;
+  const qs=[];let ok=orig.length>0&&orig.length===r.n&&r.perm.length===r.n;
+  for(let i=0;ok&&i<orig.length;i++){
+    const o=orig[i],p=r.perm[i];
+    if(!Array.isArray(p)||p.length!==o.options.length||p.some(function(k){return !(k>=0);})){ok=false;break;}
+    const opts=p.map(function(k){return o.options[k];});
+    qs.push(o.isTKP
+      ?{question:o.question,options:opts,answer:null,isTKP:true,optionScores:p.map(function(k){return o.optionScores[k];}),pembahasan:o.pembahasan||'',sub:o.sub||'',kategori:o.kategori}
+      :{question:o.question,options:opts,answer:p.indexOf(o.answer),isTKP:false,optionScores:null,pembahasan:o.pembahasan||'',sub:o.sub||'',kategori:o.kategori});
+  }
+  if(!ok||!(r.tl>0)){clearQuizResume_();return false;}   // data lama/rusak (mis. soal paket berubah) -> buang
+  if(timerInterval){clearInterval(timerInterval);timerInterval=null;}
+  activeSet=r.set;simulasiMode=false;quizSource='quizlist';reviewMode=null;lastReviewMode=null;lastReviewKat=null;
+  katMode=r.kat?{id:r.set,kat:r.kat}:null;
+  originals=orig;questions=qs;
+  userAnswers=orig.map(function(_,i){return r.ans[i]===undefined?null:r.ans[i];});
+  userScores=orig.map(function(_,i){return r.sc[i]===undefined?null:r.sc[i];});
+  curQ=Math.min(Math.max(parseInt(r.cur)||0,0),qs.length-1);
+  timeLeft=r.tl;
+  document.getElementById('evaluasiPanel').style.display='none';document.getElementById('btnCloseEval').style.display='none';
+  document.getElementById('quizTitle').textContent=r.kat?`📖 ${r.kat} - Paket ${r.set}`:`📖 Latihan SKD Paket ${r.set}`;
+  goTo('quizPage');loadQuestion();updateGrid();
+  const timerOn=getTimerEnabled();
+  const td=document.getElementById('timerDisplay'),tb=document.getElementById('timerBadge');
+  td.style.display='';tb.style.display='';td.style.opacity='';
+  td.textContent=fmtTime(timeLeft);td.classList.remove('timer-warning','timer-danger','timer-blink');
+  if(timerOn){tb.textContent='⏱️ Timer ON';tb.className='timer-badge on';tb.style.display='none';startTimer();}
+  else{td.style.display='none';tb.textContent='⏸️ Timer OFF';tb.className='timer-badge off';}
+  return true;
+}
+// Dipanggil saat tombol Mulai ditekan untuk paket/kategori yang punya progres tersimpan.
+function maybeResumeQuiz_(setId,kat){
+  const r=getQuizResume_();
+  if(!r||r.set!==setId||(r.kat||null)!==(kat||null))return false;
+  const nama=kat?kat+' Paket '+setId:'Latihan Paket '+setId;
+  if(confirm('Ada '+nama+' yang belum selesai (terjawab '+r.done+' dari '+r.n+' soal).\n\nOK = Lanjutkan\nBatal = Mulai ulang dari awal')){
+    if(resumeQuiz())return true;
+    return false;
+  }
+  clearQuizResume_();return false;
+}
+// Target tombol "Lanjutkan Belajar" di Beranda: progres yang tersimpan -> paket berikutnya -> ulangi paket skor terendah.
+function getLearnTarget_(){
+  const r=getQuizResume_();
+  if(r)return{type:'resume',set:r.set,kat:r.kat||null,cur:r.cur||0,n:r.n,done:r.done||0,tl:r.tl,timer:!!r.timer};
+  let next=0,low=null;
+  for(let i=1;i<=7;i++){
+    const bk=getSoalBank(i),tot=bk.twk.length+bk.tiu.length+bk.tkp.length;
+    if(!tot)continue;
+    const a=localStorage.getItem('skorTWK_latihan'+i),t=localStorage.getItem('skorTIU_latihan'+i),k=localStorage.getItem('skorTKP_latihan'+i);
+    if(a&&t&&k){
+      const sum=(parseInt(a)||0)+(parseInt(t)||0)+(parseInt(k)||0);
+      const best=Math.max(sum,parseInt(localStorage.getItem('bestScore_latihan'+i)||'0')||0);
+      if(!low||best<low.best)low={id:i,best:best,mx:tot*5};
+    }else if(!next){next=i;}
+  }
+  if(next){const bk=getSoalBank(next);return{type:'next',id:next,tot:bk.twk.length+bk.tiu.length+bk.tkp.length};}
+  if(low)return{type:'repeat',id:low.id,best:low.best,mx:low.mx};
+  return{type:'none'};
+}
+function continueLearning(){
+  playSound('start');
+  let L=getLearnTarget_();
+  if(L.type==='resume'){if(resumeQuiz())return;L=getLearnTarget_();}   // progres rusak sudah dibuang -> lanjut ke target berikutnya
+  if(L.type==='next'||L.type==='repeat'){startQuiz(L.id);return;}
+  goTo('quizlistPage');
+}
+document.addEventListener('change',function(e){if(e.target&&e.target.name==='ans'&&currentPage==='quizPage')saveAnswer();});
+window.addEventListener('pagehide',saveQuizProgress_);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')saveQuizProgress_();});
+
 function startQuizKategori(setId,kat){
+  if(maybeResumeQuiz_(setId,kat))return;
   if(timerInterval){clearInterval(timerInterval);timerInterval=null;}
   const orig=buildOriginals(setId).filter(q=>q.kategori===kat);
   if(orig.length===0){alert(`⚠️ Soal ${kat} Paket ${setId} belum tersedia.`);return;}
@@ -7427,6 +7582,7 @@ function startQuizKategori(setId,kat){
   else{td.style.display='none';tb.textContent='⏸️ Timer OFF';tb.className='timer-badge off';}
 }
 function startQuiz(setId){
+  if(maybeResumeQuiz_(setId,null))return;
   if(timerInterval){clearInterval(timerInterval);timerInterval=null;}
   const bank=getSoalBank(setId);
   if(bank.twk.length+bank.tiu.length+bank.tkp.length===0){alert(`⚠️ Paket ${setId} belum tersedia.`);return;}
@@ -7491,7 +7647,7 @@ function loadQuestion(){
     btnPrev.classList.toggle('btn-nav-off',curQ===0);
   }
 }
-function saveAnswer(){const sel=document.querySelector('input[name="ans"]:checked');if(sel){const idx=parseInt(sel.value);if(questions[curQ].isTKP)userScores[curQ]=questions[curQ].optionScores[idx];else userAnswers[curQ]=idx;updateGrid();}}
+function saveAnswer(){const sel=document.querySelector('input[name="ans"]:checked');if(sel){const idx=parseInt(sel.value);if(questions[curQ].isTKP)userScores[curQ]=questions[curQ].optionScores[idx];else userAnswers[curQ]=idx;updateGrid();saveQuizProgress_();}}
 function nextQuestion(){playSound('next');saveAnswer();if(curQ<questions.length-1){curQ++;loadQuestion();}}
 function prevQuestion(){playSound('prev');saveAnswer();if(curQ>0){curQ--;loadQuestion();}}
 function startTimer(){
@@ -7499,6 +7655,7 @@ function startTimer(){
   timerInterval=setInterval(()=>{
     if(timeLeft<=0){clearInterval(timerInterval);playSound('timeout');finishQuiz();return;}
     timeLeft--;
+    if(timeLeft%10===0)saveQuizProgress_();
     const m=Math.floor(timeLeft/60),s=timeLeft%60;
     const el=document.getElementById('timerDisplay');
     el.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
@@ -7561,6 +7718,7 @@ function finishQuiz(){
   const isKat=!!katMode&&!wasSimulasi&&!isReview;
   const curKat=katMode;
   const curReviewMode=reviewMode;
+  if(!isReview&&!wasSimulasi)clearQuizResume_();
   let s;
   if(isReview){s=hitungSkorByKategori();}
   else if(isKat){s=hitungSkorByKategori();}
