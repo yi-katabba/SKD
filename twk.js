@@ -1,4 +1,4 @@
-// Materi TWK — bersumber dari Materi_TWK.docx (8 tema sesuai kisi-kisi KEPMENPAN-RB No. 321 Th. 2024).
+// Materi TWK — bersumber dari Materi_TWK.docx (7 tema sesuai kisi-kisi KEPMENPAN-RB No. 321 Th. 2024).
 // Tiap objek di "kategori" = 1 tab di halaman Materi. Untuk mengubah isi, edit HTML di dalam `konten`.
 var materiTWK = {
   judul: "TWK — Tes Wawasan Kebangsaan",
@@ -733,7 +733,7 @@ var materiTWK = {
     },
     {
       id: "tema7",
-      nama: "Gagasan Utama",
+      nama: "Bahasa Indonesia",
       konten: `
 <h3>1. PARAGRAF</h3>
 <p>Paragraf adalah bagian penting dari sebuah wacana atau teks yang memuat satu ide pokok. Ide pokok ini menjadi inti pembahasan dalam paragraf tersebut dan biasanya berkaitan erat dengan keseluruhan isi wacana. Paragraf membantu menyusun informasi agar lebih terstruktur dan memudahkan pembaca memahami isi tulisan. Agar sebuah paragraf efektif, diperlukan beberapa unsur yang saling mendukung. Berikut adalah unsur-unsur utama dalam paragraf beserta penjelasannya:</p>
@@ -867,13 +867,8 @@ var materiTWK = {
 <p>2. Integrasikan atau kumpulkan setiap ide pokok yang didapat. Setelah mendapat ide pokok dari tiap-tiap paragraf, kumpulkan semua ide pokok hingga menjadi suatu kesimpulan yang utuh dan bulat.</p>
 <p>3. Cobalah menarik kesimpulan yang padu. Setelah seluruh ide pokok dikumpulkan menjadi satu, cobalah tarik pernyataan sederhana yang memuat keseluruhan informasi dari sekumpulan ide pokok yang telah dipadukan.</p>
 </blockquote>
-`
-    },
-    {
-      id: "tema8",
-      nama: "Kalimat Efektif",
-      konten: `
-<h3>1. KALIMAT EFEKTIF</h3>
+
+<h3>5. KALIMAT EFEKTIF</h3>
 <p>Kalimat efektif adalah bentuk komunikasi tertulis atau lisan yang mampu menyampaikan pesan atau ide dengan jelas, tepat, dan singkat, sehingga mudah dipahami oleh pembaca atau pendengar. Kalimat efektif tidak bersifat rumit atau berbelit-belit, menggunakan pilihan kata yang sesuai, serta mengikuti kaidah tata bahasa yang benar. Agar sebuah kalimat dapat dikategorikan efektif, ada sejumlah prinsip yang perlu dipenuhi:</p>
 <h4>A. Keberadaan Subjek dan Predikat</h4>
 <p>Setiap kalimat, baik berupa kalimat tunggal maupun kalimat majemuk, harus memiliki unsur utama berupa subjek dan predikat. Jika salah satu unsur tersebut, yaitu subjek atau predikat, tidak ada, kalimat akan menjadi tidak efektif dan sulit dipahami.</p>
@@ -1270,7 +1265,7 @@ var materiTWK = {
 </tr>
 </tbody>
 </table></div>
-<h3>2. KONJUNGSI</h3>
+<h3>6. KONJUNGSI</h3>
 <p>Konjungsi adalah jenis kata yang berfungsi untuk menghubungkan atau memperluas hubungan antara dua atau lebih klausa dalam sebuah kalimat. Kata-kata ini berperan penting dalam membentuk struktur kalimat yang logis dan koheren, sehingga pesan yang disampaikan menjadi lebih jelas. Dalam penulisan, terdapat aturan tertentu yang harus diperhatikan agar penggunaan konjungsi sesuai dengan tata bahasa dan mudah dipahami. Terdapat beberapa jenis konjungsi yang perlu kita ketahui, yaitu:</p>
 <h4>Konjungsi Korelatif</h4>
 <p>Konjungsi korelatif adalah jenis kata hubung yang digunakan secara berpasangan untuk menghubungkan elemen-elemen dalam sebuah kalimat. Pasangan kata dalam konjungsi korelatif telah ditentukan secara khusus dan tidak dapat dipertukarkan dengan kata lain. Jenis konjungsi ini berfungsi untuk menekankan hubungan timbal balik atau kesejajaran antara dua elemen yang dihubungkan.</p>
