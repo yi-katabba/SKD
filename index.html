@@ -3075,10 +3075,10 @@ body.on-eval .eval-fab{
 }
 
 /* =====================================================================
-   TABLET (layar sentuh >= 600px): kolom aplikasi dilebarkan, bukan lagi selebar HP
+   TABLET (lebar 600-899px di perangkat apa pun, atau layar sentuh >= 600px): kolom aplikasi dilebarkan
    ===================================================================== */
 :root{--app-w:430px;}
-@media (min-width:600px) and (pointer:coarse), (min-width:600px) and (hover:none){
+@media (min-width:600px) and (max-width:899px), (min-width:600px) and (pointer:coarse), (min-width:600px) and (hover:none){
   :root{--app-w:820px;}
   div[style*="max-width:430px"]{max-width:var(--app-w) !important;}
   .menu-grid{grid-template-columns:repeat(2,1fr);}
