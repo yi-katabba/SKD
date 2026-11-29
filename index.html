@@ -49,7 +49,7 @@ body{
   overscroll-behavior:none;
 }
 .app{
-  width:100%;max-width:430px;
+  width:100%;max-width:var(--app-w);
   background:var(--bg);
   min-height:100vh;
   position:relative;
@@ -281,7 +281,7 @@ body{
 /* ========== BOTTOM NAV ========== */
 .bottom-nav{
   position:fixed;bottom:0;left:50%;transform:translateX(-50%);
-  width:100%;max-width:430px;
+  width:100%;max-width:var(--app-w);
   background:#fff;border-top:1px solid var(--border);
   display:flex;z-index:100;
   padding-bottom:env(safe-area-inset-bottom);
@@ -299,7 +299,7 @@ body{
 .nav-active-dot{width:24px;height:3px;border-radius:3px;background:var(--blue);margin:0 auto;margin-top:4px;}
 
 /* ========== OTHER PAGES ========== */
-.inner-page{padding:16px;max-width:430px;margin:0 auto;}
+.inner-page{padding:16px;max-width:var(--app-w);margin:0 auto;}
 .page-header{
   display:flex;align-items:center;gap:10px;
   padding:8px 14px;background:#fff;
@@ -1814,7 +1814,7 @@ input:checked+.slider:before{transform:translateX(22px);}
 /* Materi: tab kategori (slider geser kiri/kanan) */
 #materiTabsBar{
   display:none;position:fixed;top:51px;left:50%;transform:translateX(-50%);
-  width:100%;max-width:430px;height:54px;box-sizing:border-box;z-index:49;
+  width:100%;max-width:var(--app-w);height:54px;box-sizing:border-box;z-index:49;
   background:#fff;border-bottom:1px solid var(--border);box-shadow:0 6px 12px -8px rgba(0,0,0,.18);
   align-items:center;padding:0 2px;gap:0;
 }
@@ -2476,7 +2476,7 @@ input:checked+.slider:before{transform:translateX(22px);}
    lonceng notifikasi + avatar profil di kanan. HP tidak berubah. */
 .nav-brand,.nav-extra,.nav-more,.nav-bell{display:none;}
 .nav-right{display:contents;}
-@media (min-width:900px){
+@media (min-width:900px) and (hover:hover) and (pointer:fine){
   :root{--top-h:60px;}
   body{display:block;background:#EEF3FC;}
   .app{max-width:none;width:auto;box-shadow:none;}
@@ -2550,7 +2550,7 @@ input:checked+.slider:before{transform:translateX(22px);}
 }
 /* ---- Home mode web ---- */
 #homeWeb{display:none;}
-@media (min-width:900px){
+@media (min-width:900px) and (hover:hover) and (pointer:fine){
   #homePage > .top-header,#homePage > .hero-card-wrap,#homePage > .stats-row,#homePage > .streak-section,#homePage > .section-title,#homePage > .menu-grid{display:none;}
   body{background:radial-gradient(circle at 0 100%,#D6E4FA 0,transparent 38%),radial-gradient(circle at 100% 100%,#DCE8FB 0,transparent 34%),#F1F6FE;}
   #homeWeb{display:block;padding:22px 24px 44px;}
@@ -2584,7 +2584,7 @@ input:checked+.slider:before{transform:translateX(22px);}
 }
 /* ---- Latihan mode web ---- */
 #qlWeb{display:none;}
-@media (min-width:900px){
+@media (min-width:900px) and (hover:hover) and (pointer:fine){
   #quizlistPage .review-entry-row,#quizlistPage .lv-toggle,#quizlistPage #quizListContainer{display:none;}
   #quizlistPage > div > div[style*="padding:16px"]{padding:22px 24px 40px !important;}
   #qlWeb{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:start;}
@@ -2612,11 +2612,11 @@ input:checked+.slider:before{transform:translateX(22px);}
   .ql-sec{font-size:15px;font-weight:800;color:#0D2A6B;margin:8px 4px 12px;}
 }
 
-@media (max-width:1100px) and (min-width:900px){
+@media (max-width:1100px) and (min-width:900px) and (hover:hover) and (pointer:fine){
  .ql-hero{padding-left:22px;gap:14px}.ql-hl{width:112px;height:112px}.ql-ht b{font-size:27px}.ql-ht span{font-size:14px}.ql-hr{width:270px;opacity:.75}
  .hw-ill-r{width:360px;opacity:.9}.hw-hero-txt{margin-left:240px}
 }
-@media (max-width:899px){
+@media (max-width:899px), (hover:none), (pointer:coarse){
  .hw-ill-l{height:112px;width:140px;left:5px}.hw-ill-r{width:210px;opacity:.55}
  .hw-hero-txt{margin-left:135px}
 }
@@ -2627,7 +2627,7 @@ input:checked+.slider:before{transform:translateX(22px);}
    HP tidak berubah: semua elemen tambahan disembunyikan di bawah ini.
    ===================================================================== */
 .mw-crumb,.mw-banner,.mw-cardhead,.mt-catatan,.qg-d{display:none;}
-@media (min-width:900px){
+@media (min-width:900px) and (hover:hover) and (pointer:fine){
   /* kanvas halaman */
   #materiPage .mw-hdr,#materiContentPage .mw-hdr,#materiPage .mw-sp,#materiContentPage .mw-sp{display:none !important;}
   #materiPage,#materiContentPage{max-width:none !important;}
@@ -2787,7 +2787,7 @@ input:checked+.slider:before{transform:translateX(22px);}
    MENU LAIN — TAMPILAN WEB (layar >= 900px)
    Latihan Cepat, Simulasi CAT, Statistik, Pencapaian, Petunjuk, Tentang, Profil
    ===================================================================== */
-@media (min-width:900px){
+@media (min-width:900px) and (hover:hover) and (pointer:fine){
   :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage){max-width:none !important;}
   :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage) > div{
     position:relative;overflow:hidden;min-height:calc(100vh - var(--top-h)) !important;padding-bottom:80px !important;
@@ -2880,7 +2880,7 @@ input:checked+.slider:before{transform:translateX(22px);}
    PENYERAGAMAN UKURAN FONT PC — Home, Latihan, Materi
    disamakan skalanya dengan Simulasi CAT / Statistik (layar >= 900px)
    ===================================================================== */
-@media (min-width:900px){
+@media (min-width:900px) and (hover:hover) and (pointer:fine){
   /* ---- Banner Materi (daftar & isi) ---- */
   .mw-banner{height:118px;padding:0 36px;}
   #materiPage .mw-banner{height:118px;}
@@ -2983,7 +2983,7 @@ input:checked+.slider:before{transform:translateX(22px);}
 }
 
 /* Banner menu: tanpa bendera; ilustrasi pojok kanan disesuaikan tema tiap menu */
-@media (min-width:900px){
+@media (min-width:900px) and (hover:hover) and (pointer:fine){
   .pg-banner[data-pg="quizCepatPage"]::after{background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 160' preserveAspectRatio='xMaxYMax meet'%3E%3Cg transform='translate%28176 46%29 scale%281%29'%3E%3Crect x='0' y='0' width='60' height='9' rx='3' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Crect x='0' y='81' width='60' height='9' rx='3' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Cpath d='M7 9h46c0 26-14 30-18 36 4 6 18 10 18 36H7c0-26 14-30 18-36C21 39 7 35 7 9z' fill='rgba%28255%2C255%2C255%2C0.17%29' stroke='rgba%28255%2C255%2C255%2C0.30%29' stroke-width='4'/%3E%3Cpath d='M20 70h20l4 11H16z' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3C/g%3E%3Cg transform='translate%28262 22%29 scale%281.12%29'%3E%3Ccircle cx='55' cy='68' r='50' fill='rgba%28255%2C255%2C255%2C0.17%29' stroke='rgba%28255%2C255%2C255%2C0.30%29' stroke-width='8'/%3E%3Crect x='43' y='0' width='24' height='12' rx='4' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Crect x='51' y='11' width='8' height='10' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Cpath d='M55 68V38M55 68l20 12' stroke='rgba%28255%2C255%2C255%2C0.30%29' stroke-width='7' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='55' cy='68' r='6' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3C/g%3E%3Cg transform='translate%28396 40%29 scale%281%29'%3E%3Cpath d='M28 0L0 48h19L10 88 46 34H26l14-34z' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3C/g%3E%3Cg transform='translate%28450 66%29 scale%280.72%29'%3E%3Cpath d='M28 0L0 48h19L10 88 46 34H26l14-34z' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3C/g%3E%3Cg transform='translate%28490 26%29 scale%280.55%29'%3E%3Ccircle cx='55' cy='68' r='50' fill='rgba%28255%2C255%2C255%2C0.17%29' stroke='rgba%28255%2C255%2C255%2C0.30%29' stroke-width='8'/%3E%3Crect x='43' y='0' width='24' height='12' rx='4' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Crect x='51' y='11' width='8' height='10' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Cpath d='M55 68V38M55 68l20 12' stroke='rgba%28255%2C255%2C255%2C0.30%29' stroke-width='7' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='55' cy='68' r='6' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3C/g%3E%3Cpath d='M540 111Q540 120 549 120Q540 120 540 129Q540 120 531 120Q540 120 540 111Z' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3Cpath d='M236 20Q236 28 244 28Q236 28 236 36Q236 28 228 28Q236 28 236 20Z' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3C/svg%3E") right bottom/auto 100% no-repeat;}
   .pg-banner[data-pg="simulasiPage"]::after{background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 160' preserveAspectRatio='xMaxYMax meet'%3E%3Cg transform='translate%28172 40%29 scale%281%29'%3E%3Crect x='0' y='0' width='78' height='102' rx='9' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3Cg fill='rgba%28255%2C255%2C255%2C0.30%29'%3E%3Crect x='12' y='16' width='54' height='7' rx='3.5'/%3E%3Crect x='12' y='34' width='40' height='7' rx='3.5'/%3E%3Crect x='12' y='52' width='54' height='7' rx='3.5'/%3E%3C/g%3E%3Cg fill='none' stroke='rgba%28255%2C255%2C255%2C0.30%29' stroke-width='3'%3E%3Ccircle cx='20' cy='78' r='6'/%3E%3Ccircle cx='42' cy='78' r='6'/%3E%3Ccircle cx='64' cy='78' r='6'/%3E%3C/g%3E%3Ccircle cx='42' cy='78' r='3.5' fill='rgba%28255%2C255%2C255%2C0.5%29'/%3E%3C/g%3E%3Cg transform='translate%28262 30%29 scale%281.0%29'%3E%3Crect x='0' y='0' width='150' height='100' rx='12' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3Crect x='10' y='10' width='130' height='80' rx='6' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Cg stroke='rgba%28255%2C255%2C255%2C0.5%29' stroke-width='7' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpath d='M26 32l7 7 12-14'/%3E%3Cpath d='M26 62l7 7 12-14'/%3E%3C/g%3E%3Cg fill='rgba%28255%2C255%2C255%2C0.5%29'%3E%3Crect x='58' y='28' width='72' height='8' rx='4'/%3E%3Crect x='58' y='58' width='56' height='8' rx='4'/%3E%3C/g%3E%3Crect x='63' y='100' width='24' height='14' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3Crect x='38' y='112' width='74' height='9' rx='4' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3C/g%3E%3Cg transform='translate%28430 36%29 scale%280.95%29'%3E%3Crect x='0' y='10' width='86' height='110' rx='10' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3Crect x='24' y='0' width='38' height='18' rx='6' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Cg fill='rgba%28255%2C255%2C255%2C0.30%29'%3E%3Ccircle cx='20' cy='44' r='7'/%3E%3Ccircle cx='20' cy='70' r='7'/%3E%3Ccircle cx='20' cy='96' r='7'/%3E%3C/g%3E%3Cg fill='rgba%28255%2C255%2C255%2C0.30%29'%3E%3Crect x='36' y='40' width='38' height='7' rx='3.5'/%3E%3Crect x='36' y='66' width='30' height='7' rx='3.5'/%3E%3Crect x='36' y='92' width='38' height='7' rx='3.5'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%28526 70%29 scale%281%29'%3E%3Ccircle cx='14' cy='14' r='12' fill='none' stroke='rgba%28255%2C255%2C255%2C0.17%29' stroke-width='5'/%3E%3Cpath d='M14 7v8l5 3' stroke='rgba%28255%2C255%2C255%2C0.17%29' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/g%3E%3Cpath d='M250 14Q250 22 258 22Q250 22 250 30Q250 22 242 22Q250 22 250 14Z' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3C/svg%3E") right bottom/auto 100% no-repeat;}
   .pg-banner[data-pg="statistikPage"]::after{background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 160' preserveAspectRatio='xMaxYMax meet'%3E%3Cg transform='translate%28176 34%29 scale%281%29'%3E%3Crect x='0' y='52' width='26' height='58' rx='5' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3Crect x='34' y='26' width='26' height='84' rx='5' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3Crect x='68' y='40' width='26' height='70' rx='5' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3Crect x='102' y='0' width='26' height='110' rx='5' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3C/g%3E%3Cg transform='translate%28176 46%29 scale%281%29'%3E%3Cpath d='M0 46L40 24 74 36 126 -8' transform='translate%282 14%29' stroke='rgba%28255%2C255%2C255%2C0.30%29' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='2' cy='60' r='6' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Ccircle cx='42' cy='38' r='6' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Ccircle cx='76' cy='50' r='6' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3C/g%3E%3Cg transform='translate%28300 50%29 scale%280.95%29'%3E%3Ccircle cx='48' cy='48' r='46' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3Cpath d='M48 48V2A46 46 0 0 1 94 48Z' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Cpath d='M48 48L94 48A46 46 0 0 1 30 90Z' fill='rgba%28255%2C255%2C255%2C0.5%29' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate%28412 52%29 scale%280.9%29'%3E%3Crect x='0' y='0' width='150' height='96' rx='12' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3Cg stroke='rgba%28255%2C255%2C255%2C0.30%29' stroke-width='3'%3E%3Cpath d='M16 24h118M16 48h118M16 72h118' opacity='.6'/%3E%3C/g%3E%3Cpath d='M16 70L50 46 80 58 134 20' stroke='rgba%28255%2C255%2C255%2C0.5%29' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate%28482 34%29 scale%280.72%29'%3E%3Ccircle cx='32' cy='32' r='26' fill='rgba%28255%2C255%2C255%2C0.17%29' stroke='rgba%28255%2C255%2C255%2C0.30%29' stroke-width='8'/%3E%3Cpath d='M52 52L76 76' stroke='rgba%28255%2C255%2C255%2C0.30%29' stroke-width='11' stroke-linecap='round'/%3E%3C/g%3E%3Cpath d='M398 16Q398 24 406 24Q398 24 398 32Q398 24 390 24Q398 24 398 16Z' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3C/svg%3E") right bottom/auto 100% no-repeat;}
@@ -2991,10 +2991,10 @@ input:checked+.slider:before{transform:translateX(22px);}
   .pg-banner[data-pg="petunjukPage"]::after{background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 160' preserveAspectRatio='xMaxYMax meet'%3E%3Cg transform='translate%28172 50%29 scale%281%29'%3E%3Crect x='36' y='0' width='8' height='110' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3Cpath d='M0 14h56l12 12-12 12H0z' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Cpath d='M80 54H24L12 66l12 12h56z' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3C/g%3E%3Cg transform='translate%28250 30%29 scale%281.0%29'%3E%3Ccircle cx='44' cy='44' r='42' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Crect x='24' y='84' width='40' height='11' rx='4' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Crect x='30' y='98' width='28' height='9' rx='4' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Cpath d='M30 46l10 14 4-26 4 26 10-14' stroke='rgba%28255%2C255%2C255%2C0.5%29' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M44.0 -12.0L44.0 -26.0' stroke='rgba%28255%2C255%2C255%2C0.17%29' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M4.4 4.4L-5.5 -5.5' stroke='rgba%28255%2C255%2C255%2C0.17%29' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M83.6 4.4L93.5 -5.5' stroke='rgba%28255%2C255%2C255%2C0.17%29' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M-12.0 44.0L-26.0 44.0' stroke='rgba%28255%2C255%2C255%2C0.17%29' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M100.0 44.0L114.0 44.0' stroke='rgba%28255%2C255%2C255%2C0.17%29' stroke-width='7' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate%28356 60%29 scale%280.95%29'%3E%3Cpath d='M0 12C20 4 40 6 56 16V92C40 82 20 80 0 88z' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3Cpath d='M112 12C92 4 72 6 56 16V92C72 82 92 80 112 88z' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Cg stroke='rgba%28255%2C255%2C255%2C0.5%29' stroke-width='4' stroke-linecap='round' fill='none'%3E%3Cpath d='M10 30c14-3 26-1 38 6M10 46c14-3 26-1 38 6M68 36c12-7 24-9 38-6M68 52c12-7 24-9 38-6'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%28476 40%29 scale%280.9%29'%3E%3Cpath d='M10 0h70a10 10 0 0 1 10 10v44a10 10 0 0 1-10 10H40L22 82V64H10A10 10 0 0 1 0 54V10A10 10 0 0 1 10 0z' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3Cpath d='M34 22c0-14 24-14 24 0 0 10-12 10-12 20' stroke='rgba%28255%2C255%2C255%2C0.30%29' stroke-width='7' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='52' r='4.5' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3C/g%3E%3Cpath d='M340 25Q340 34 349 34Q340 34 340 43Q340 34 331 34Q340 34 340 25Z' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3Cpath d='M534 118Q534 126 542 126Q534 126 534 134Q534 126 526 126Q534 126 534 118Z' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3C/svg%3E") right bottom/auto 100% no-repeat;}
   .pg-banner[data-pg="tentangPage"]::after{background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 160' preserveAspectRatio='xMaxYMax meet'%3E%3Cg transform='translate%28172 26%29 scale%281.02%29'%3E%3Crect x='0' y='0' width='76' height='124' rx='15' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3Crect x='9' y='16' width='58' height='88' rx='6' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Ccircle cx='38' cy='114' r='4' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Crect x='26' y='6' width='24' height='5' rx='2.5' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Ccircle cx='38' cy='46' r='15' fill='rgba%28255%2C255%2C255%2C0.5%29'/%3E%3Crect x='35' y='42' width='6' height='15' rx='2' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Ccircle cx='38' cy='36' r='3.2' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Crect x='18' y='72' width='40' height='6' rx='3' fill='rgba%28255%2C255%2C255%2C0.5%29'/%3E%3Crect x='24' y='84' width='28' height='6' rx='3' fill='rgba%28255%2C255%2C255%2C0.5%29'/%3E%3C/g%3E%3Cg transform='translate%28262 50%29 scale%281.0%29'%3E%3Crect x='14' y='0' width='112' height='72' rx='8' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3Crect x='22' y='8' width='96' height='56' rx='4' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Cpath d='M0 78h140l-10 14H10z' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3Crect x='54' y='82' width='32' height='4' rx='2' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Cpath d='M44 40l12 12 24-26' stroke='rgba%28255%2C255%2C255%2C0.5%29' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate%28396 34%29 scale%281%29'%3E%3Cg transform='translate%2840 40%29'%3E%3Crect x='-7' y='-38' width='14' height='16' rx='3' transform='rotate%280%29' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Crect x='-7' y='-38' width='14' height='16' rx='3' transform='rotate%2845%29' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Crect x='-7' y='-38' width='14' height='16' rx='3' transform='rotate%2890%29' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Crect x='-7' y='-38' width='14' height='16' rx='3' transform='rotate%28135%29' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Crect x='-7' y='-38' width='14' height='16' rx='3' transform='rotate%28180%29' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Crect x='-7' y='-38' width='14' height='16' rx='3' transform='rotate%28225%29' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Crect x='-7' y='-38' width='14' height='16' rx='3' transform='rotate%28270%29' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Crect x='-7' y='-38' width='14' height='16' rx='3' transform='rotate%28315%29' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Ccircle r='30' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Ccircle r='13' fill='rgba%280%2C0%2C0%2C0.12%29'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%28486 18%29 scale%280.6%29'%3E%3Cg fill='rgba%28255%2C255%2C255%2C0.17%29'%3E%3Ccircle cx='24' cy='34' r='20'/%3E%3Ccircle cx='52' cy='24' r='26'/%3E%3Ccircle cx='82' cy='36' r='18'/%3E%3Crect x='10' y='34' width='86' height='20' rx='10'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%28488 92%29 scale%280.85%29'%3E%3Cg transform='translate%2828 28%29'%3E%3Crect x='-7' y='-26' width='14' height='16' rx='3' transform='rotate%280%29' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Crect x='-7' y='-26' width='14' height='16' rx='3' transform='rotate%2845%29' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Crect x='-7' y='-26' width='14' height='16' rx='3' transform='rotate%2890%29' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Crect x='-7' y='-26' width='14' height='16' rx='3' transform='rotate%28135%29' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Crect x='-7' y='-26' width='14' height='16' rx='3' transform='rotate%28180%29' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Crect x='-7' y='-26' width='14' height='16' rx='3' transform='rotate%28225%29' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Crect x='-7' y='-26' width='14' height='16' rx='3' transform='rotate%28270%29' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Crect x='-7' y='-26' width='14' height='16' rx='3' transform='rotate%28315%29' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Ccircle r='18' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Ccircle r='13' fill='rgba%280%2C0%2C0%2C0.12%29'/%3E%3C/g%3E%3C/g%3E%3Cpath d='M250 18Q250 26 258 26Q250 26 250 34Q250 26 242 26Q250 26 250 18Z' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3Cpath d='M532 103Q532 112 541 112Q532 112 532 121Q532 112 523 112Q532 112 532 103Z' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3C/svg%3E") right bottom/auto 100% no-repeat;}
 }
-@media (min-width:900px){
+@media (min-width:900px) and (hover:hover) and (pointer:fine){
   #quizlistPage > div > div[style*="position:fixed"] .btn-back{display:none !important;}
 }
-@media (min-width:900px) and (max-width:1100px){
+@media (max-width:1100px) and (min-width:900px) and (hover:hover) and (pointer:fine){
   .ql-hero{padding-left:22px;gap:14px;}
   .ql-hl{width:84px;height:84px;}
   .ql-ht b{font-size:26px;}
@@ -3006,7 +3006,7 @@ input:checked+.slider:before{transform:translateX(22px);}
    HALAMAN PENGERJAAN (Latihan / Simulasi) — PC
    Daftar Soal tampil permanen di kanan; Prev | Next | Selesai satu baris
    ===================================================================== */
-@media (min-width:900px){
+@media (min-width:900px) and (hover:hover) and (pointer:fine){
   body.on-quiz .app > #quizPage{max-width:none;margin-left:0;margin-right:0;}
   body.on-quiz #quizPage > div > div:nth-child(3){padding-right:444px !important;}
   body.on-quiz .sidebar{
@@ -3046,7 +3046,7 @@ body.on-eval .eval-fab{
   box-shadow:0 6px 18px rgba(21,101,192,.45);
 }
 .eval-fab:active{transform:scale(.96);}
-@media (min-width:900px){
+@media (min-width:900px) and (hover:hover) and (pointer:fine){
   body.on-eval .eval-fab{display:none;}
   body.on-eval .app > #evaluasiListPage{max-width:none;margin-left:0;margin-right:0;}
   body.on-eval #evaluasiListPage .eval-scroll{padding-right:444px;}
@@ -3072,6 +3072,20 @@ body.on-eval .eval-fab{
   body.on-eval #evalSidebar .grid-soal{border-radius:9px;font-size:12px;}
   body.on-eval #evalSidebar .grid-soal::after{width:10px;bottom:3px;}
   body.on-eval #evalOverlay{display:none !important;}
+}
+
+/* =====================================================================
+   TABLET (layar sentuh >= 600px): kolom aplikasi dilebarkan, bukan lagi selebar HP
+   ===================================================================== */
+:root{--app-w:430px;}
+@media (min-width:600px) and (pointer:coarse), (min-width:600px) and (hover:none){
+  :root{--app-w:820px;}
+  div[style*="max-width:430px"]{max-width:var(--app-w) !important;}
+  .menu-grid{grid-template-columns:repeat(2,1fr);}
+  .sidebar{width:380px;right:-400px;}
+  .soal-grid{grid-template-columns:repeat(6,1fr);}
+  .sidebar.open{right:0;}
+  body.on-eval .eval-fab{right:calc(50% - min(50%, var(--app-w) / 2) + 16px);}
 }
 </style>
 </head>
@@ -7091,7 +7105,7 @@ function showEvaluasiFromList(setId,kat){
 
 // ========== DAFTAR SOAL — HALAMAN EVALUASI ==========
 let evalGridData=[];
-function evalPanelPermanen_(){try{return window.matchMedia('(min-width:900px)').matches&&document.body.classList.contains('on-eval');}catch(e){return false;}}
+function evalPanelPermanen_(){try{return window.matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)').matches&&document.body.classList.contains('on-eval');}catch(e){return false;}}
 function syncEvalPanel_(){
   if(!evalPanelPermanen_())return;
   try{
@@ -7486,7 +7500,7 @@ function updateGrid(){
   if(quizPanelPermanen_()){const a=grid.querySelector('.grid-soal.active');if(a){const t=a.offsetTop-grid.offsetTop,b=t+a.offsetHeight;if(t<grid.scrollTop+8)grid.scrollTop=Math.max(0,t-12);else if(b>grid.scrollTop+grid.clientHeight-8)grid.scrollTop=b-grid.clientHeight+12;}}
 }
 function goToSoal(i){playSound('select');saveAnswer();curQ=i;loadQuestion();toggleSidebar();}
-function quizPanelPermanen_(){try{return window.matchMedia('(min-width:900px)').matches&&document.body.classList.contains('on-quiz');}catch(e){return false;}}
+function quizPanelPermanen_(){try{return window.matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)').matches&&document.body.classList.contains('on-quiz');}catch(e){return false;}}
 function syncQuizPanel_(){
   if(!quizPanelPermanen_())return;
   try{
