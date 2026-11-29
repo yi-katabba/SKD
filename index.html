@@ -3001,6 +3001,28 @@ input:checked+.slider:before{transform:translateX(22px);}
   .ql-hr{width:250px;}
   .hw-hero-txt{margin-left:200px;}
 }
+
+/* =====================================================================
+   HALAMAN PENGERJAAN (Latihan / Simulasi) — PC
+   Daftar Soal tampil permanen di kanan; Prev | Next | Selesai satu baris
+   ===================================================================== */
+@media (min-width:900px){
+  body.on-quiz .app > #quizPage{max-width:none;margin-left:0;margin-right:0;}
+  body.on-quiz #quizPage > div > div:nth-child(3){padding-right:342px !important;}
+  body.on-quiz .sidebar{
+    right:12px !important;top:var(--qp-top,130px);bottom:var(--qp-bottom,70px);height:auto;width:318px;transition:none;
+    border-radius:18px;z-index:60;box-shadow:0 14px 30px -18px rgba(13,71,161,.5);border:1px solid #E6ECF8;margin:12px 0;
+  }
+  body.on-quiz .sidebar .close-sidebar{display:none;}
+  body.on-quiz .sidebar-header{padding:14px 18px;}
+  body.on-quiz .soal-grid{grid-template-columns:repeat(6,1fr);gap:7px;padding:12px;}
+  body.on-quiz .grid-soal{border-radius:12px;font-size:13px;}
+  body.on-quiz .overlay{display:none !important;}
+  /* Prev | Next selebar area soal; Selesai selebar panel Daftar Soal */
+  #quizPage .quiz-nav2{grid-template-columns:1fr 1fr 318px;gap:12px;padding:12px;}
+  #quizPage .quiz-nav2 button{padding:12px 10px !important;font-size:15px;}
+  #quizPage .quiz-nav2 .btn-daftar-soal{display:none !important;}
+}
 </style>
 </head>
 <body>
@@ -5267,6 +5289,9 @@ function _showPage(pageId){
   document.body.classList.toggle('has-side-nav', !BOTTOM_NAV_HIDE.includes(pageId));
   deskNavSync_(pageId);
 
+  // Mode PC: Daftar Soal tampil permanen di kanan halaman soal
+  document.body.classList.toggle('on-quiz', pageId==='quizPage');
+  if(pageId==='quizPage'){setTimeout(function(){try{syncQuizPanel_();}catch(e){}},0);setTimeout(function(){try{syncQuizPanel_();}catch(e){}},300);}
   // Kelola sidebar toggle
   if(PAGES_WITH_SIDEBAR.includes(pageId)) showSidebarToggle();
   else hideSidebarToggle();
@@ -7315,9 +7340,25 @@ function updateGrid(){
     html+=`<div class="grid-soal ${st} ${kat}" onclick="goToSoal(${i})">${i+1}</div>`;
   }
   grid.innerHTML=html;
+  syncQuizPanel_();
+  if(quizPanelPermanen_()){const a=grid.querySelector('.grid-soal.active');if(a){const t=a.offsetTop-grid.offsetTop,b=t+a.offsetHeight;if(t<grid.scrollTop+8)grid.scrollTop=Math.max(0,t-12);else if(b>grid.scrollTop+grid.clientHeight-8)grid.scrollTop=b-grid.clientHeight+12;}}
 }
 function goToSoal(i){playSound('select');saveAnswer();curQ=i;loadQuestion();toggleSidebar();}
+function quizPanelPermanen_(){try{return window.matchMedia('(min-width:900px)').matches&&document.body.classList.contains('on-quiz');}catch(e){return false;}}
+function syncQuizPanel_(){
+  if(!quizPanelPermanen_())return;
+  try{
+    const kids=document.querySelectorAll('#quizPage > div > div');
+    const meta=kids[1],nav=kids[3];if(!meta||!nav)return;
+    const top=meta.getBoundingClientRect().bottom,nt=nav.getBoundingClientRect().top;
+    const r=document.documentElement.style;
+    r.setProperty('--qp-top',Math.round(top)+'px');
+    r.setProperty('--qp-bottom',Math.round(window.innerHeight-nt)+'px');
+  }catch(e){}
+}
+window.addEventListener('resize',function(){syncQuizPanel_();});
 function toggleSidebar(){
+  if(quizPanelPermanen_())return; // PC: panel selalu terlihat
   const sb=document.getElementById('sidebar'),ov=document.getElementById('overlay');
   const isOpen=sb.classList.toggle('open');
   if(isOpen)ov.classList.add('show');else ov.classList.remove('show');
