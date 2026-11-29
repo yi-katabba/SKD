@@ -3087,6 +3087,28 @@ body.on-eval .eval-fab{
   .sidebar.open{right:0;}
   body.on-eval .eval-fab{right:calc(50% - min(50%, var(--app-w) / 2) + 16px);}
 }
+
+/* ===== PC: header/breadcrumb semua menu = bar rata selebar layar (seperti Pilih Latihan SKD) ===== */
+@media (min-width:900px) and (hover:hover) and (pointer:fine){
+  /* Materi (daftar & isi): breadcrumb jadi bar datar yang menempel di bawah navbar */
+  .mw-crumb{
+    position:fixed !important;top:var(--top-h) !important;left:0 !important;right:0 !important;transform:none !important;
+    width:100% !important;max-width:none !important;margin:0 !important;box-sizing:border-box;z-index:50;
+    height:51px;padding:0 16px;border:0 !important;border-bottom:1px solid var(--border) !important;border-radius:0 !important;
+    background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.05) !important;
+  }
+  #materiPage > div{padding-top:51px !important;}
+  #materiContentPage > div{padding-top:73px !important;}
+  /* Halaman lain: header lama jadi bar datar (tetap fixed seperti Latihan) */
+  :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage) > div > div[style*="position:fixed"]{
+    position:fixed !important;top:var(--top-h) !important;left:0 !important;right:0 !important;transform:none !important;
+    width:100% !important;max-width:none !important;margin:0 !important;box-sizing:border-box;height:auto;min-height:51px;
+    padding:8px 14px !important;border:0 !important;border-bottom:1px solid var(--border) !important;border-radius:0 !important;
+    background:#fff !important;box-shadow:0 2px 8px rgba(0,0,0,.05) !important;z-index:50;
+  }
+  :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage) > div > div[style*="position:fixed"] h2{font-size:17px !important;}
+  :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage) > div{padding-top:73px !important;}
+}
 </style>
 </head>
 <body>
