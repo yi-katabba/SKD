@@ -2481,7 +2481,7 @@ input:checked+.slider:before{transform:translateX(22px);}
   body{display:block;background:#EEF3FC;}
   .app{max-width:none;width:auto;box-shadow:none;}
   body.has-side-nav .app{padding-top:var(--top-h);}
-  .app > .page{max-width:1180px;margin-left:auto;margin-right:auto;}
+  .app > .page{max-width:none;margin-left:auto;margin-right:auto;}
   .app > #loginPage{max-width:none;}
   /* --- navbar atas --- */
   .bottom-nav{
@@ -2527,8 +2527,8 @@ input:checked+.slider:before{transform:translateX(22px);}
   #navProfil:hover{background:#E3F2FD;}
   #navProfil.active{background:#fff;box-shadow:0 0 0 3px #FFB74D;}
   /* --- header halaman (fixed) turun di bawah navbar & sejajar konten --- */
-  body.has-side-nav div[style*="max-width:430px"]{top:var(--top-h) !important;max-width:1180px !important;}
-  body.has-side-nav #materiTabsBar{top:calc(var(--top-h) + 51px);max-width:1180px;}
+  body.has-side-nav div[style*="max-width:430px"]{top:var(--top-h) !important;max-width:none !important;}
+  body.has-side-nav #materiTabsBar{top:calc(var(--top-h) + 51px);max-width:none;}
   body:not(.has-side-nav) div[style*="max-width:430px"]{max-width:none !important;}
   /* --- isi halaman --- */
   .inner-page{max-width:none;padding:26px 36px;}
@@ -2639,7 +2639,7 @@ input:checked+.slider:before{transform:translateX(22px);}
     content:'';position:absolute;left:0;right:0;bottom:0;height:240px;pointer-events:none;z-index:0;
     background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 260' preserveAspectRatio='none'%3E%0A%3Cpath d='M0 150C150 90 300 120 450 170S780 250 1200 120V260H0Z' fill='white' fill-opacity='.45'/%3E%0A%3Cpath d='M0 200C200 150 380 210 620 225S1000 170 1200 205V260H0Z' fill='white' fill-opacity='.55'/%3E%0A%3C/svg%3E") center bottom/100% 100% no-repeat;
   }
-  #materiPage .mw-body,#materiContentPage .mw-body{position:relative;z-index:1;max-width:1252px;margin:0 auto;padding:22px 36px 20px !important;}
+  #materiPage .mw-body,#materiContentPage .mw-body{position:relative;z-index:1;max-width:none;margin:0 auto;padding:22px 36px 20px !important;}
   #materiContentPage .mw-body{padding-top:0 !important;}
 
   /* breadcrumb */
@@ -2652,7 +2652,7 @@ input:checked+.slider:before{transform:translateX(22px);}
   .mw-crumb .mw-home svg{width:18px;height:18px;}
   .mw-crumb .mw-sep{color:#8B93B5;flex-shrink:0;}
   .mw-crumb .mw-lnk{cursor:pointer;color:#1E1B4B;} .mw-crumb .mw-lnk:hover{text-decoration:underline;}
-  .mw-crumb-c{position:relative;z-index:1;width:calc(100% - 72px);max-width:1180px;margin:22px auto 16px;box-sizing:border-box;}
+  .mw-crumb-c{position:relative;z-index:1;width:calc(100% - 72px);max-width:none;margin:22px auto 16px;box-sizing:border-box;}
 
   /* warna per kategori (halaman isi) */
   #materiContentPage[data-cat="twk"]{--ac:#6D28D9;--ac-l:#A78BFA;--ac-bg:#F3EEFF;}
@@ -2725,7 +2725,7 @@ input:checked+.slider:before{transform:translateX(22px);}
   /* ====== HALAMAN ISI MATERI ====== */
   body #materiTabsBar{
     position:relative !important;top:auto !important;left:auto !important;transform:none !important;
-    height:68px;width:calc(100% - 72px) !important;max-width:1180px !important;margin:0 auto 22px;box-sizing:border-box;padding:0 14px;z-index:1;border:1px solid #E6EBF8;border-radius:20px;background:#fff;
+    height:68px;width:calc(100% - 72px) !important;max-width:none !important;margin:0 auto 22px;box-sizing:border-box;padding:0 14px;z-index:1;border:1px solid #E6EBF8;border-radius:20px;background:#fff;
     box-shadow:0 12px 26px -18px rgba(76,29,149,.45);
   }
   #materiTabsSpacer{display:none !important;}
@@ -2800,7 +2800,7 @@ input:checked+.slider:before{transform:translateX(22px);}
   /* header lama -> kartu breadcrumb */
   :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage) > div > div[style*="position:fixed"]{
     position:relative !important;top:auto !important;left:auto !important;transform:none !important;
-    width:calc(100% - 72px) !important;max-width:1180px !important;margin:22px auto 18px !important;box-sizing:border-box;
+    width:calc(100% - 72px) !important;max-width:none !important;margin:22px auto 18px !important;box-sizing:border-box;
     height:50px;padding:0 14px !important;border:1px solid #E6EBF8 !important;border-radius:18px;background:#fff !important;
     box-shadow:0 12px 26px -18px rgba(76,29,149,.45) !important;z-index:1;
   }
@@ -2808,11 +2808,11 @@ input:checked+.slider:before{transform:translateX(22px);}
   :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage) > div > div[style*="height:54px"]{display:none !important;}
   /* area isi */
   :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage) > div > div:not([style*="position:fixed"]):not([style*="height:54px"]):not(.mw-banner){
-    position:relative;z-index:1;box-sizing:border-box;max-width:1252px;margin-left:auto !important;margin-right:auto !important;
+    position:relative;z-index:1;box-sizing:border-box;max-width:none;margin-left:auto !important;margin-right:auto !important;
     padding-left:36px !important;padding-right:36px !important;
   }
   /* banner judul halaman */
-  .pg-banner{width:calc(100% - 72px);max-width:1180px;margin:0 auto 22px;box-sizing:border-box;height:118px;z-index:1;}
+  .pg-banner{width:calc(100% - 72px);max-width:none;margin:0 auto 22px;box-sizing:border-box;height:118px;z-index:1;}
   .pg-banner[data-pg="quizCepatPage"]{--b1:#E65100;--b2:#FB923C;}
   .pg-banner[data-pg="simulasiPage"]{--b1:#6A1B9A;--b2:#B05CD0;}
   .pg-banner[data-pg="statistikPage"]{--b1:#1565C0;--b2:#42A5F5;}
