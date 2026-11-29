@@ -3033,7 +3033,8 @@ input:checked+.slider:before{transform:translateX(22px);}
 .grid-soal.salah{background:linear-gradient(135deg,#C62828,#EF5350);color:#fff;border-color:transparent;}
 .grid-soal.belum{background:#fff;color:#E65100;border:1.5px solid #FFE0B2;box-shadow:none;}
 .grid-soal.benar::after,.grid-soal.salah::after{background:rgba(255,255,255,.75);}
-.grid-soal.dim{opacity:.28;}
+.grid-soal.dim{display:none !important;}
+.eval-grid-empty{display:none;grid-column:1/-1;text-align:center;color:#94A3B8;font-size:12px;padding:20px 0;}
 .grid-soal.cur{box-shadow:0 0 0 3px rgba(21,101,192,.45);}
 .eval-fab{display:none;}
 body.on-eval .eval-fab{
@@ -7097,14 +7098,16 @@ function toggleEvalSidebar(force){
 }
 function renderEvalGrid_(){
   const grid=document.getElementById('evalGrid');if(!grid)return;
-  grid.innerHTML=evalGridData.map((d,i)=>`<div class="grid-soal ${d.st} ${d.kat}" data-n="${i}" onclick="goToEvalSoal(${i})">${i+1}</div>`).join('');
+  grid.innerHTML=evalGridData.map((d,i)=>`<div class="grid-soal ${d.st} ${d.kat}" data-n="${i}" onclick="goToEvalSoal(${i})">${i+1}</div>`).join('')+'<div class="eval-grid-empty" id="evalGridEmpty">Tidak ada soal pada filter ini.</div>';
   applyEvalGridFilter_();
   updateEvalSpy_();
   syncEvalPanel_();
 }
 function applyEvalGridFilter_(){
   const a=document.querySelector('#evalFilter .eval-chip.active'),f=a?a.dataset.f:'all';
-  document.querySelectorAll('#evalGrid .grid-soal').forEach(c=>c.classList.toggle('dim',f!=='all'&&!c.classList.contains(f)));
+  let n=0;
+  document.querySelectorAll('#evalGrid .grid-soal').forEach(c=>{const hide=f!=='all'&&!c.classList.contains(f);c.classList.toggle('dim',hide);if(!hide)n++;});
+  const em=document.getElementById('evalGridEmpty');if(em)em.style.display=n?'none':'block';
 }
 function goToEvalSoal(i){
   playSound('select');
