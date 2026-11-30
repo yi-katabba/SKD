@@ -226,25 +226,25 @@ var paket4 = {
     pembahasan: "Pegawai magang termasuk kelompok yang mendapat pelatihan, dan kelompok itu tidak boleh bolos. Maka tidak ada pegawai magang yang boleh bolos."
   },
   { // No 8
-    sub: "Verbal (Analitis)", q: "Dalam lomba lari, Andi lebih cepat daripada Beni, Beni lebih cepat daripada Cici, Dedi lebih lambat daripada Cici, dan Eko lebih cepat daripada Andi. Siapakah yang finis paling akhir?",
+    sub: "Verbal (Analitik)", q: "Dalam lomba lari, Andi lebih cepat daripada Beni, Beni lebih cepat daripada Cici, Dedi lebih lambat daripada Cici, dan Eko lebih cepat daripada Andi. Siapakah yang finis paling akhir?",
     opt: ["Andi","Beni","Cici","Dedi","Eko"],
     a: 3,
     pembahasan: "Urutan dari tercepat: Eko > Andi > Beni > Cici > Dedi. Jadi Dedi finis paling akhir."
   },
   { // No 9
-    sub: "Verbal (Analitis)", q: "Empat rapat (P, Q, R, S) diadakan pada empat hari berturut-turut, Senin sampai Kamis, masing-masing satu rapat per hari. Rapat Q tidak diadakan pada hari Senin. Rapat R diadakan tepat sehari sebelum rapat S. Rapat P diadakan setelah rapat S. Rapat yang pasti diadakan pada hari Selasa adalah ...",
+    sub: "Verbal (Analitik)", q: "Empat rapat (P, Q, R, S) diadakan pada empat hari berturut-turut, Senin sampai Kamis, masing-masing satu rapat per hari. Rapat Q tidak diadakan pada hari Senin. Rapat R diadakan tepat sehari sebelum rapat S. Rapat P diadakan setelah rapat S. Rapat yang pasti diadakan pada hari Selasa adalah ...",
     opt: ["P","Q","R","S","Tidak dapat ditentukan"],
     a: 3,
     pembahasan: "R dan S berurutan, dan P setelah S. Jika R-S pada Selasa-Rabu, P harus Kamis dan Q harus Senin (tidak boleh). Jika R-S pada Rabu-Kamis, P tidak mungkin setelah S. Maka R pada Senin dan S pada Selasa; P dan Q mengisi Rabu dan Kamis."
   },
   { // No 10
-    sub: "Verbal (Analitis)", q: "Dina berkata, 'Eni berbohong.' Eni berkata, 'Fani berbohong.' Fani berkata, 'Dina dan Eni berbohong.' Jika hanya satu orang yang berkata jujur, siapakah dia?",
+    sub: "Verbal (Analitik)", q: "Dina berkata, 'Eni berbohong.' Eni berkata, 'Fani berbohong.' Fani berkata, 'Dina dan Eni berbohong.' Jika hanya satu orang yang berkata jujur, siapakah dia?",
     opt: ["Dina","Eni","Fani","Dina dan Fani","Tidak dapat ditentukan"],
     a: 1,
     pembahasan: "Jika Dina jujur, Eni berbohong sehingga Fani jujur (dua orang jujur, tidak sesuai). Jika Fani jujur, Dina dan Eni berbohong, tetapi Dina yang berbohong berarti Eni jujur (kontradiksi). Jika Eni jujur, Fani berbohong dan Dina berbohong, sehingga hanya Eni yang jujur."
   },
   { // No 11
-    sub: "Verbal (Analitis)", q: "Sebuah tim terdiri atas tiga orang yang dipilih dari lima pegawai: A, B, C, D, dan E. Aturannya: A dan B tidak boleh berada dalam tim yang sama; jika D ikut maka C harus ikut; E harus selalu ikut. Susunan tim yang mungkin adalah ...",
+    sub: "Verbal (Analitik)", q: "Sebuah tim terdiri atas tiga orang yang dipilih dari lima pegawai: A, B, C, D, dan E. Aturannya: A dan B tidak boleh berada dalam tim yang sama; jika D ikut maka C harus ikut; E harus selalu ikut. Susunan tim yang mungkin adalah ...",
     opt: ["A, B, dan E","B, D, dan E","A, C, dan E","A, C, dan D","B, C, dan D"],
     a: 2,
     pembahasan: "Opsi A melanggar aturan A dan B. Opsi B melanggar aturan D harus bersama C. Opsi D dan E tidak memuat E yang wajib ikut. Opsi C (A, C, E) memenuhi semua aturan."

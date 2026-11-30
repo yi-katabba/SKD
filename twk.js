@@ -853,7 +853,7 @@ var materiTWK = {
 <p>Kesimpulan adalah pernyataan akhir yang merangkum inti atau makna dari sebuah teks atau informasi. Kesimpulan dapat berbentuk eksplisit (tersurat) atau implisit (tersirat), bergantung pada cara informasi disampaikan. Dalam proses ini, terdapat dua keterampilan penting:</p>
 <p><strong>Interpretasi:</strong> Penafsiran terhadap informasi untuk memahami inti dari teks, termasuk hubungan sebab-akibat atau makna tersirat dalam kalimat-kalimatnya.</p>
 <p><strong>Integrasi:</strong> Penggabungan ide-ide pokok atau informasi penting untuk menciptakan pemahaman yang menyeluruh dan padu.</p>
-<p>Kedua keterampilan ini saling melengkapi dalam menghasilkan kesimpulan yang baik. Interpretasi memungkinkan pembaca memahami setiap bagian informasi, sedangkan integrasi menghubungkan bagian-bagian tersebut untuk membentuk gambaran yang utuh. Keterampilan ini tidak hanya penting dalam membaca, tetapi juga mengasah kemampuan berpikir kritis dan analitis.</p>
+<p>Kedua keterampilan ini saling melengkapi dalam menghasilkan kesimpulan yang baik. Interpretasi memungkinkan pembaca memahami setiap bagian informasi, sedangkan integrasi menghubungkan bagian-bagian tersebut untuk membentuk gambaran yang utuh. Keterampilan ini tidak hanya penting dalam membaca, tetapi juga mengasah kemampuan berpikir kritis dan analitik.</p>
 <h4>Ciri-ciri kesimpulan yang baik:</h4>
 <ul>
 <li><p>Ringkas: merangkum isi teks dalam beberapa kata atau kalimat.</p></li>

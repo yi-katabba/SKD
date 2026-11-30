@@ -858,7 +858,7 @@ var materiTIU = {
       nama: "Figural 9 Kotak",
       konten: `
 <h3>1. FIGURAL 9 KOTAK</h3>
-<p>Tes Figural atau tes gambar dalam SKD CPNS bertujuan untuk mengukur kemampuan analitis, logika visual, dan pola pikir peserta. Subtes ini penting karena membantu menilai kemampuan memahami pola, menemukan hubungan, dan menarik kesimpulan berdasarkan gambar.</p>
+<p>Tes Figural atau tes gambar dalam SKD CPNS bertujuan untuk mengukur kemampuan analitik, logika visual, dan pola pikir peserta. Subtes ini penting karena membantu menilai kemampuan memahami pola, menemukan hubungan, dan menarik kesimpulan berdasarkan gambar.</p>
 <p>Tes Figural terbagi menjadi:</p>
 <blockquote>
 <p>a. <strong>Figural Serial</strong> yaitu mengurutkan pola berdasarkan aturan tertentu.</p>
@@ -921,7 +921,7 @@ var materiTIU = {
       nama: "Figural",
       konten: `
 <h3>FIGURAL</h3>
-<p>Tes Figural atau tes gambar pada tes CPNS atau Kedinasan merupakan salah satu subtes yang digunakan untuk mengukur pemahaman analitis para peserta tes SKD. Tes figural yang ada di SKD terbagi menjadi 3 materi yaitu figural serial, figural analogi, dan figural ketidaksamaan.</p>
+<p>Tes Figural atau tes gambar pada tes CPNS atau Kedinasan merupakan salah satu subtes yang digunakan untuk mengukur pemahaman analitik para peserta tes SKD. Tes figural yang ada di SKD terbagi menjadi 3 materi yaitu figural serial, figural analogi, dan figural ketidaksamaan.</p>
 <h4>a. FIGURAL SERIAL</h4>
 <p><strong>1.</strong></p>
 <div class="mt-fig"><img src="images/materi-tiu/t9_s1_soal.png" alt="Gambar soal dan pembahasan" loading="lazy"></div>

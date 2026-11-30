@@ -226,25 +226,25 @@ var paket1 = {
     pembahasan: "Premis 1: sebagian toko buku buka pukul 08.00 (tidak semua). Premis 2: sebuah toko buku tidak buka pukul 08.00. Tidak ada informasi kapan toko itu buka, sehingga tidak bisa ditarik kesimpulan yang pasti."
   },
   {
-    sub: "Verbal (Analitis)", q: "Lima orang, yaitu A, B, C, D, dan E, mengantre di loket. A berdiri di depan B, C berdiri di belakang B, D berdiri di depan A, dan E berdiri di belakang C. Orang yang berdiri di urutan ketiga adalah...",
+    sub: "Verbal (Analitik)", q: "Lima orang, yaitu A, B, C, D, dan E, mengantre di loket. A berdiri di depan B, C berdiri di belakang B, D berdiri di depan A, dan E berdiri di belakang C. Orang yang berdiri di urutan ketiga adalah...",
     opt: ["A","B","C","D","E"],
     a: 1,
     pembahasan: "D di depan A, A di depan B, B di depan C, dan C di depan E, sehingga urutannya D – A – B – C – E. Urutan ketiga adalah B."
   },
   {
-    sub: "Verbal (Analitis)", q: "Rina, Sari, Tono, dan Udin masing-masing memiliki satu hobi yang berbeda: membaca, berenang, melukis, dan bermain gitar. Sari hobi melukis. Rina tidak hobi berenang dan melukis. Tono tidak hobi membaca dan bermain gitar. Udin tidak hobi bermain gitar. Hobi Rina adalah...",
+    sub: "Verbal (Analitik)", q: "Rina, Sari, Tono, dan Udin masing-masing memiliki satu hobi yang berbeda: membaca, berenang, melukis, dan bermain gitar. Sari hobi melukis. Rina tidak hobi berenang dan melukis. Tono tidak hobi membaca dan bermain gitar. Udin tidak hobi bermain gitar. Hobi Rina adalah...",
     opt: ["Membaca","Berenang","Melukis","Bermain gitar","Tidak dapat ditentukan"],
     a: 3,
     pembahasan: "Sari = melukis. Tono tidak membaca, tidak bermain gitar, dan melukis sudah dipakai Sari, jadi Tono = berenang. Tersisa membaca dan bermain gitar untuk Rina dan Udin. Karena Udin tidak bermain gitar, Udin = membaca dan Rina = bermain gitar."
   },
   {
-    sub: "Verbal (Analitis)", q: "Lima mata kuliah, yaitu P, Q, R, S, dan T, diajarkan pada hari Senin sampai Jumat, masing-masing satu mata kuliah per hari. T diajarkan pada hari Rabu. S diajarkan tepat sehari sebelum R. P diajarkan sebelum Q. Q diajarkan pada hari Jumat. Mata kuliah yang diajarkan pada hari Selasa adalah...",
+    sub: "Verbal (Analitik)", q: "Lima mata kuliah, yaitu P, Q, R, S, dan T, diajarkan pada hari Senin sampai Jumat, masing-masing satu mata kuliah per hari. T diajarkan pada hari Rabu. S diajarkan tepat sehari sebelum R. P diajarkan sebelum Q. Q diajarkan pada hari Jumat. Mata kuliah yang diajarkan pada hari Selasa adalah...",
     opt: ["P","Q","R","S","T"],
     a: 2,
     pembahasan: "Hari tersisa: Senin, Selasa, Kamis, Jumat. Q = Jumat. S dan R harus berurutan, dan satu-satunya pasangan hari berurutan yang tersisa adalah Senin–Selasa, jadi S = Senin dan R = Selasa. P = Kamis (sebelum Q). Mata kuliah hari Selasa adalah R."
   },
   {
-    sub: "Verbal (Analitis)", q: "Diketahui:<br>(1) Jika Andi hadir, maka Budi hadir.<br>(2) Jika Budi hadir, maka Citra tidak hadir.<br>(3) Citra hadir.<br>Kesimpulan yang pasti benar adalah...",
+    sub: "Verbal (Analitik)", q: "Diketahui:<br>(1) Jika Andi hadir, maka Budi hadir.<br>(2) Jika Budi hadir, maka Citra tidak hadir.<br>(3) Citra hadir.<br>Kesimpulan yang pasti benar adalah...",
     opt: ["Andi hadir dan Budi hadir","Andi hadir dan Budi tidak hadir","Andi tidak hadir dan Budi hadir","Andi tidak hadir dan Budi tidak hadir","Tidak dapat disimpulkan"],
     a: 3,
     pembahasan: "Citra hadir, maka dari (2) Budi tidak hadir (kontraposisi). Budi tidak hadir, maka dari (1) Andi tidak hadir (kontraposisi). Jadi Andi dan Budi sama-sama tidak hadir."

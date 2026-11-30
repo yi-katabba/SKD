@@ -226,25 +226,25 @@ var paket3 = {
     pembahasan: "Syarat berada di sebuah gedung ada 2, yaitu beratap dan tinggi. Dani berada di tempat yang tidak beratap dan tidak tinggi, maka Dani berada di bukan gedung."
   },
   { // No 38
-    sub: "Verbal (Analitis)", q: "Nilai ujian IPA Bayu lebih tinggi dari Budi dan lebih rendah dari Beni. Nilai ujian Cila lebih rendah dari Bayu, tetapi lebih tinggi dari Budi, sedangkan nilai ujian Doni lebih tinggi dari Budi dan Cila. Apabila dipilih tiga orang yang memiliki nilai terbaik, maka yang terpilih adalah...",
+    sub: "Verbal (Analitik)", q: "Nilai ujian IPA Bayu lebih tinggi dari Budi dan lebih rendah dari Beni. Nilai ujian Cila lebih rendah dari Bayu, tetapi lebih tinggi dari Budi, sedangkan nilai ujian Doni lebih tinggi dari Budi dan Cila. Apabila dipilih tiga orang yang memiliki nilai terbaik, maka yang terpilih adalah...",
     opt: ["Bayu, Beni, dan Cila","Bayu, Doni, dan Cila","Beni, Cila, dan Budi","Doni, Bayu, dan Beni","Doni, Cila, dan Beni"],
     a: 3,
     pembahasan: "- Bayu > Budi\n- Beni > Bayu\n- Bayu > Cila\n- Cila > Budi\n- Doni > Budi dan Doni > Cila\nUrutan tertinggi: Beni > Bayu > Cila > Budi, dan Doni > Cila > Budi\nTiga nilai tertinggi: Doni, Beni, dan Bayu"
   },
   { // No 39
-    sub: "Verbal (Analitis)", q: "Suatu keluarga mempunyai empat orang anak yang bergelar sarjana. A memperoleh gelar sarjana setelah B, C menjadi sarjana sebelum D, dan bersamaan dengan A. Siapakah yang menjadi sarjana yang paling awal?",
+    sub: "Verbal (Analitik)", q: "Suatu keluarga mempunyai empat orang anak yang bergelar sarjana. A memperoleh gelar sarjana setelah B, C menjadi sarjana sebelum D, dan bersamaan dengan A. Siapakah yang menjadi sarjana yang paling awal?",
     opt: ["A","B","C","D","A dan C"],
     a: 1,
     pembahasan: "B < A (A lulus setelah B)\nC < D (C lulus sebelum D)\nA = C (bersamaan)\nMaka: B < A = C < D\nYang paling awal adalah B."
   },
   { // No 40
-    sub: "Verbal (Analitis)", q: "Konvers dari pernyataan: \"Jika lolos passing grade TKD, maka bisa mengikuti TKB\" adalah...",
+    sub: "Verbal (Analitik)", q: "Konvers dari pernyataan: \"Jika lolos passing grade TKD, maka bisa mengikuti TKB\" adalah...",
     opt: ["Jika tidak lolos passing grade TKD, maka tidak bisa mengikuti TKB","Jika lolos passing grade TKD, maka bisa mengikuti TKB","Jika mengikuti TKB, maka tidak lolos passing grade TKD","Jika mengikuti TKB, maka lolos passing grade TKD","Jika mengikuti TKB, maka belum pasti lolos passing grade TKD"],
     a: 3,
     pembahasan: "Konvers dari pernyataan p → q adalah q → p. Jadi konversnya adalah \"Jika mengikuti TKB, maka lolos passing grade TKD.\""
   },
   { // No 41
-    sub: "Verbal (Analitis)", q: "Sebuah gerbong kereta api tampak dipenuhi penumpang hingga 12 orang penumpang terpaksa harus berdiri. Pada stasiun berikutnya 19 penumpang turun dan naik 8 orang. 7 penumpang kemudian turun di pemberhentian berikutnya tanpa ada seorangpun yang naik. Di stasiun berikutnya 6 orang naik tanpa seorangpun penumpang di dalam gerbong tersebut yang turun. Berapa kursi kosong di dalam gerbong tersebut setelah kereta api meninggalkan stasiun tersebut?",
+    sub: "Verbal (Analitik)", q: "Sebuah gerbong kereta api tampak dipenuhi penumpang hingga 12 orang penumpang terpaksa harus berdiri. Pada stasiun berikutnya 19 penumpang turun dan naik 8 orang. 7 penumpang kemudian turun di pemberhentian berikutnya tanpa ada seorangpun yang naik. Di stasiun berikutnya 6 orang naik tanpa seorangpun penumpang di dalam gerbong tersebut yang turun. Berapa kursi kosong di dalam gerbong tersebut setelah kereta api meninggalkan stasiun tersebut?",
     opt: ["Tidak ada kursi kosong","1 kursi kosong","2 kursi kosong","3 kursi kosong","4 kursi kosong"],
     a: 0,
     pembahasan: "Kondisi awal: 12 penumpang berdiri. Stasiun 1: 19 turun, 8 naik → sisa 7 kursi kosong, tapi ada 1 yang masih berdiri (karena 8 - 7 = 1). Stasiun 2: 7 turun → 6 kursi kosong. Stasiun 3: 6 naik → tidak ada kursi kosong."
