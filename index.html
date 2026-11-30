@@ -2319,6 +2319,8 @@ input:checked+.slider:before{transform:translateX(22px);}
 .quiz-nav2 .btn-daftar-soal{background:#E3F2FD;color:#1565C0;border:1.5px solid #BBDEFB;box-shadow:none !important;}
 .quiz-nav2 .btn-nav-off{background:#CBD5E1 !important;color:var(--dark) !important;border:1px solid #E2E8F0 !important;box-shadow:none !important;opacity:.4;pointer-events:none;}
 
+/* elemen khusus PC: disembunyikan di mobile */
+.nav-center,.btn-finish-pc,.sb-count{display:none;}
 /* ---- Navigasi kuis MOBILE: 1 baris  [Prev] [Daftar Soal + jumlah terjawab] [Next] [Selesai] ---- */
 .quiz-nav2 .nb-ico{display:none;width:22px;height:22px;flex-shrink:0;}
 .quiz-nav2 .ds-count{display:none;}
@@ -3060,19 +3062,31 @@ input:checked+.slider:before{transform:translateX(22px);}
   body.on-quiz .app > #quizPage{max-width:none;margin-left:0;margin-right:0;}
   body.on-quiz #quizPage > div > div:nth-child(3){padding-right:444px !important;}
   body.on-quiz #sidebar{
-    right:12px !important;top:var(--qp-top,130px);bottom:var(--qp-bottom,70px);height:auto;width:420px;transition:none;
+    right:12px !important;top:var(--qp-top,130px);bottom:0 !important;height:auto;width:420px;transition:none;
     border-radius:18px;z-index:60;box-shadow:0 14px 30px -18px rgba(13,71,161,.5);border:1px solid #E6ECF8;margin:12px 0;
   }
   body.on-quiz #sidebar .close-sidebar{display:none;}
+  body.on-quiz #sidebar .sb-count{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;background:rgba(255,255,255,.2);padding:4px 11px;border-radius:20px;white-space:nowrap;}
   body.on-quiz #sidebar .sidebar-header{padding:14px 18px;}
   body.on-quiz #sidebar .soal-grid{grid-template-columns:repeat(10,1fr);gap:6px;padding:12px;}
   body.on-quiz #sidebar .grid-soal{border-radius:9px;font-size:12px;}
   body.on-quiz #sidebar .grid-soal::after{width:10px;bottom:3px;}
   body.on-quiz #overlay{display:none !important;}
-  /* Prev | Next selebar area soal; Selesai selebar panel Daftar Soal */
-  #quizPage .quiz-nav2{grid-template-columns:1fr 1fr 420px;gap:12px;padding:12px;}
-  #quizPage .quiz-nav2 button{padding:12px 10px !important;font-size:15px;}
-  #quizPage .quiz-nav2 .btn-daftar-soal{display:none !important;}
+  /* Nav PC: [< Sebelumnya]  Soal X dari N + hint  [Selanjutnya >] ; Selesai di kanan timer */
+  #quizPage .quiz-nav2{grid-template-columns:auto 1fr auto;align-items:center;gap:16px;margin:10px 444px 12px 12px;padding:10px 14px;border:1px solid #E6ECF8;border-radius:18px;background:#fff;box-shadow:0 6px 18px -12px rgba(13,71,161,.35);}
+  #quizPage .quiz-nav2 button{padding:12px 22px !important;font-size:15px;min-width:170px;border-radius:14px !important;}
+  #quizPage .quiz-nav2 .nb-ico{display:block;width:18px;height:18px;}
+  #quizPage .quiz-nav2 .btn-prev{background:#fff;color:var(--dark);border:1px solid #E2E8F0;}
+  #quizPage .quiz-nav2 .btn-next{flex-direction:row-reverse;background:#0EA5E9;color:#fff;border:none;box-shadow:0 8px 14px -8px rgba(14,165,233,.7) !important;}
+  #quizPage .quiz-nav2 .btn-nav-off{background:#F1F5F9 !important;color:#A0AEC0 !important;border:1px solid #E2E8F0 !important;opacity:1;}
+  #quizPage .quiz-nav2 .btn-daftar-soal,#quizPage .quiz-nav2 .btn-finish{display:none !important;}
+  #quizPage .quiz-nav2 .nav-center{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;}
+  #quizPage .quiz-nav2 .nav-center b{font-size:16px;font-weight:800;color:var(--dark);}
+  #quizPage .quiz-nav2 .nav-center small{font-size:12.5px;color:var(--gray);}
+  #quizPage .quiz-nav2 .nav-center kbd{display:inline-block;min-width:22px;padding:1px 6px;margin:0 2px;border:1px solid #CBD5E1;border-bottom-width:2px;border-radius:6px;background:#F8FAFC;font-size:12px;font-weight:600;font-family:inherit;color:var(--dark);}
+  .btn-finish-pc{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;margin-left:12px;padding:6px 16px;border:none;border-radius:10px;background:linear-gradient(135deg,#00796B,#26A69A);color:#fff;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;}
+  .btn-finish-pc svg{width:16px;height:16px;}
+  .btn-finish-pc:active{transform:scale(.96);}
 }
 
 /* =====================================================================
@@ -3845,6 +3859,7 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
         <span id="timerDisplay" style="font-weight:800;color:var(--dark);">100:00</span>
         <span id="timerBadge" class="timer-badge on">⏱️ Timer ON</span>
       </div>
+      <button type="button" class="btn-finish-pc" onclick="konfirmSelesaiQuiz()" aria-label="Selesai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg><span>Selesai</span></button>
     </div>
     
     <!-- AREA SCROLL -->
@@ -3855,9 +3870,10 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
     
     <!-- NAVIGASI FIXED (2 kolom x 2 baris): Prev | Next ; Selesai | Daftar Soal -->
 <div class="quiz-nav2">
-  <button class="btn-prev" onclick="prevQuestion()" aria-label="Sebelumnya"><svg class="nb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span class="nb-txt">◀ Prev</span></button>
+  <button class="btn-prev" onclick="prevQuestion()" aria-label="Sebelumnya"><svg class="nb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span class="nb-txt">Sebelumnya</span></button>
+  <div class="nav-center"><b id="navCenterNo">Soal 1 dari 110</b><small>Tekan <kbd>←</kbd> <kbd>→</kbd> di keyboard untuk pindah soal</small></div>
   <button class="btn-daftar-soal" onclick="toggleSidebar()"><span class="ds-row"><span data-icon="icon_daftar_soal"></span> Daftar Soal</span><small class="ds-count" id="navAnsCount">0/0 terjawab</small></button>
-  <button id="btnNextFinish" class="btn-next" onclick="nextQuestion()" aria-label="Berikutnya"><svg class="nb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><span class="nb-txt">Next ▶</span></button>
+  <button id="btnNextFinish" class="btn-next" onclick="nextQuestion()" aria-label="Berikutnya"><svg class="nb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><span class="nb-txt">Selanjutnya</span></button>
   <button id="btnFinishQuiz" class="btn-finish" onclick="konfirmSelesaiQuiz()" aria-label="Selesai"><svg class="nb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg><span class="nb-txt">✅ Selesai</span></button>
 </div>    
   </div>
@@ -4386,6 +4402,7 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
 <div class="sidebar" id="sidebar">
   <div class="sidebar-header">
     <h3><span data-icon="icon_daftar_soal" class="ic-sm"></span> Daftar Soal</h3>
+    <span class="sb-count" id="sbAnsCount">0/0 terjawab</span>
     <button class="close-sidebar" onclick="toggleSidebar()">×</button>
   </div>
   <div style="display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden;">
@@ -7781,6 +7798,7 @@ function updateQuizMarquee(){
 function loadQuestion(){
   const n=curQ+1;
   document.getElementById('quizProgress').textContent=`Soal ${n}/${questions.length}`;
+  const _nc=document.getElementById('navCenterNo');if(_nc)_nc.textContent=`Soal ${n} dari ${questions.length}`;
   document.getElementById('quizQuestion').innerHTML=formatSoal(questions[curQ].question);
   const kat=questions[curQ].kategori||getCat(n).name;
   const hc=document.getElementById('quizHeaderCat');hc.textContent=`📍 ${kat}`;hc.className=`cat-pill qm-cat ${kat.toLowerCase()}`;
@@ -7794,7 +7812,7 @@ function loadQuestion(){
   });
   document.getElementById('quizOptions').innerHTML=html;
   const btn=document.getElementById('btnNextFinish');
-  btn.innerHTML='<svg class="nb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><span class="nb-txt">Next ▶</span>';btn.onclick=nextQuestion;
+  btn.innerHTML='<svg class="nb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><span class="nb-txt">Selanjutnya</span>';btn.onclick=nextQuestion;
   btn.className=(curQ===questions.length-1)?'btn-next btn-nav-off':'btn-next';
   updateGrid();
   const btnPrev=document.querySelector('.btn-prev');
@@ -7804,6 +7822,15 @@ function loadQuestion(){
 }
 function saveAnswer(){const sel=document.querySelector('input[name="ans"]:checked');if(sel){const idx=parseInt(sel.value);if(questions[curQ].isTKP)userScores[curQ]=questions[curQ].optionScores[idx];else userAnswers[curQ]=idx;updateGrid();saveQuizProgress_();}}
 function nextQuestion(){playSound('next');saveAnswer();if(curQ<questions.length-1){curQ++;loadQuestion();}}
+document.addEventListener('keydown',function(e){
+  if(!document.body.classList.contains('on-quiz')||!quizPanelPermanen_())return;
+  if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+  if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+  const t=e.target&&e.target.tagName;if(t==='INPUT'&&e.target.type!=='radio'||t==='TEXTAREA'||t==='SELECT')return;
+  const m=document.querySelector('.modal.show,.modal.open,.tm-overlay.show');if(m)return;
+  e.preventDefault();
+  if(e.key==='ArrowLeft')prevQuestion();else nextQuestion();
+});
 function prevQuestion(){playSound('prev');saveAnswer();if(curQ>0){curQ--;loadQuestion();}}
 function startTimer(){
   if(timerInterval)clearInterval(timerInterval);
@@ -7831,7 +7858,7 @@ function updateGrid(){
   }
   grid.innerHTML=html;
   const _ac=document.getElementById('navAnsCount');
-  if(_ac){let c=0;for(let i=0;i<questions.length;i++){const a=questions[i].isTKP?(userScores[i]!==null&&userScores[i]!==undefined):(userAnswers[i]!==null);if(a)c++;}_ac.textContent=c+'/'+questions.length+' terjawab';}
+  if(_ac){let c=0;for(let i=0;i<questions.length;i++){const a=questions[i].isTKP?(userScores[i]!==null&&userScores[i]!==undefined):(userAnswers[i]!==null);if(a)c++;}_ac.textContent=c+'/'+questions.length+' terjawab';const _sc=document.getElementById('sbAnsCount');if(_sc)_sc.textContent=c+'/'+questions.length+' terjawab';}
   syncQuizPanel_();
   if(quizPanelPermanen_()){const a=grid.querySelector('.grid-soal.active');if(a){const t=a.offsetTop-grid.offsetTop,b=t+a.offsetHeight;if(t<grid.scrollTop+8)grid.scrollTop=Math.max(0,t-12);else if(b>grid.scrollTop+grid.clientHeight-8)grid.scrollTop=b-grid.clientHeight+12;}}
 }
