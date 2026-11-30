@@ -3077,7 +3077,7 @@ input:checked+.slider:before{transform:translateX(22px);}
   #quizPage .quiz-nav2 button{padding:12px 22px !important;font-size:15px;min-width:170px;border-radius:14px !important;}
   #quizPage .quiz-nav2 .nb-ico{display:block;width:18px;height:18px;}
   #quizPage .quiz-nav2 .btn-prev{background:#fff;color:var(--dark);border:1px solid #E2E8F0;}
-  #quizPage .quiz-nav2 .btn-next{flex-direction:row-reverse;background:#0EA5E9;color:#fff;border:none;box-shadow:0 8px 14px -8px rgba(14,165,233,.7) !important;}
+  #quizPage .quiz-nav2 .btn-next{flex-direction:row-reverse;background:linear-gradient(135deg,#1565C0,#1E88E5);color:#fff;border:none;box-shadow:0 6px 12px -6px rgba(21,101,192,.6) !important;}
   #quizPage .quiz-nav2 .btn-nav-off{background:#F1F5F9 !important;color:#A0AEC0 !important;border:1px solid #E2E8F0 !important;opacity:1;}
   #quizPage .quiz-nav2 .btn-daftar-soal,#quizPage .quiz-nav2 .btn-finish{display:none !important;}
   #quizPage .quiz-nav2 .nav-center{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;}
@@ -7795,6 +7795,38 @@ function updateQuizMarquee(){
   if(mq&&window.ResizeObserver)new ResizeObserver(()=>updateQuizMarquee()).observe(mq);
   window.addEventListener('resize',()=>updateQuizMarquee());
 })();
+// ---- Transisi halus untuk soal bergambar (figural): gambar base64 di-decode dulu sebelum ditampilkan ----
+var _imgTok_=0,_preImgs_=[];
+function _imgSmooth_(){
+  try{
+    const qEl=document.getElementById('quizQuestion'),oEl=document.getElementById('quizOptions');
+    const imgs=Array.from(qEl.querySelectorAll('img')).concat(Array.from(oEl.querySelectorAll('img')));
+    const mark=i=>{try{if(typeof markSquareImg==='function')markSquareImg(i);}catch(e){}};
+    imgs.forEach(i=>{if(i.complete&&i.naturalWidth>0)mark(i);});
+    const pending=imgs.filter(i=>!(i.complete&&i.naturalWidth>0));
+    if(pending.length){
+      const tok=++_imgTok_;
+      qEl.style.visibility='hidden';oEl.style.visibility='hidden';
+      const show=()=>{if(tok!==_imgTok_)return;pending.forEach(mark);qEl.style.visibility='';oEl.style.visibility='';};
+      Promise.all(pending.map(i=>(i.decode?i.decode():Promise.resolve()).catch(()=>{}))).then(show);
+      setTimeout(show,1500);
+    }else{_imgTok_++;qEl.style.visibility='';oEl.style.visibility='';}
+    _preloadNeighbors_();
+  }catch(e){}
+}
+function _preloadNeighbors_(){
+  try{
+    [curQ-1,curQ+1,curQ+2].forEach(i=>{
+      const q=questions[i];if(!q)return;
+      const src=String(q.question||'')+(q.options||[]).join('');
+      const re=/<img[^>]*?src\s*=\s*["']([^"']+)["']/gi;let m;
+      while((m=re.exec(src))){
+        const im=new Image();im.src=m[1];if(im.decode)im.decode().catch(()=>{});
+        _preImgs_.push(im);if(_preImgs_.length>24)_preImgs_.shift();
+      }
+    });
+  }catch(e){}
+}
 function loadQuestion(){
   const n=curQ+1;
   document.getElementById('quizProgress').textContent=`Soal ${n}/${questions.length}`;
@@ -7811,6 +7843,7 @@ function loadQuestion(){
     html+=`<label class="option" onclick="playSound('select')"><input type="radio" name="ans" value="${idx}" ${checked?'checked':''}><span class="choice-letter">${PREFIXES[idx]}</span><span class="choice-text">${fmtOpt(opt)}</span></label>`;
   });
   document.getElementById('quizOptions').innerHTML=html;
+  _imgSmooth_();
   const btn=document.getElementById('btnNextFinish');
   btn.innerHTML='<svg class="nb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><span class="nb-txt">Selanjutnya</span>';btn.onclick=nextQuestion;
   btn.className=(curQ===questions.length-1)?'btn-next btn-nav-off':'btn-next';
