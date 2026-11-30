@@ -629,6 +629,17 @@ input:checked+.slider:before{transform:translateX(22px);}
 .cat-pill.twk{background:#EDE7F6;color:#7B1FA2;}
 .cat-pill.tiu{background:#FFF3E0;color:#E65100;}
 .cat-pill.tkp{background:#E0F2F1;color:#00695C;}
+/* ===== Label kategori + sublabel di baris "Soal x/y" (marquee jika kepanjangan) ===== */
+.qm-left{display:flex;align-items:center;gap:8px;min-width:0;flex:1;}
+.qm-marq{display:block;min-width:0;overflow:hidden;position:relative;}
+.qm-track{display:inline-flex;align-items:center;white-space:nowrap;will-change:transform;}
+.qm-grp{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;}
+.qm-cat{padding:2px 9px;font-size:11px;line-height:1.35;white-space:nowrap;}
+.qm-marq.run{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%);}
+.qm-marq.run .qm-track{animation:qmScroll var(--qm-dur,12s) linear infinite;}
+.qm-marq.run:hover .qm-track{animation-play-state:paused;}
+@keyframes qmScroll{from{transform:translateX(0);}to{transform:translateX(var(--qm-dist,-100px));}}
+@media (prefers-reduced-motion:reduce){.qm-marq.run .qm-track{animation:none;}.qm-marq.run{overflow-x:auto;scrollbar-width:none;}}
 .sub-pill{display:inline-block;padding:1px 7px;border-radius:10px;font-size:9.5px;font-weight:700;line-height:1.35;background:#EEF2FF;color:#3949AB;border:1px solid #C5CAE9;}
 .sub-pill.twk{background:#EDE7F6;color:#7B1FA2;border-color:#D1C4E9;}
 .sub-pill.tiu{background:#FFF3E0;color:#E65100;border-color:#FFE0B2;}
@@ -2307,6 +2318,24 @@ input:checked+.slider:before{transform:translateX(22px);}
 .quiz-nav2 .btn-prev{background:#CBD5E1;color:var(--dark);border:1px solid #E2E8F0;box-shadow:none !important;}
 .quiz-nav2 .btn-daftar-soal{background:#E3F2FD;color:#1565C0;border:1.5px solid #BBDEFB;box-shadow:none !important;}
 .quiz-nav2 .btn-nav-off{background:#CBD5E1 !important;color:var(--dark) !important;border:1px solid #E2E8F0 !important;box-shadow:none !important;opacity:.4;pointer-events:none;}
+
+/* ---- Navigasi kuis MOBILE: 1 baris  [Prev] [Daftar Soal + jumlah terjawab] [Next] [Selesai] ---- */
+.quiz-nav2 .nb-ico{display:none;width:22px;height:22px;flex-shrink:0;}
+.quiz-nav2 .ds-count{display:none;}
+.quiz-nav2 .ds-row{display:inline-flex;align-items:center;gap:8px;}
+@media (max-width:899px), (hover:none), (pointer:coarse){
+  #quizPage .quiz-nav2{grid-template-columns:52px 1fr 52px 64px;gap:8px;padding:10px 12px;padding-bottom:calc(10px + env(safe-area-inset-bottom, 0px));}
+  #quizPage .quiz-nav2 button{min-height:54px;padding:6px 4px !important;}
+  #quizPage .quiz-nav2 .nb-txt{display:none;}
+  #quizPage .quiz-nav2 .nb-ico{display:block;}
+  #quizPage .quiz-nav2 .btn-prev{background:#E8EDF7;color:#1565C0;border:none;box-shadow:none !important;}
+  #quizPage .quiz-nav2 .btn-next{background:linear-gradient(135deg,#1565C0,#1E88E5);color:#fff;border:none;box-shadow:0 6px 12px -6px rgba(21,101,192,.6) !important;}
+  #quizPage .quiz-nav2 .btn-finish{color:#fff;}
+  #quizPage .quiz-nav2 .btn-finish .nb-ico{width:26px;height:26px;}
+  #quizPage .quiz-nav2 .btn-daftar-soal{flex-direction:column;gap:2px;font-size:14.5px;order:0;}
+  #quizPage .quiz-nav2 .btn-daftar-soal .ds-count{display:block;font-size:11px;font-weight:600;line-height:1.1;color:#4A78B5;}
+  #quizPage .quiz-nav2 .btn-nav-off{background:#EEF1F6 !important;color:#A0AEC0 !important;border:none !important;box-shadow:none !important;opacity:1;}
+}
 /* ---- Latihan Cepat: main ---- */
 #quizCepatPlayPage .qc-play-header{
   border-radius:22px;border:1px solid #E6ECF8;
@@ -2461,7 +2490,7 @@ input:checked+.slider:before{transform:translateX(22px);}
 .choice-text img,.eval-opt-text img,.qc-opt-text img{display:block;max-width:100%;height:auto;margin:2px 0;border-radius:4px;zoom:.75;}
 
 /* ===== Ukuran gambar soal & jawaban (Pengaturan Sistem) =====
-   Lebar = ukuran dasar x skala. --iw = lebar asli gambar (diisi script). Sedang = skala 1. */
+   Lebar = ukuran dasar x skala. --iw = lebar asli gambar (diisi script). Normal = skala 1. */
 .qc-q-txt img,.question-txt img,.evaluasi-item .soal-isi img,.pembahasan-box img,
 .qc-q-txt img.img-sq,.question-txt img.img-sq,.evaluasi-item .soal-isi img.img-sq{
   width:calc(min(var(--iw,9999px),80%) * var(--img-s-soal)) !important;
@@ -2488,7 +2517,7 @@ input:checked+.slider:before{transform:translateX(22px);}
 /* ================= MODE WEB (layar lebar >= 900px) =================
    Menu bawah berubah jadi NAVBAR ATAS: logo di kiri, menu di tengah,
    lonceng notifikasi + avatar profil di kanan. HP tidak berubah. */
-.nav-brand,.nav-extra,.nav-more,.nav-bell{display:none;}
+.nav-brand,.nav-extra,.nav-more,.nav-bell,.nav-theme{display:none;}
 .nav-right{display:contents;}
 @media (min-width:900px) and (hover:hover) and (pointer:fine){
   :root{--top-h:60px;}
@@ -2534,6 +2563,10 @@ input:checked+.slider:before{transform:translateX(22px);}
   .nav-bell{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;
     border:none;background:rgba(255,255,255,.16);font-size:18px;cursor:pointer;}
   .nav-bell:hover{background:rgba(255,255,255,.28);}
+  .nav-theme{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;
+    border:none;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;padding:0;}
+  .nav-theme:hover{background:rgba(255,255,255,.28);}
+  .nav-theme svg{width:20px;height:20px;}
   #navProfil{width:40px;height:40px;padding:0;border-radius:50%;background:#fff;box-shadow:none;}
   #navProfil .nav-label{display:none;}
   #navProfil .nav-icon{display:flex;width:24px;height:24px;margin:0;align-items:center;justify-content:center;}
@@ -3536,13 +3569,13 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
       <div class="akun-info-card" style="margin-bottom:12px;">
         <div class="fontsize-block">
           <div class="fontsize-head">
-            <span class="fontsize-head-left">🔤 Ukuran Font Soal &amp; Jawaban</span>
-            <span class="fontsize-preview-badge" id="fsSoalBadge">Sedang</span>
+            <span class="fontsize-head-left">🔤 Ukuran Teks Soal &amp; Jawaban</span>
+            <span class="fontsize-preview-badge" id="fsSoalBadge">Normal</span>
           </div>
           <div class="fontsize-row" id="fsSoalRow">
             <button type="button" class="fontsize-btn" data-scale="0.7"><span class="fb-a">A</span><span class="fb-l">X-Kecil</span></button>
             <button type="button" class="fontsize-btn" data-scale="0.85"><span class="fb-a">A</span><span class="fb-l">Kecil</span></button>
-            <button type="button" class="fontsize-btn" data-scale="1"><span class="fb-a">A</span><span class="fb-l">Sedang</span></button>
+            <button type="button" class="fontsize-btn" data-scale="1"><span class="fb-a">A</span><span class="fb-l">Normal</span></button>
             <button type="button" class="fontsize-btn" data-scale="1.15"><span class="fb-a">A</span><span class="fb-l">Besar</span></button>
             <button type="button" class="fontsize-btn" data-scale="1.3"><span class="fb-a">A</span><span class="fb-l">X-Besar</span></button>
           </div>
@@ -3564,13 +3597,13 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
         </div>
         <div class="fontsize-block">
           <div class="fontsize-head">
-            <span class="fontsize-head-left">🔡 Ukuran Font Lainnya</span>
-            <span class="fontsize-preview-badge" id="fsUmumBadge">Sedang</span>
+            <span class="fontsize-head-left">🔡 Ukuran Teks Lainnya</span>
+            <span class="fontsize-preview-badge" id="fsUmumBadge">Normal</span>
           </div>
           <div class="fontsize-row" id="fsUmumRow">
             <button type="button" class="fontsize-btn" data-scale="0.7"><span class="fb-a">A</span><span class="fb-l">X-Kecil</span></button>
             <button type="button" class="fontsize-btn" data-scale="0.85"><span class="fb-a">A</span><span class="fb-l">Kecil</span></button>
-            <button type="button" class="fontsize-btn" data-scale="1"><span class="fb-a">A</span><span class="fb-l">Sedang</span></button>
+            <button type="button" class="fontsize-btn" data-scale="1"><span class="fb-a">A</span><span class="fb-l">Normal</span></button>
             <button type="button" class="fontsize-btn" data-scale="1.15"><span class="fb-a">A</span><span class="fb-l">Besar</span></button>
             <button type="button" class="fontsize-btn" data-scale="1.3"><span class="fb-a">A</span><span class="fb-l">X-Besar</span></button>
           </div>
@@ -3579,12 +3612,12 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
         <div class="fontsize-block">
           <div class="fontsize-head">
             <span class="fontsize-head-left">🖼️ Ukuran Gambar Soal</span>
-            <span class="fontsize-preview-badge" id="imgSoalBadge">Sedang</span>
+            <span class="fontsize-preview-badge" id="imgSoalBadge">Normal</span>
           </div>
           <div class="fontsize-row" id="imgSoalRow">
             <button type="button" class="fontsize-btn" data-scale="0.5"><span class="fb-sq"><i style="width:7px;height:7px"></i></span><span class="fb-l">X-Kecil</span></button>
             <button type="button" class="fontsize-btn" data-scale="0.7"><span class="fb-sq"><i style="width:10px;height:10px"></i></span><span class="fb-l">Kecil</span></button>
-            <button type="button" class="fontsize-btn" data-scale="1"><span class="fb-sq"><i style="width:13px;height:13px"></i></span><span class="fb-l">Sedang</span></button>
+            <button type="button" class="fontsize-btn" data-scale="1"><span class="fb-sq"><i style="width:13px;height:13px"></i></span><span class="fb-l">Normal</span></button>
             <button type="button" class="fontsize-btn" data-scale="1.25"><span class="fb-sq"><i style="width:16px;height:16px"></i></span><span class="fb-l">Besar</span></button>
             <button type="button" class="fontsize-btn" data-scale="1.5"><span class="fb-sq"><i style="width:19px;height:19px"></i></span><span class="fb-l">X-Besar</span></button>
           </div>
@@ -3597,12 +3630,12 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
         <div class="fontsize-block">
           <div class="fontsize-head">
             <span class="fontsize-head-left">🖼️ Ukuran Gambar Jawaban</span>
-            <span class="fontsize-preview-badge" id="imgJawabBadge">Sedang</span>
+            <span class="fontsize-preview-badge" id="imgJawabBadge">Normal</span>
           </div>
           <div class="fontsize-row" id="imgJawabRow">
             <button type="button" class="fontsize-btn" data-scale="0.5"><span class="fb-sq"><i style="width:7px;height:7px"></i></span><span class="fb-l">X-Kecil</span></button>
             <button type="button" class="fontsize-btn" data-scale="0.7"><span class="fb-sq"><i style="width:10px;height:10px"></i></span><span class="fb-l">Kecil</span></button>
-            <button type="button" class="fontsize-btn" data-scale="1"><span class="fb-sq"><i style="width:13px;height:13px"></i></span><span class="fb-l">Sedang</span></button>
+            <button type="button" class="fontsize-btn" data-scale="1"><span class="fb-sq"><i style="width:13px;height:13px"></i></span><span class="fb-l">Normal</span></button>
             <button type="button" class="fontsize-btn" data-scale="1.25"><span class="fb-sq"><i style="width:16px;height:16px"></i></span><span class="fb-l">Besar</span></button>
             <button type="button" class="fontsize-btn" data-scale="1.5"><span class="fb-sq"><i style="width:19px;height:19px"></i></span><span class="fb-l">X-Besar</span></button>
           </div>
@@ -3803,13 +3836,12 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
       <span id="quizTitle" style="font-size:16px;font-weight:800;color:var(--dark);flex:1;display:flex;align-items:center;gap:8px;"><span data-icon="icon_menu_latihan" class="ic-sm"></span> Latihan SKD</span>
       <button id="btnBookmarkQ" class="btn-bookmark-q" onclick="toggleBookmarkCurrent()" title="Tandai soal ini">🏷️</button>
       <button id="btnTampilanQ" class="btn-tampilan-q" onclick="openTampilan()" title="Pengaturan tampilan" aria-label="Tampilan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Tampilan</span></button>
-      <div id="quizHeaderCat" class="cat-pill twk">TWK</div>
     </div>
     
     <!-- META INFO -->
     <div style="flex-shrink:0;background:#F8FAFC;padding:8px 16px;display:flex;justify-content:space-between;align-items:center;font-size:13px;border-bottom:1px solid var(--border);">
-      <span style="display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap;"><span id="quizProgress" style="color:var(--gray);white-space:nowrap;">Soal 1/110</span><span id="quizSub" class="sub-pill" style="display:none;"></span></span>
-      <div>
+      <span class="qm-left"><span id="quizProgress" style="color:var(--gray);white-space:nowrap;">Soal 1/110</span><span class="qm-marq" id="qmMarq"><span class="qm-track" id="qmTrack"><span class="qm-grp" id="qmGrp"><span id="quizHeaderCat" class="cat-pill qm-cat twk">TWK</span><span id="quizSub" class="sub-pill" style="display:none;"></span></span></span></span></span>
+      <div style="flex-shrink:0;margin-left:10px;">
         <span id="timerDisplay" style="font-weight:800;color:var(--dark);">100:00</span>
         <span id="timerBadge" class="timer-badge on">⏱️ Timer ON</span>
       </div>
@@ -3823,10 +3855,10 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
     
     <!-- NAVIGASI FIXED (2 kolom x 2 baris): Prev | Next ; Selesai | Daftar Soal -->
 <div class="quiz-nav2">
-  <button class="btn-prev" onclick="prevQuestion()">◀ Prev</button>
-  <button id="btnNextFinish" class="btn-next" onclick="nextQuestion()">Next ▶</button>
-  <button id="btnFinishQuiz" class="btn-finish" onclick="konfirmSelesaiQuiz()">✅ Selesai</button>
-  <button class="btn-daftar-soal" onclick="toggleSidebar()"><span data-icon="icon_daftar_soal"></span> Daftar Soal</button>
+  <button class="btn-prev" onclick="prevQuestion()" aria-label="Sebelumnya"><svg class="nb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span class="nb-txt">◀ Prev</span></button>
+  <button class="btn-daftar-soal" onclick="toggleSidebar()"><span class="ds-row"><span data-icon="icon_daftar_soal"></span> Daftar Soal</span><small class="ds-count" id="navAnsCount">0/0 terjawab</small></button>
+  <button id="btnNextFinish" class="btn-next" onclick="nextQuestion()" aria-label="Berikutnya"><svg class="nb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><span class="nb-txt">Next ▶</span></button>
+  <button id="btnFinishQuiz" class="btn-finish" onclick="konfirmSelesaiQuiz()" aria-label="Selesai"><svg class="nb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg><span class="nb-txt">✅ Selesai</span></button>
 </div>    
   </div>
 </div>
@@ -4564,6 +4596,7 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
   <div class="nav-more"><button class="nav-item nav-more-btn" type="button"><div class="nav-label">Lainnya ▾</div></button>
     <div class="nav-more-menu"><button class="nav-item" data-page="petunjukPage" onclick="playSound('menu');goTo('petunjukPage')"><div class="nav-icon">💡</div><div class="nav-label">Petunjuk</div></button><button class="nav-item" data-page="tentangPage" onclick="playSound('menu');goTo('tentangPage')"><div class="nav-icon">ℹ️</div><div class="nav-label">Tentang</div></button></div></div>
   <div class="nav-right">
+    <button class="nav-theme" id="navThemeBtn" type="button" aria-label="Mode gelap" title="Mode gelap / terang" onclick="toggleDarkMode()"><svg id="navThemeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
     <button class="nav-bell" type="button" aria-label="Notifikasi" onclick="playSound('menu');toggleNotifPanel()">🔔</button>
   <button class="nav-item" id="navProfil" onclick="navTo('akunPage','navProfil')">
     <div class="nav-icon" data-icon="icon_profil"></div>
@@ -6078,7 +6111,7 @@ function getSoundEnabled(){const v=localStorage.getItem('soundEnabled');return v
 function setSoundEnabled(v){localStorage.setItem('soundEnabled',v);}
 
 // ========== FONT SIZE SETTINGS ==========
-const FS_LABELS={'0.7':'X-Kecil','0.85':'Kecil','1':'Sedang','1.15':'Besar','1.3':'X-Besar'};
+const FS_LABELS={'0.7':'X-Kecil','0.85':'Kecil','1':'Normal','1.15':'Besar','1.3':'X-Besar'};
 function getFontScale(type){
   const v=localStorage.getItem('fontScale_'+type);
   return v===null?'1':v;
@@ -6099,7 +6132,7 @@ function syncFontScaleUI(type,val){
       btn.classList.toggle('active', btn.dataset.scale===String(val));
     });
   }
-  if(badge)badge.textContent=FS_LABELS[String(val)]||'Sedang';
+  if(badge)badge.textContent=FS_LABELS[String(val)]||'Normal';
 }
 function initFontScaleControls(){
   ['soal','umum'].forEach(type=>{
@@ -6131,6 +6164,9 @@ function syncTampilanUI(){
   if(sw){sw.classList.toggle('on',on);sw.setAttribute('aria-checked',on?'true':'false');}
   if(st)st.textContent=on?'Aktif':'Nonaktif';
   if(ic)ic.innerHTML=on?TM_MOON:TM_SUN;
+  const nti=document.getElementById('navThemeIcon'),ntb=document.getElementById('navThemeBtn');
+  if(nti)nti.innerHTML=on?TM_SUN:TM_MOON;
+  if(ntb){const t=on?'Ganti ke mode terang':'Ganti ke mode gelap';ntb.title=t;ntb.setAttribute('aria-label',t);}
   const cur=String(getFontScale('soal'));
   document.querySelectorAll('#tmSizeRow .tm-size').forEach(b=>b.classList.toggle('active',b.dataset.scale===cur));
 }
@@ -6149,14 +6185,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeTampilan();});
 applyDarkMode(getDarkMode());
 
 // ---- Ukuran gambar soal & jawaban ----
-const IMG_LABELS={'0.5':'X-Kecil','0.7':'Kecil','1':'Sedang','1.25':'Besar','1.5':'X-Besar'};
+const IMG_LABELS={'0.5':'X-Kecil','0.7':'Kecil','1':'Normal','1.25':'Besar','1.5':'X-Besar'};
 const IMG_TYPES={soal:{row:'imgSoalRow',badge:'imgSoalBadge'},jawab:{row:'imgJawabRow',badge:'imgJawabBadge'}};
 function getImgScale(type){const v=localStorage.getItem('imgScale_'+type);return (v!==null&&IMG_LABELS[v])?v:'1';}
 function applyImgScale(type,val){document.documentElement.style.setProperty('--img-s-'+type,val);}
 function syncImgScaleUI(type,val){
   const c=IMG_TYPES[type],row=document.getElementById(c.row),badge=document.getElementById(c.badge);
   if(row)row.querySelectorAll('.fontsize-btn').forEach(b=>b.classList.toggle('active',b.dataset.scale===String(val)));
-  if(badge)badge.textContent=IMG_LABELS[String(val)]||'Sedang';
+  if(badge)badge.textContent=IMG_LABELS[String(val)]||'Normal';
 }
 function initImgScaleControls(){
   Object.keys(IMG_TYPES).forEach(type=>{
@@ -7720,13 +7756,36 @@ function setSubPill(el,q,kat){
   if(sb){el.textContent=sb;el.className='sub-pill '+String(kat||'').toLowerCase();el.style.display='';}
   else{el.textContent='';el.style.display='none';}
 }
+// Marquee label kategori/sublabel: bergeser pelan kanan→kiri hanya bila lebarnya melebihi ruang yang ada
+function updateQuizMarquee(){
+  const mq=document.getElementById('qmMarq'),tr=document.getElementById('qmTrack'),g=document.getElementById('qmGrp');
+  if(!mq||!tr||!g)return;
+  tr.querySelectorAll('.qm-clone').forEach(c=>c.remove());
+  mq.classList.remove('run');tr.style.removeProperty('--qm-dist');
+  const gw=g.offsetWidth,avail=mq.clientWidth;
+  if(!gw||!avail||gw<=avail)return;
+  const GAP=28,c=g.cloneNode(true);
+  c.removeAttribute('id');c.classList.add('qm-clone');c.setAttribute('aria-hidden','true');
+  c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
+  c.style.marginLeft=GAP+'px';tr.appendChild(c);
+  const dist=gw+GAP;
+  tr.style.setProperty('--qm-dist',(-dist)+'px');
+  tr.style.setProperty('--qm-dur',Math.max(6,dist/22)+'s');
+  mq.classList.add('run');
+}
+(function(){
+  const mq=document.getElementById('qmMarq');
+  if(mq&&window.ResizeObserver)new ResizeObserver(()=>updateQuizMarquee()).observe(mq);
+  window.addEventListener('resize',()=>updateQuizMarquee());
+})();
 function loadQuestion(){
   const n=curQ+1;
   document.getElementById('quizProgress').textContent=`Soal ${n}/${questions.length}`;
   document.getElementById('quizQuestion').innerHTML=formatSoal(questions[curQ].question);
   const kat=questions[curQ].kategori||getCat(n).name;
-  const hc=document.getElementById('quizHeaderCat');hc.textContent=`📍 ${kat}`;hc.className=`cat-pill ${kat.toLowerCase()}`;
+  const hc=document.getElementById('quizHeaderCat');hc.textContent=`📍 ${kat}`;hc.className=`cat-pill qm-cat ${kat.toLowerCase()}`;
   setSubPill(document.getElementById('quizSub'),questions[curQ],kat);
+  updateQuizMarquee();requestAnimationFrame(updateQuizMarquee);
   updateBookmarkBtn();
   let html='';
   questions[curQ].options.forEach((opt,idx)=>{
@@ -7735,7 +7794,7 @@ function loadQuestion(){
   });
   document.getElementById('quizOptions').innerHTML=html;
   const btn=document.getElementById('btnNextFinish');
-  btn.textContent='Next ▶';btn.onclick=nextQuestion;
+  btn.innerHTML='<svg class="nb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg><span class="nb-txt">Next ▶</span>';btn.onclick=nextQuestion;
   btn.className=(curQ===questions.length-1)?'btn-next btn-nav-off':'btn-next';
   updateGrid();
   const btnPrev=document.querySelector('.btn-prev');
@@ -7771,6 +7830,8 @@ function updateGrid(){
     html+=`<div class="grid-soal ${st} ${kat}" onclick="goToSoal(${i})">${i+1}</div>`;
   }
   grid.innerHTML=html;
+  const _ac=document.getElementById('navAnsCount');
+  if(_ac){let c=0;for(let i=0;i<questions.length;i++){const a=questions[i].isTKP?(userScores[i]!==null&&userScores[i]!==undefined):(userAnswers[i]!==null);if(a)c++;}_ac.textContent=c+'/'+questions.length+' terjawab';}
   syncQuizPanel_();
   if(quizPanelPermanen_()){const a=grid.querySelector('.grid-soal.active');if(a){const t=a.offsetTop-grid.offsetTop,b=t+a.offsetHeight;if(t<grid.scrollTop+8)grid.scrollTop=Math.max(0,t-12);else if(b>grid.scrollTop+grid.clientHeight-8)grid.scrollTop=b-grid.clientHeight+12;}}
 }
