@@ -1546,20 +1546,27 @@ html.dark #homePage .menu-sec .menu-item{background:#1E2338;}
 #homePage .stat-card>*,#homePage .streak-card>*{position:relative;z-index:1;}
 
 /* --- kartu progres --- */
-#homePage .hero-card{border-radius:16px;padding:18px 18px 18px;}
-#homePage .hero-label span{background:rgba(255,255,255,.75);border:1px solid color-mix(in srgb,var(--bar1) 35%,#fff);color:#1E4FD0;}
-#homePage .hero-count{color:#475569;}
+#homePage .hero-card{
+  border-radius:16px;padding:18px 18px 18px;
+  background:linear-gradient(135deg,#6FA8FF 0%,#9CC4FF 38%,#C9DFFF 72%,#EAF3FF 100%);
+  border:1px solid #6FA0EE;
+  box-shadow:0 10px 22px -12px rgba(37,99,235,.5),0 1px 2px rgba(30,41,80,.06);
+}
+#homePage .hero-card::before{background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.28),rgba(255,255,255,0) 65%);}
+#homePage .hero-card::after{background:none;}
+#homePage .hero-label span{background:linear-gradient(135deg,#8FB8F5,#B5D1FA);border:1px solid #7FAAF0;color:#1E3FA8;}
+#homePage .hero-count{color:#334155;}
 #homePage .hero-count strong{color:#1B2A4E;}
-#homePage .hero-progbar{background:rgba(37,99,235,.14);box-shadow:inset 0 1px 2px rgba(30,41,80,.12);}
-#homePage .hero-progbar-fill{background:linear-gradient(90deg,#60A5FA,#2563EB);box-shadow:0 0 8px rgba(37,99,235,.35);}
+#homePage .hero-progbar{background:linear-gradient(90deg,#7DA9EF,#A3C4F7);box-shadow:inset 0 1px 2px rgba(30,41,80,.12);}
+#homePage .hero-progbar-fill{background:linear-gradient(90deg,#1D4ED8,#3B82F6,#60A5FA);box-shadow:0 0 8px rgba(37,99,235,.4);}
 #homePage .btn-lanjut{background:linear-gradient(135deg,#3B82F6,#2563EB);color:#fff;box-shadow:0 8px 16px -8px rgba(37,99,235,.7);}
 #homePage .btn-lanjut .play-icon{background:#fff;color:#2563EB;box-shadow:0 2px 6px rgba(30,41,80,.2);}
 #homePage .btn-lanjut>span:last-child{color:#fff !important;}
-#homePage .donut-bg{stroke:rgba(37,99,235,.16);}
+#homePage .donut-bg{stroke:rgba(37,99,235,.22);}
 #homePage .donut-fill{stroke:#2563EB;filter:drop-shadow(0 0 3px rgba(37,99,235,.35));}
 #homePage .donut-center{color:#1B2A4E;}
-#homePage .donut-center::before{background:rgba(255,255,255,.7);border:1px solid color-mix(in srgb,var(--bar1) 25%,#fff);}
-#homePage .donut-lbl{color:#64748b;opacity:1;}
+#homePage .donut-center::before{background:linear-gradient(135deg,#A9C9FA,#D3E4FD);border:1px solid #8DB6F5;}
+#homePage .donut-lbl{color:#475569;opacity:1;}
 #homePage .building-img{display:none;}
 
 /* --- kartu statistik --- */
@@ -1584,6 +1591,61 @@ html.dark #homePage .menu-sec .menu-item{background:#1E2338;}
 #homePage .streak-right{border-left:3px solid color-mix(in srgb,#F2701B 45%,#fff);}
 #homePage .quote-text{color:#334155;}
 #homePage .quote-author{color:#EA580C;}
+
+/* --- kartu progres v2: gradasi biru soft + hiasan --- */
+#homePage .hero-card{
+  border-radius:20px;padding:20px 18px 20px;
+  background:
+    radial-gradient(120% 90% at 0% 0%,rgba(255,255,255,.38) 0%,rgba(255,255,255,0) 55%),
+    linear-gradient(135deg,#5E9CFF 0%,#8DBBFF 40%,#BBD6FF 72%,#DCEAFF 100%);
+  border:1px solid rgba(255,255,255,.75);
+  box-shadow:0 18px 32px -16px rgba(37,99,235,.65),0 2px 6px rgba(30,64,175,.12),inset 0 1px 0 rgba(255,255,255,.7);
+}
+#homePage .hero-card::before{
+  left:auto;top:auto;right:-50px;bottom:-70px;width:200px;height:200px;
+  background:radial-gradient(circle,rgba(255,255,255,.45) 0%,rgba(255,255,255,0) 68%);
+}
+#homePage .hero-card::after{
+  left:0;top:0;width:100%;height:100%;border-radius:0;
+  background-image:radial-gradient(rgba(255,255,255,.55) 1.1px,transparent 1.5px);
+  background-size:16px 16px;
+  -webkit-mask-image:linear-gradient(135deg,#000 0%,transparent 55%);
+  mask-image:linear-gradient(135deg,#000 0%,transparent 55%);
+  opacity:.55;
+}
+#homePage .hero-deco{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+#homePage .hero-label>span{
+  display:inline-flex;align-items:center;gap:7px;
+  background:rgba(255,255,255,.38);border:1px solid rgba(255,255,255,.8);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  padding:4px 13px 4px 5px;color:#16398F;font-weight:700;
+  box-shadow:0 4px 10px -6px rgba(30,64,175,.5);
+}
+#homePage .hero-label .ic-sm{width:26px;height:26px;padding:0;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:50%;background:linear-gradient(135deg,#3B82F6,#1D4ED8);color:#fff;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 3px 6px -2px rgba(29,78,216,.7);}
+#homePage .hero-label .ic-sm svg{width:15px;height:15px !important;flex:none;}
+#homePage .hero-count{color:#1E3A8A;font-weight:600;}
+#homePage .hero-count strong{color:#0B2A6F;font-size:40px;font-weight:900;text-shadow:0 2px 0 rgba(255,255,255,.45);}
+#homePage .hero-progbar{
+  height:12px;border-radius:12px;overflow:hidden;
+  background:rgba(23,58,150,.20);box-shadow:inset 0 2px 4px rgba(15,42,120,.25),0 1px 0 rgba(255,255,255,.55);
+}
+#homePage .hero-progbar-fill{
+  border-radius:12px;
+  background:linear-gradient(180deg,rgba(255,255,255,.45) 0%,rgba(255,255,255,0) 55%),linear-gradient(90deg,#1D4ED8,#3B82F6 60%,#7DB5FF);
+  box-shadow:0 0 12px rgba(37,99,235,.55);
+}
+#homePage .btn-lanjut{
+  background:linear-gradient(135deg,#1D4ED8 0%,#3B82F6 100%);
+  box-shadow:0 12px 20px -10px rgba(29,78,216,.85),inset 0 1px 0 rgba(255,255,255,.35);
+  border:1px solid rgba(255,255,255,.35);
+}
+#homePage .donut-wrap{width:96px;height:96px;filter:drop-shadow(0 8px 10px rgba(29,78,216,.25));}
+#homePage .donut-wrap svg{width:96px;height:96px;}
+#homePage .donut-bg{stroke:rgba(255,255,255,.55);stroke-width:8;}
+#homePage .donut-fill{stroke:url(#hdg);stroke-width:8;filter:none;}
+#homePage .donut-center::before{inset:14px;background:linear-gradient(145deg,rgba(255,255,255,.75),rgba(255,255,255,.35));border:1px solid rgba(255,255,255,.85);}
+#homePage .donut-pct{color:#0B2A6F;font-size:21px;}
+#homePage .donut-lbl{color:#1E3A8A;font-weight:600;}
 
 /* mode gelap */
 html.dark #homePage .home-top-sec{background:linear-gradient(180deg,#171B2E,#141829);}
@@ -3576,6 +3638,39 @@ html.dark #appDialog .modal-box > div:first-child svg{filter:invert(.92) hue-rot
 .ad-cancel{background:#F1F5F9;color:var(--dark);border:1px solid #E2E8F0 !important;}
 html.dark .ad-ok{filter:invert(.92) hue-rotate(180deg);}
 html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-modal-danger,html.dark .btn-mulai-qc,html.dark .btn-mulai-review,html.dark .btn-mulai-simulasi,html.dark .btn-next,html.dark .btn-qc-home,html.dark .btn-qc-lain,html.dark .btn-qc-next,html.dark .btn-qc-ulang,html.dark .btn-r-eval,html.dark .btn-r-home,html.dark .btn-r-ulangi,html.dark .btn-reset,html.dark .btn-sidebar,html.dark .tm-done{filter:invert(.92) hue-rotate(180deg);}
+
+/* =====================================================================
+   NAVIGASI BAWAH (mobile) — gaya diseragamkan dgn kartu Menu Utama
+   ===================================================================== */
+.nav-art{display:none;}
+@media not all and (min-width:900px) and (hover:hover) and (pointer:fine){
+  .bottom-nav{
+    background:#fff;
+    border-top:1px solid rgba(99,102,241,.16);
+    padding:6px 8px calc(6px + env(safe-area-inset-bottom));gap:6px;
+    box-shadow:0 -8px 20px -10px rgba(37,99,235,.28);
+  }
+  .bottom-nav .nav-item{
+    --bar1:#3B82F6;--bar2:#2563EB;
+    position:relative;overflow:hidden;isolation:isolate;
+    border-radius:0;padding:6px 0 7px;border:none;
+    -webkit-tap-highlight-color:transparent;
+  }
+  #navStat{--bar1:#FB7185;--bar2:#E11D48;}
+  #navProfil{--bar1:#7C83F5;--bar2:#4F46E5;}
+  .bottom-nav .nav-item .nav-art+.nav-icon{display:none;}
+  .bottom-nav .nav-art{display:block;position:relative;z-index:1;width:24px;height:24px;margin:0 0 3px;
+    color:#94A3B8;transition:.15s;}
+  .bottom-nav .nav-art svg{display:block;width:100%;height:100%;}
+  .bottom-nav .nav-item .nav-label{position:relative;z-index:1;font-size:10.5px;font-weight:700;color:#94A3B8;}
+  .bottom-nav .nav-item.active .nav-art{color:#1565C0;}
+  .bottom-nav .nav-item.active .nav-label{color:#1565C0;font-weight:800;}
+  .bottom-nav .nav-active-dot{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:34px;height:3px;margin:0;border-radius:3px 3px 0 0;z-index:2;}
+  .bottom-nav .nav-item.active .nav-active-dot{background:#1565C0 !important;}
+  html.dark .bottom-nav{background:#171B2E;border-top-color:rgba(255,255,255,.06);}
+  html.dark .bottom-nav .nav-item .nav-label,html.dark .bottom-nav .nav-item.active .nav-label{color:#E6EAFB;}
+  html.dark .bottom-nav .nav-art,html.dark .bottom-nav .nav-item.active .nav-art{color:#E6EAFB;}
+}
 </style>
 </head>
 <body>
@@ -3649,7 +3744,7 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
       </div>
       <div class="hero-right">
         <div class="donut-wrap">
-          <svg viewBox="0 0 80 80"><circle class="donut-bg" cx="40" cy="40" r="32"/><circle class="donut-fill" id="donutFill" cx="40" cy="40" r="32"/></svg>
+          <svg viewBox="0 0 80 80"><defs><linearGradient id="hdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1D4ED8"/><stop offset="1" stop-color="#5AA2FF"/></linearGradient></defs><circle class="donut-bg" cx="40" cy="40" r="32"/><circle class="donut-fill" id="donutFill" cx="40" cy="40" r="32"/></svg>
           <div class="donut-center">
             <div class="donut-pct" id="donutPct">0%</div>
             <div class="donut-lbl">Selesai</div>
@@ -3657,6 +3752,9 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
         </div>
       </div>
       <div class="building-img">🏛️</div>
+      <svg class="hero-deco" viewBox="0 0 400 220" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<g fill="none" stroke="#fff"><circle cx="352" cy="30" r="62" stroke-opacity=".30" stroke-width="2"/><circle cx="352" cy="30" r="98" stroke-opacity=".20" stroke-width="2"/><circle cx="352" cy="30" r="136" stroke-opacity=".12" stroke-width="2"/></g>
+<g fill="#fff"><circle cx="150" cy="200" r="3" opacity=".5"/><circle cx="300" cy="188" r="2.500" opacity=".55"/><circle cx="24" cy="120" r="2.500" opacity=".5"/></g></svg>
     </div>
   </div>
 
@@ -5071,11 +5169,13 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
 <div class="bottom-nav" id="bottomNav" style="display:none;">
   <div class="nav-brand"><b>🎓 Latihan SKD CPNS</b><small>Versi <span class="app-ver">4.4</span></small></div>
   <button class="nav-item active" id="navHome" onclick="navTo('homePage','navHome')">
+    <span class="nav-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></span>
     <div class="nav-icon" data-icon="icon_home"></div>
     <div class="nav-label">Home</div>
     <div class="nav-active-dot"></div>
   </button>
   <button class="nav-item" id="navLatihan" onclick="navTo('quizlistPage','navLatihan')">
+    <span class="nav-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 9h6M9 13h6M9 17h3.5"/></svg></span>
     <div class="nav-icon" data-icon="icon_latihan"></div>
     <div class="nav-label">Latihan</div>
     <div class="nav-active-dot" style="background:transparent;"></div>
@@ -5084,6 +5184,7 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
   <button class="nav-item nav-extra" data-page="quizCepatPage" onclick="playSound('menu');goTo('quizCepatPage')"><div class="nav-icon">⚡</div><div class="nav-label">Latihan Cepat</div></button>
   <button class="nav-item nav-extra" data-page="simulasiPage" onclick="playSound('menu');goTo('simulasiPage')"><div class="nav-icon">🖥️</div><div class="nav-label">Simulasi CAT</div></button>
   <button class="nav-item" id="navStat" onclick="navTo('statistikPage','navStat')">
+    <span class="nav-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V12M12 20V5M19 20v-9"/></svg></span>
     <div class="nav-icon" data-icon="icon_statistik"></div>
     <div class="nav-label">Statistik</div>
     <div class="nav-active-dot" style="background:transparent;"></div>
@@ -5095,6 +5196,7 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
     <button class="nav-theme" id="navThemeBtn" type="button" aria-label="Mode gelap" title="Mode gelap / terang" onclick="toggleDarkMode()"><svg id="navThemeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
     <button class="nav-bell" type="button" aria-label="Notifikasi" onclick="playSound('menu');toggleNotifPanel()">🔔</button>
   <button class="nav-item" id="navProfil" onclick="navTo('akunPage','navProfil')">
+    <span class="nav-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1-4 4-6 7.500-6s6.500 2 7.500 6"/></svg></span>
     <div class="nav-icon" data-icon="icon_profil"></div>
     <div class="nav-label">Profil</div>
     <div class="nav-active-dot" style="background:transparent;"></div>
