@@ -1363,6 +1363,96 @@ input:checked+.slider:before{transform:translateX(22px);}
   #homePage .menu-item-name{font-size:calc(14.5px * var(--fs-scale-umum));}
 }
 
+
+/* ---- Menu utama v2: kartu gradasi + ilustrasi (mobile) ---- */
+#homePage .menu-sec{
+  position:relative;margin-top:10px;padding:2px 0 22px;
+  background:
+    radial-gradient(130% 60% at 100% 0%,rgba(167,139,250,.30),transparent 60%),
+    radial-gradient(90% 50% at 0% 48%,rgba(96,165,250,.26),transparent 62%),
+    radial-gradient(110% 50% at 100% 100%,rgba(251,146,180,.22),transparent 62%),
+    linear-gradient(180deg,#F5F4FF 0%,#EEF2FF 55%,#F3F0FF 100%);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 28px,#000 calc(100% - 36px),transparent 100%);
+          mask-image:linear-gradient(180deg,transparent 0,#000 28px,#000 calc(100% - 36px),transparent 100%);
+}
+#homePage .menu-sec .section-title{padding:26px 16px 14px;font-size:20px;font-weight:800;letter-spacing:-.3px;color:#1B2A4E;}
+#homePage .menu-sec .section-title::before{
+  display:block;content:"";width:7px;height:26px;border-radius:6px;
+  background:linear-gradient(180deg,#FF5470,#E11D48);box-shadow:0 4px 10px -3px rgba(225,29,72,.55);
+}
+#homePage .menu-sec .section-title::after{
+  content:"";flex:1;height:1px;margin-left:6px;
+  background:linear-gradient(90deg,rgba(99,102,241,.35),transparent);
+}
+#homePage .menu-sec .menu-grid{gap:12px;padding:6px 16px 4px;}
+#homePage .menu-sec .menu-item{
+  --g:rgba(37,99,235,.14);--bar1:#3B82F6;--bar2:#2563EB;
+  position:relative;overflow:hidden;isolation:isolate;
+  aspect-ratio:1/1.1;min-height:0;border-radius:24px;
+  background:
+    radial-gradient(120% 70% at 50% 0%,var(--g),transparent 70%),
+    linear-gradient(180deg,#fff 0%,#FAFBFF 100%);
+  border:1px solid rgba(255,255,255,.95);
+  box-shadow:0 14px 26px -16px color-mix(in srgb,var(--bar2) 70%,transparent),0 2px 6px rgba(30,41,80,.05),inset 0 1px 0 #fff;
+  -webkit-tap-highlight-color:transparent;
+}
+#homePage .menu-sec .menu-item:nth-child(2){--g:rgba(147,92,255,.16);--bar1:#A06BFF;--bar2:#7B3FE4;}
+#homePage .menu-sec .menu-item:nth-child(3){--g:rgba(255,140,40,.18);--bar1:#FFA24A;--bar2:#F2701B;}
+#homePage .menu-sec .menu-item:nth-child(4){--g:rgba(34,197,140,.17);--bar1:#4ADE9C;--bar2:#16A877;}
+#homePage .menu-sec .menu-item:nth-child(5){--g:rgba(255,190,40,.20);--bar1:#FFC83D;--bar2:#F59E0B;}
+#homePage .menu-sec .menu-item:nth-child(6){--g:rgba(99,102,241,.16);--bar1:#7C83F5;--bar2:#4F46E5;}
+#homePage .menu-sec .menu-item:nth-child(7){--g:rgba(244,63,94,.15);--bar1:#FB7185;--bar2:#E11D48;}
+#homePage .menu-sec .menu-item:nth-child(8){--g:rgba(14,165,233,.16);--bar1:#38BDF8;--bar2:#0EA5C8;}
+#homePage .menu-sec .menu-item:nth-child(9){--g:rgba(100,116,139,.14);--bar1:#8EA0BE;--bar2:#52627F;}
+/* tab warna di bawah kartu */
+#homePage .menu-sec .menu-item::after{
+  display:block;content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);
+  width:48%;height:5px;border-radius:5px 5px 0 0;
+  background:linear-gradient(90deg,var(--bar1),var(--bar2));z-index:2;
+}
+#homePage .menu-sec .menu-item::before{
+  content:"";position:absolute;left:50%;bottom:5px;transform:translateX(-50%);
+  width:16px;height:3px;border-radius:4px 4px 0 0;background:var(--bar2);z-index:2;
+}
+#homePage .menu-sec .menu-item-left{
+  position:relative;z-index:1;flex:1;width:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:10px 4px 14px;gap:0;text-align:center;
+}
+/* blob gradasi di belakang ikon */
+#homePage .menu-sec .menu-icon-wrap{
+  position:relative;width:68px;height:62px;margin:0 0 6px;border-radius:0;
+  background:none;box-shadow:none;color:inherit;overflow:visible;
+}
+#homePage .menu-sec .menu-icon-wrap::before{
+  content:"";position:absolute;inset:-6px -12px -4px;z-index:0;
+  border-radius:58% 42% 55% 45% / 52% 58% 42% 48%;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--bar1) 38%,transparent),color-mix(in srgb,var(--bar1) 12%,transparent) 70%,transparent);
+}
+#homePage .menu-sec .menu-icon-wrap .mi-art{
+  position:relative;z-index:1;display:block;width:100%;height:100%;
+  filter:drop-shadow(0 6px 6px color-mix(in srgb,var(--bar2) 30%,transparent));
+}
+#homePage .menu-sec .mi-art .spk{color:var(--bar1);opacity:.85;}
+#homePage .menu-sec .menu-item-name{
+  font-size:calc(12.5px * var(--fs-scale-umum));font-weight:800;line-height:1.2;letter-spacing:-.1px;
+  color:#1B2A4E;text-align:center;white-space:nowrap;
+}
+#homePage .menu-sec .menu-item:active{transform:scale(.96);}
+@media(max-width:350px){
+  #homePage .menu-sec .menu-grid{gap:9px;padding-left:12px;padding-right:12px;}
+  #homePage .menu-sec .menu-icon-wrap{width:58px;height:54px;}
+  #homePage .menu-sec .menu-item-name{font-size:calc(11.5px * var(--fs-scale-umum));}
+}
+@media(min-width:600px){
+  #homePage .menu-sec .menu-grid{gap:16px;padding-left:24px;padding-right:24px;}
+  #homePage .menu-sec .menu-icon-wrap{width:84px;height:76px;margin-bottom:8px;}
+  #homePage .menu-sec .menu-item-name{font-size:calc(14.5px * var(--fs-scale-umum));}
+}
+html.dark #homePage .menu-sec{background:linear-gradient(180deg,#171B2E,#141829);}
+html.dark #homePage .menu-sec .menu-item{background:radial-gradient(120% 70% at 50% 0%,var(--g),transparent 70%),#1E2338;border-color:rgba(255,255,255,.06);}
+html.dark #homePage .menu-sec .menu-item-name,html.dark #homePage .menu-sec .section-title{color:#E6EAFB;}
+
 /* =====================================================================
    PILIH LATIHAN SKD — redesign statis (tanpa animasi/transition baru).
    Hanya berlaku di #quizlistPage.
@@ -2716,7 +2806,7 @@ input:checked+.slider:before{transform:translateX(22px);}
 /* ---- Home mode web ---- */
 #homeWeb{display:none;}
 @media (min-width:900px) and (hover:hover) and (pointer:fine){
-  #homePage > .top-header,#homePage > .hero-card-wrap,#homePage > .stats-row,#homePage > .streak-section,#homePage > .section-title,#homePage > .menu-grid{display:none;}
+  #homePage > .top-header,#homePage > .hero-card-wrap,#homePage > .stats-row,#homePage > .streak-section,#homePage > .section-title,#homePage > .menu-grid,#homePage > .menu-sec{display:none;}
   body{background:radial-gradient(circle at 0 100%,#D6E4FA 0,transparent 38%),radial-gradient(circle at 100% 100%,#DCE8FB 0,transparent 34%),#F1F6FE;}
   #homeWeb{display:block;padding:22px 24px 44px;}
   .hw-ic{display:flex;align-items:center;justify-content:center;width:84px;height:84px;border-radius:50%;flex-shrink:0;}
@@ -3466,11 +3556,18 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
     </div>
   </div>
 
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="mi-spk" viewBox="0 0 10 10"><path d="M5 0c.5 3 2 4.500 5 5-3 .5-4.500 2-5 5-.5-3-2-4.500-5-5 3-.5 4.500-2 5-5z" fill="currentColor"/></symbol></defs></svg>
+  <div class="menu-sec">
   <div class="section-title">Menu Utama</div>
   <div class="menu-grid">
     <div class="menu-item" onclick="playSound('menu');goTo('quizlistPage')">
       <div class="menu-item-left">
-        <div class="menu-icon-wrap blue" data-icon="icon_menu_latihan"></div>
+        <div class="menu-icon-wrap"><svg class="mi-art" viewBox="0 0 96 96" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="l1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#E6EFFF"/></linearGradient><linearGradient id="l2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5B9BFF"/><stop offset="1" stop-color="#2457D6"/></linearGradient></defs>
+<rect x="14" y="16" width="52" height="64" rx="9" fill="url(#l1)" stroke="#2F66E0" stroke-width="4"/>
+<g fill="none" stroke="#2F66E0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M23 34l4 4 7-8M23 50l4 4 7-8M23 66l4 4 7-8"/></g>
+<g stroke="#2F66E0" stroke-width="4" stroke-linecap="round"><path d="M41 34h15M41 50h12M41 66h8"/></g>
+<g transform="rotate(38 68 50)"><rect x="62" y="16" width="14" height="46" rx="3" fill="url(#l2)"/><path d="M62 62h14l-7 14z" fill="#FFE2B8"/><path d="M66 70.5h6l-3 5.5z" fill="#2457D6"/><rect x="62" y="16" width="14" height="7" rx="3" fill="#9CC2FF"/></g>
+<use href="#mi-spk" class="spk s1" x="2" y="22" width="9" height="9"/><use href="#mi-spk" class="spk s2" x="84" y="14" width="11" height="11"/></svg></div>
         <div class="menu-item-name">Latihan</div>
         <div class="menu-item-desc">Kerjakan soal berdasarkan kategori paket</div>
       </div>
@@ -3478,7 +3575,12 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
     </div>
     <div class="menu-item" onclick="playSound('menu');goTo('simulasiPage')">
       <div class="menu-item-left">
-        <div class="menu-icon-wrap purple" data-icon="icon_menu_simulasi"></div>
+        <div class="menu-icon-wrap"><svg class="mi-art" viewBox="0 0 96 96" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="s1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9B6BFF"/><stop offset="1" stop-color="#6A33D8"/></linearGradient><linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#EDE4FF"/></linearGradient></defs>
+<rect x="9" y="17" width="78" height="50" rx="8" fill="url(#s1)"/>
+<rect x="14" y="22" width="68" height="38" rx="4" fill="url(#s2)"/>
+<text x="48" y="49" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" font-weight="800" font-size="22" fill="#5A28C8" letter-spacing="1">CAT</text>
+<path d="M42 67h12l3 11H39z" fill="#6A33D8"/><rect x="30" y="77" width="36" height="6" rx="3" fill="#4B1FB0"/>
+<use href="#mi-spk" class="spk s1" x="2" y="22" width="9" height="9"/><use href="#mi-spk" class="spk s2" x="84" y="14" width="11" height="11"/></svg></div>
         <div class="menu-item-name">Simulasi CAT</div>
         <div class="menu-item-desc">Pengalaman seperti ujian asli</div>
       </div>
@@ -3486,7 +3588,13 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
     </div>
     <div class="menu-item" onclick="playSound('menu');goTo('quizCepatPage')">
       <div class="menu-item-left">
-        <div class="menu-icon-wrap orange" data-icon="icon_menu_kuis"></div>
+        <div class="menu-icon-wrap"><svg class="mi-art" viewBox="0 0 96 96" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="c1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFA24A"/><stop offset="1" stop-color="#F2591B"/></linearGradient></defs>
+<rect x="41" y="7" width="14" height="8" rx="3" fill="#F2591B"/><rect x="45" y="13" width="6" height="6" fill="#F2591B"/>
+<path d="M72 21l6-6" stroke="#F2591B" stroke-width="5" stroke-linecap="round"/>
+<circle cx="52" cy="52" r="31" fill="url(#c1)"/><circle cx="52" cy="52" r="24" fill="#fff"/>
+<path d="M52 52V36" stroke="#F2591B" stroke-width="4.5" stroke-linecap="round"/><circle cx="52" cy="52" r="4" fill="#F2591B"/>
+<g stroke="#F2591B" stroke-width="3.5" stroke-linecap="round" opacity=".9"><path d="M4 42h14M2 52h14M8 62h12"/></g>
+<use href="#mi-spk" class="spk s1" x="2" y="22" width="9" height="9"/><use href="#mi-spk" class="spk s2" x="84" y="14" width="11" height="11"/></svg></div>
         <div class="menu-item-name">Latihan Cepat</div>
         <div class="menu-item-desc">Latihan singkat 5 menit</div>
       </div>
@@ -3494,7 +3602,12 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
     </div>
     <div class="menu-item" onclick="playSound('menu');goTo('materiPage')">
       <div class="menu-item-left">
-        <div class="menu-icon-wrap teal" data-icon="icon_menu_materi"></div>
+        <div class="menu-icon-wrap"><svg class="mi-art" viewBox="0 0 96 96" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="m1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#33C8A0"/><stop offset="1" stop-color="#0E8A6A"/></linearGradient><linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#DDF5EC"/></linearGradient></defs>
+<path d="M6 24l40 7v46L6 70z" fill="url(#m1)"/><path d="M90 24l-40 7v46l40-7z" fill="url(#m1)"/>
+<path d="M11 27l34 6v39l-34-6z" fill="url(#m2)"/><path d="M85 27l-34 6v39l34-6z" fill="url(#m2)"/>
+<g stroke="#2DAE8A" stroke-width="3" stroke-linecap="round"><path d="M17 38l22 4M17 47l22 4M17 56l22 4M79 38l-22 4M79 47l-22 4M79 56l-22 4"/></g>
+<path d="M46 31h4v46h-4z" fill="#0E8A6A"/><path d="M4 74l42 8 44-8" fill="none" stroke="#0E8A6A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#mi-spk" class="spk s1" x="2" y="22" width="9" height="9"/><use href="#mi-spk" class="spk s2" x="84" y="14" width="11" height="11"/></svg></div>
         <div class="menu-item-name">Materi</div>
         <div class="menu-item-desc">Ringkasan TWK, TIU, dan TKP</div>
       </div>
@@ -3502,7 +3615,14 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
     </div>
     <div class="menu-item" onclick="playSound('menu');goTo('peringkatPage')">
       <div class="menu-item-left">
-        <div class="menu-icon-wrap cyan"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16"><path d="M1 11a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1zm5-4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zm5-5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1z"/></svg></div>
+        <div class="menu-icon-wrap"><svg class="mi-art" viewBox="0 0 96 96" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="p1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFD84D"/><stop offset="1" stop-color="#F29A12"/></linearGradient></defs>
+<g fill="none" stroke="#E9A21C" stroke-width="3" stroke-linecap="round"><path d="M22 62c-10-8-12-20-8-30M74 62c10-8 12-20 8-30"/></g>
+<g fill="#F4B633"><ellipse cx="14" cy="42" rx="3.5" ry="6" transform="rotate(-25 14 42)"/><ellipse cx="14" cy="55" rx="3.5" ry="6" transform="rotate(-45 14 55)"/><ellipse cx="82" cy="42" rx="3.5" ry="6" transform="rotate(25 82 42)"/><ellipse cx="82" cy="55" rx="3.5" ry="6" transform="rotate(45 82 55)"/></g>
+<path d="M28 14h40v22c0 13-9 21-20 21S28 49 28 36z" fill="url(#p1)"/>
+<path d="M28 20h-8c-3 0-3 8 2 13 3 3 6 3 7 3M68 20h8c3 0 3 8-2 13-3 3-6 3-7 3" fill="none" stroke="#F29A12" stroke-width="4" stroke-linecap="round"/>
+<path d="M44 56h8v12h-8z" fill="#E08B0B"/><path d="M34 68h28l3 9H31z" fill="#B8620E"/><rect x="29" y="76" width="38" height="7" rx="2.5" fill="#8A4510"/>
+<path d="M48 22l3.6 7.4 8 1.1-5.8 5.6 1.4 8L48 40.200l-7.200 3.900 1.400-8-5.800-5.600 8-1.100z" fill="#fff"/>
+<use href="#mi-spk" class="spk s1" x="2" y="22" width="9" height="9"/><use href="#mi-spk" class="spk s2" x="84" y="14" width="11" height="11"/></svg></div>
         <div class="menu-item-name">Peringkat</div>
         <div class="menu-item-desc">Bandingkan skor dengan peserta lain</div>
       </div>
@@ -3510,7 +3630,12 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
     </div>
     <div class="menu-item" onclick="playSound('menu');goTo('pencapaianPage')">
       <div class="menu-item-left">
-        <div class="menu-icon-wrap yellow" data-icon="icon_menu_pencapaian"></div>
+        <div class="menu-icon-wrap"><svg class="mi-art" viewBox="0 0 96 96" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="a1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7C7CF5"/><stop offset="1" stop-color="#3A3FC0"/></linearGradient><linearGradient id="a2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6D8DFF"/><stop offset="1" stop-color="#3347C6"/></linearGradient></defs>
+<path d="M30 54l-8 32 14-7 7 9 7-30z" fill="url(#a2)"/><path d="M66 54l8 32-14-7-7 9-7-30z" fill="#3A4FD0"/>
+<path d="M48 8l9 4 10-1 5 9 8 6-3 10 3 10-8 6-5 9-10-1-9 4-9-4-10 1-5-9-8-6 3-10-3-10 8-6 5-9 10 1z" fill="url(#a1)"/>
+<circle cx="48" cy="38" r="17" fill="#4A4FD0" stroke="#A9B4FF" stroke-width="3"/>
+<path d="M48 27l3.800 7.800 8.500 1.200-6.200 6 1.500 8.500L48 46.500l-7.600 4 1.500-8.500-6.200-6 8.500-1.200z" fill="#fff"/>
+<use href="#mi-spk" class="spk s1" x="2" y="22" width="9" height="9"/><use href="#mi-spk" class="spk s2" x="84" y="14" width="11" height="11"/></svg></div>
         <div class="menu-item-name">Pencapaian</div>
         <div class="menu-item-desc">Lihat medali dan badge</div>
       </div>
@@ -3518,7 +3643,12 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
     </div>
     <div class="menu-item" onclick="playSound('menu');goTo('statistikPage')">
       <div class="menu-item-left">
-        <div class="menu-icon-wrap indigo" data-icon="icon_menu_statistik"></div>
+        <div class="menu-icon-wrap"><svg class="mi-art" viewBox="0 0 96 96" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="t1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FF6B84"/><stop offset="1" stop-color="#D91E48"/></linearGradient></defs>
+<rect x="12" y="58" width="14" height="22" rx="3" fill="url(#t1)"/><rect x="31" y="46" width="14" height="34" rx="3" fill="url(#t1)"/><rect x="50" y="34" width="14" height="46" rx="3" fill="url(#t1)"/><rect x="69" y="24" width="14" height="56" rx="3" fill="url(#t1)"/>
+<path d="M10 83h76" stroke="#D91E48" stroke-width="4" stroke-linecap="round"/>
+<path d="M12 46l22-12 14 8 30-24" fill="none" stroke="#E5254F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M68 14h16v16" fill="none" stroke="#E5254F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#mi-spk" class="spk s1" x="2" y="22" width="9" height="9"/><use href="#mi-spk" class="spk s2" x="84" y="14" width="11" height="11"/></svg></div>
         <div class="menu-item-name">Statistik</div>
         <div class="menu-item-desc">Pantau perkembangan belajar</div>
       </div>
@@ -3526,7 +3656,14 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
     </div>
     <div class="menu-item" onclick="playSound('menu');goTo('petunjukPage')">
       <div class="menu-item-left">
-        <div class="menu-icon-wrap red" data-icon="icon_menu_petunjuk"></div>
+        <div class="menu-icon-wrap"><svg class="mi-art" viewBox="0 0 96 96" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="q1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#38C2E8"/><stop offset="1" stop-color="#0F7FB8"/></linearGradient><linearGradient id="q2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#D8F1FA"/></linearGradient></defs>
+<path d="M6 46l40 8v28L6 74z" fill="url(#q1)"/><path d="M90 46l-40 8v28l40-8z" fill="url(#q1)"/>
+<path d="M11 49l34 6.500v22L11 70.500z" fill="url(#q2)"/><path d="M85 49l-34 6.500v22l34-6.500z" fill="url(#q2)"/>
+<g stroke="#4FB6DA" stroke-width="3" stroke-linecap="round"><path d="M18 58l20 4M78 58l-20 4"/></g>
+<path d="M46 54h4v28h-4z" fill="#0F7FB8"/>
+<circle cx="48" cy="28" r="21" fill="url(#q1)"/>
+<text x="48" y="38" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" font-weight="800" font-size="30" fill="#fff">?</text>
+<use href="#mi-spk" class="spk s1" x="2" y="22" width="9" height="9"/><use href="#mi-spk" class="spk s2" x="84" y="14" width="11" height="11"/></svg></div>
         <div class="menu-item-name">Petunjuk</div>
         <div class="menu-item-desc">Panduan penggunaan aplikasi</div>
       </div>
@@ -3534,12 +3671,17 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
     </div>
     <div class="menu-item" onclick="playSound('menu');goTo('tentangPage')">
       <div class="menu-item-left">
-        <div class="menu-icon-wrap cyan" data-icon="icon_menu_tentang"></div>
+        <div class="menu-icon-wrap"><svg class="mi-art" viewBox="0 0 96 96" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="n1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7C8DB5"/><stop offset="1" stop-color="#3C4A72"/></linearGradient></defs>
+<circle cx="48" cy="48" r="36" fill="url(#n1)"/><circle cx="48" cy="48" r="28" fill="#F4F6FB"/>
+<circle cx="49" cy="29" r="5" fill="#3C4A72"/>
+<path d="M42 40h13l-3 26h6v5H38v-5h6l2-17h-4z" fill="#3C4A72" transform="skewX(-8) translate(6 0)"/>
+<use href="#mi-spk" class="spk s1" x="2" y="22" width="9" height="9"/><use href="#mi-spk" class="spk s2" x="84" y="14" width="11" height="11"/></svg></div>
         <div class="menu-item-name">Tentang</div>
         <div class="menu-item-desc">Informasi tentang aplikasi</div>
       </div>
       <div class="menu-chevron" data-icon="icon_chevron"></div>
     </div>
+  </div>
   </div>
   <!-- ===== HOME MODE WEB (hanya tampil di layar >= 900px) ===== -->
   <div id="homeWeb">
