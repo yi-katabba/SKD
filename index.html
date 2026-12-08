@@ -3581,7 +3581,7 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
         </div>
         <div class="pf-nick" id="pfNamaTxt">—</div>
         <div class="pf-name" id="akunUsername">—</div>
-        <span class="pf-rank" id="pfRank">🌱 Pemula</span>
+        <span class="pf-rank" id="pfRank"><span data-emo="🌱">🌱</span> Pemula</span>
         <div class="pf-rankbar"><div class="pf-rankfill" id="pfRankFill"></div><span class="pf-rankfrac" id="pfRankFrac"></span></div>
         <div class="pf-ranknote" id="pfRankNote"></div>
       </div>
@@ -3589,7 +3589,7 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
       <div class="pf-col pf-col-l">
       <div class="pf-card pf-streak">
         <div class="pf-streak-top">
-          <div class="pf-streak-main"><span class="pf-flame" id="pfFlame">🔥</span><span><b id="pfStreak">0</b> hari beruntun</span></div>
+          <div class="pf-streak-main"><span class="pf-flame" id="pfFlame" data-emo="🔥">🔥</span><span><b id="pfStreak">0</b> hari beruntun</span></div>
           <span class="pf-streak-best" id="pfStreakBest">Terbaik: 0 hari</span>
         </div>
         <div class="pf-week" id="pfWeek"></div>
@@ -4143,7 +4143,7 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
   <div style="background:var(--bg);min-height:100vh;padding-bottom:80px;">
     <div style="position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:50;background:#fff;display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.05);">
       <button class="btn-back" data-icon="icon_back" onclick="playSound('back');goTo('homePage')"></button>
-      <h2 style="font-size:17px;font-weight:800;color:var(--dark);flex:1;margin:0;">🏅 Peringkat</h2>
+      <h2 style="font-size:17px;font-weight:800;color:var(--dark);flex:1;margin:0;"><span data-emo="🏅">🏅</span> Peringkat</h2>
     </div>
     <div style="height:54px;"></div>
     <div class="rk-wrap">
@@ -4741,7 +4741,7 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
   </button>
   <button class="nav-item nav-extra" data-page="pencapaianPage" onclick="playSound('menu');goTo('pencapaianPage')"><div class="nav-icon">🏆</div><div class="nav-label">Pencapaian</div></button>
   <div class="nav-more"><button class="nav-item nav-more-btn" type="button"><div class="nav-label">Lainnya ▾</div></button>
-    <div class="nav-more-menu"><button class="nav-item" data-page="peringkatPage" onclick="playSound('menu');goTo('peringkatPage')"><div class="nav-icon">🏅</div><div class="nav-label">Peringkat</div></button><button class="nav-item" data-page="petunjukPage" onclick="playSound('menu');goTo('petunjukPage')"><div class="nav-icon">💡</div><div class="nav-label">Petunjuk</div></button><button class="nav-item" data-page="tentangPage" onclick="playSound('menu');goTo('tentangPage')"><div class="nav-icon">ℹ️</div><div class="nav-label">Tentang</div></button></div></div>
+    <div class="nav-more-menu"><button class="nav-item" data-page="peringkatPage" onclick="playSound('menu');goTo('peringkatPage')"><div class="nav-icon" data-emo="🏅">🏅</div><div class="nav-label">Peringkat</div></button><button class="nav-item" data-page="petunjukPage" onclick="playSound('menu');goTo('petunjukPage')"><div class="nav-icon">💡</div><div class="nav-label">Petunjuk</div></button><button class="nav-item" data-page="tentangPage" onclick="playSound('menu');goTo('tentangPage')"><div class="nav-icon">ℹ️</div><div class="nav-label">Tentang</div></button></div></div>
   <div class="nav-right">
     <button class="nav-theme" id="navThemeBtn" type="button" aria-label="Mode gelap" title="Mode gelap / terang" onclick="toggleDarkMode()"><svg id="navThemeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
     <button class="nav-bell" type="button" aria-label="Notifikasi" onclick="playSound('menu');toggleNotifPanel()">🔔</button>
@@ -4755,7 +4755,7 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
 
 <div id="achPopup" style="display:none;position:fixed;bottom:90px;left:50%;transform:translateX(-50%);z-index:9999;background:#fff;border-radius:16px;padding:14px 18px;box-shadow:0 8px 32px rgba(0,0,0,.18);border:1.5px solid #E2E8F0;min-width:280px;max-width:340px;animation:slideUpPop .4s ease;">
   <div style="display:flex;align-items:center;gap:12px;">
-    <div id="achPopupIcon" style="font-size:36px;flex-shrink:0;">🏅</div>
+    <div id="achPopupIcon" data-emo="🏅" style="font-size:36px;flex-shrink:0;">🏅</div>
     <div>
       <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#1565C0;margin-bottom:3px;">🎉 Pencapaian Baru!</div>
       <div id="achPopupName" style="font-size:14px;font-weight:800;color:#1E293B;margin-bottom:2px;">—</div>
@@ -4787,6 +4787,60 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
 <script src="version.js" onerror="void 0"></script>
 
 <script>
+// ===== Ikon SVG pengganti emoji (tampil sama di semua perangkat) =====
+const EMO_SVG={
+'🔥':'<path d="M12 2c.8 4 5.5 6 5.5 11.2a5.5 5.5 0 0 1-11 0c0-2.2 1-3.6 2.2-4.8.1 2 .9 3 2 3.3C10 8.6 10.6 5 12 2z" fill="#FF6D2E"/><path d="M12 22a3.4 3.4 0 0 1-3.4-3.4c0-2 1.8-3 3.4-5.4 1.6 2.4 3.4 3.4 3.4 5.4A3.4 3.4 0 0 1 12 22z" fill="#FFC928"/>',
+'🥇':'<path d="M7 2h4l1 6H8zM13 2h4l-3 6h-2z" fill="#E53935"/><circle cx="12" cy="15" r="7" fill="#FFC107" stroke="#E0A100" stroke-width="1.5"/><text x="12" y="19" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="10" fill="#7A5600">1</text>',
+'🥈':'<path d="M7 2h4l1 6H8zM13 2h4l-3 6h-2z" fill="#1E88E5"/><circle cx="12" cy="15" r="7" fill="#CFD8DC" stroke="#90A4AE" stroke-width="1.5"/><text x="12" y="19" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="10" fill="#455A64">2</text>',
+'🥉':'<path d="M7 2h4l1 6H8zM13 2h4l-3 6h-2z" fill="#43A047"/><circle cx="12" cy="15" r="7" fill="#D9925B" stroke="#B26A35" stroke-width="1.5"/><text x="12" y="19" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="10" fill="#5D3510">3</text>',
+'🏅':'<path d="M7 2h4l1 6H8zM13 2h4l-3 6h-2z" fill="#1E88E5"/><circle cx="12" cy="15" r="7" fill="#FFC107" stroke="#E0A100" stroke-width="1.5"/><path d="M12 10.8l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4z" fill="#fff"/>',
+'🌱':'<path d="M12 22v-9" stroke="#6D4C41" stroke-width="2" stroke-linecap="round"/><path d="M12 14C12 9 8.5 6.5 4 7c0 4.5 3 7.5 8 7z" fill="#66BB6A"/><path d="M12 12c0-4.5 3-7.5 8-8 0 4.5-3 8-8 8z" fill="#43A047"/>',
+'📘':'<rect x="5" y="3" width="14" height="18" rx="2" fill="#1E88E5"/><rect x="5" y="3" width="3.5" height="18" rx="1.5" fill="#1565C0"/><rect x="10.5" y="7" width="6" height="1.8" rx=".9" fill="#fff"/><rect x="10.5" y="11" width="6" height="1.8" rx=".9" fill="#BBDEFB"/>',
+'⚔️':'<g stroke="#78909C" stroke-width="2" stroke-linecap="round"><path d="M5 5l12 12M19 5L7 17"/></g><g stroke="#8D6E63" stroke-width="2.4" stroke-linecap="round"><path d="M15 19l4-4M9 19l-4-4"/><path d="M17 21l2-2M7 21l-2-2"/></g><path d="M4 4l2.5.5-2 2zM20 4l-2.5.5 2 2z" fill="#CFD8DC"/>',
+'🎯':'<circle cx="12" cy="12" r="9.5" fill="#E53935"/><circle cx="12" cy="12" r="6.5" fill="#fff"/><circle cx="12" cy="12" r="3.6" fill="#E53935"/><path d="M12 12L20 4" stroke="#455A64" stroke-width="1.8" stroke-linecap="round"/><path d="M17.5 3.5l3 .1.1 3z" fill="#455A64"/>',
+'🏆':'<path d="M7 3h10v6a5 5 0 0 1-10 0z" fill="#FFC107"/><path d="M7 5H3.5c0 3 1.5 4.6 3.7 5M17 5h3.5c0 3-1.5 4.6-3.7 5" fill="none" stroke="#E0A100" stroke-width="1.8"/><rect x="10.8" y="13.5" width="2.4" height="4" fill="#E0A100"/><rect x="7.5" y="17.5" width="9" height="3.5" rx="1.2" fill="#F9A825"/>',
+'⚡':'<path d="M13.5 2L5 13.5h5.5L9.5 22 19 9.8h-5.7z" fill="#FFC928" stroke="#F59E0B" stroke-width="1" stroke-linejoin="round"/>',
+'📖':'<path d="M12 6C9.5 4.3 6 4 3 4.8V19c3-.8 6.5-.5 9 1.2z" fill="#42A5F5"/><path d="M12 6c2.5-1.7 6-2 9-1.2V19c-3-.8-6.5-.5-9 1.2z" fill="#90CAF9"/><path d="M12 6v14.2" stroke="#1565C0" stroke-width="1.2"/>',
+'🗺':'<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="#FFE082"/><path d="M9 4v14M15 6v14" stroke="#F9A825" stroke-width="1.2"/><circle cx="17.5" cy="10.5" r="2" fill="#E53935"/>',
+'🔍':'<circle cx="10" cy="10" r="6.2" fill="#E3F2FD" stroke="#1E88E5" stroke-width="2.4"/><path d="M14.8 14.8L21 21" stroke="#6D4C41" stroke-width="3" stroke-linecap="round"/>',
+'✏':'<path d="M4 20l1-5L16.5 3.5a2.1 2.1 0 0 1 3 0l1 1a2.1 2.1 0 0 1 0 3L9 19z" fill="#FFC107"/><path d="M4 20l1-5 4 4z" fill="#FFCCBC"/><path d="M15 5l4 4" stroke="#E53935" stroke-width="2"/><path d="M4 20l.6-3 2.4 2.4z" fill="#455A64"/>',
+'🚀':'<path d="M12 2c4 2.5 5.5 7 4.5 12h-9C6.5 9 8 4.5 12 2z" fill="#ECEFF1"/><circle cx="12" cy="9.5" r="2" fill="#42A5F5"/><path d="M7.5 14L4 17.5l.5 2.5 3.5-1.5zM16.5 14l3.5 3.5-.5 2.5-3.5-1.5z" fill="#E53935"/><path d="M10 15h4l-2 6.5z" fill="#FF9800"/>',
+'📚':'<rect x="3" y="14" width="18" height="6" rx="1.4" fill="#43A047"/><rect x="4.5" y="8.5" width="15" height="5.5" rx="1.4" fill="#1E88E5"/><rect x="6" y="3.5" width="12" height="5" rx="1.4" fill="#E53935"/><path d="M6 17h12" stroke="#C8E6C9" stroke-width="1.2"/>',
+'🧮':'<rect x="3" y="4" width="18" height="16" rx="2" fill="#FFE0B2" stroke="#8D6E63" stroke-width="2"/><g stroke="#8D6E63" stroke-width="1.4"><path d="M3 9.3h18M3 14.7h18"/></g><g fill="#E53935"><circle cx="8" cy="6.7" r="1.4"/><circle cx="14" cy="6.7" r="1.4"/></g><g fill="#1E88E5"><circle cx="10" cy="12" r="1.4"/><circle cx="16" cy="12" r="1.4"/></g><g fill="#43A047"><circle cx="7" cy="17.4" r="1.4"/><circle cx="12.5" cy="17.4" r="1.4"/></g>',
+'🌈':'<path d="M2.5 18a9.5 9.5 0 0 1 19 0" fill="none" stroke="#E53935" stroke-width="2.4"/><path d="M5 18a7 7 0 0 1 14 0" fill="none" stroke="#FFC107" stroke-width="2.4"/><path d="M7.5 18a4.5 4.5 0 0 1 9 0" fill="none" stroke="#1E88E5" stroke-width="2.4"/>',
+'✅':'<rect x="3" y="3" width="18" height="18" rx="4.5" fill="#43A047"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
+'📓':'<rect x="5" y="2.5" width="14" height="19" rx="2" fill="#5C6BC0"/><rect x="5" y="2.5" width="3" height="19" rx="1.2" fill="#3949AB"/><rect x="10" y="7" width="6.5" height="5" rx="1" fill="#E8EAF6"/>',
+'🎓':'<path d="M12 4L1.5 9 12 14 22.5 9z" fill="#37474F"/><path d="M6 12v4.5c0 1.5 2.7 3 6 3s6-1.5 6-3V12l-6 3z" fill="#546E7A"/><path d="M21 9.5v6" stroke="#FFC107" stroke-width="1.6" stroke-linecap="round"/><circle cx="21" cy="16.5" r="1.3" fill="#FFC107"/>',
+'⏰':'<circle cx="12" cy="13" r="8" fill="#fff" stroke="#E53935" stroke-width="2.4"/><path d="M12 8.5V13l3 2" fill="none" stroke="#37474F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 6.5L7 3.5M20.5 6.5L17 3.5" stroke="#E53935" stroke-width="2.6" stroke-linecap="round"/>',
+'💪':'<rect x="2.5" y="9" width="3" height="6" rx="1" fill="#455A64"/><rect x="5.5" y="7" width="3" height="10" rx="1" fill="#607D8B"/><rect x="8.5" y="11" width="7" height="2" fill="#90A4AE"/><rect x="15.5" y="7" width="3" height="10" rx="1" fill="#607D8B"/><rect x="18.5" y="9" width="3" height="6" rx="1" fill="#455A64"/>',
+'🏃':'<circle cx="14.5" cy="4.5" r="2.4" fill="#FFB74D"/><path d="M13 8.5l-3 3.5-3-1M13 8.5l2.5 3.2 3.2 1M10 12l2.5 3-2 5.5M12.5 15l4 1.5" fill="none" stroke="#1E88E5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+'🏁':'<path d="M5 3v18" stroke="#6D4C41" stroke-width="2.2" stroke-linecap="round"/><path d="M6 4h14v10H6z" fill="#fff" stroke="#37474F" stroke-width="1"/><g fill="#263238"><rect x="6" y="4" width="3.5" height="2.5"/><rect x="13" y="4" width="3.5" height="2.5"/><rect x="9.5" y="6.5" width="3.5" height="2.5"/><rect x="16.5" y="6.5" width="3.5" height="2.5"/><rect x="6" y="9" width="3.5" height="2.5"/><rect x="13" y="9" width="3.5" height="2.5"/><rect x="9.5" y="11.5" width="3.5" height="2.5"/><rect x="16.5" y="11.5" width="3.5" height="2.5"/></g>',
+'🌙':'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="#FFD54F"/>',
+'📈':'<path d="M3 20h18" stroke="#90A4AE" stroke-width="2" stroke-linecap="round"/><path d="M4 16l5-5 4 3.5L20 6" fill="none" stroke="#43A047" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 5.5h5.5V11z" fill="#43A047"/>',
+'🔁':'<path d="M5 11a7 7 0 0 1 12-4.5" fill="none" stroke="#1E88E5" stroke-width="2.6" stroke-linecap="round"/><path d="M18 2.5v5h-5z" fill="#1E88E5"/><path d="M19 13a7 7 0 0 1-12 4.5" fill="none" stroke="#1E88E5" stroke-width="2.6" stroke-linecap="round"/><path d="M6 21.5v-5h5z" fill="#1E88E5"/>',
+'🌟':'<path d="M12 2.5l2.9 6.2 6.6.8-4.9 4.6 1.3 6.7L12 17.5l-5.9 3.3 1.3-6.7L2.5 9.5l6.6-.8z" fill="#FFC928" stroke="#F59E0B" stroke-width="1" stroke-linejoin="round"/>',
+'👑':'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" fill="#FFC107" stroke="#E0A100" stroke-width="1.2" stroke-linejoin="round"/><circle cx="3" cy="7.5" r="1.5" fill="#FFC107"/><circle cx="12" cy="4.5" r="1.5" fill="#FFC107"/><circle cx="21" cy="7.5" r="1.5" fill="#FFC107"/><rect x="5.5" y="16" width="13" height="1.6" fill="#E0A100"/>',
+'💨':'<g fill="none" stroke="#78909C" stroke-width="2.4" stroke-linecap="round"><path d="M3 9h11a2.8 2.8 0 1 0-2.8-2.8"/><path d="M3 14h15a2.8 2.8 0 1 1-2.8 2.8"/><path d="M3 19h6"/></g>',
+'🔢':'<rect x="2.5" y="4.5" width="19" height="15" rx="3" fill="#7E57C2"/><text x="12" y="15.7" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="9.5" fill="#fff">123</text>',
+'🧠':'<path d="M9 4.5a3.5 3.5 0 0 0-3.5 3.5 3.2 3.2 0 0 0-2 3 3.2 3.2 0 0 0 1.5 2.7A3.4 3.4 0 0 0 9 19h1V4.7z" fill="#F48FB1"/><path d="M15 4.5a3.5 3.5 0 0 1 3.5 3.5 3.2 3.2 0 0 1 2 3 3.2 3.2 0 0 1-1.5 2.7A3.4 3.4 0 0 1 15 19h-1V4.7z" fill="#F06292"/><path d="M12 5v14" stroke="#AD1457" stroke-width="1.2"/>',
+'💯':'<text x="12" y="15" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="11" fill="#E53935">100</text><path d="M3.5 18.5h17M5 21h14" stroke="#E53935" stroke-width="1.8" stroke-linecap="round"/>',
+'📝':'<rect x="4" y="3" width="13" height="18" rx="2" fill="#fff" stroke="#90A4AE" stroke-width="1.6"/><path d="M7 8h7M7 12h7M7 16h4" stroke="#90A4AE" stroke-width="1.6" stroke-linecap="round"/><path d="M13 20l1-3.8 5.8-5.8a1.6 1.6 0 0 1 2.3 0l.4.4a1.6 1.6 0 0 1 0 2.3L16.7 19z" fill="#FFC107"/>',
+'🔖':'<path d="M6 3h12v18l-6-4.5L6 21z" fill="#E53935"/>'
+};
+Object.keys(EMO_SVG).forEach(k=>{const n=k.replace(/\uFE0F/g,'');if(n!==k){EMO_SVG[n]=EMO_SVG[k];delete EMO_SVG[k];}});
+const _EMO_RE=new RegExp('('+Object.keys(EMO_SVG).sort((a,b)=>b.length-a.length).join('|')+')\uFE0F?','g');
+function emo(e,px){
+  const k=String(e==null?'':e).replace(/\uFE0F/g,''),b=EMO_SVG[k];
+  if(!b)return e;
+  const sz=px?px+'px':'1em';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${sz}" height="${sz}" style="display:inline-block;vertical-align:-.15em;flex-shrink:0;">${b}</svg>`;
+}
+// ganti semua emoji yang dikenal di dalam teks dengan SVG-nya
+function emoStatis_(){document.querySelectorAll('[data-emo]').forEach(el=>{if(el.dataset.emoDone)return;el.dataset.emoDone='1';el.innerHTML=emo(el.dataset.emo);});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',emoStatis_);else emoStatis_();
+function emoAll(t){return String(t==null?'':t).replace(_EMO_RE,(m,k)=>emo(k));}
+
+
 // ========== FIX VIEWPORT HEIGHT MOBILE (address bar show/hide) ==========
 // 100vh di browser mobile dihitung dari viewport terpanjang (termasuk area di
 // belakang address bar), sehingga saat address bar muncul/hilang atau saat area
@@ -5094,7 +5148,7 @@ function _buildSkyDOM(){
     <div id="_skyClouds" style="position:absolute;inset:0;z-index:2;pointer-events:none;transition:opacity 3s ease;opacity:0;"></div>
     <div id="_skyExtras" style="position:absolute;inset:0;z-index:3;pointer-events:none;"></div>
     <div id="_skyBirds" style="position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden;"></div>
-    <div id="_skyOrbit" style="position:absolute;width:300px;height:150px;bottom:0;left:50%;transform:translateX(-50%);z-index:4;pointer-events:none;overflow:visible;">
+    <div id="_skyOrbit" style="position:absolute;width:300px;height:150px;bottom:0;left:50%;transform:translateX(-50%);z-index:1;pointer-events:none;overflow:visible;">
       <div id="_skyBody" style="position:absolute;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:30px;line-height:1;will-change:transform;"></div>
     </div>
   `;
@@ -6205,11 +6259,11 @@ async function rkSubmit_(it){
 function rkTampilHasil_(boxId,it){
   const box=document.getElementById(boxId);if(!box)return;
   box.className='rk-res';box.style.display='';
-  box.textContent='🏅 Mengirim skor ke papan peringkat…';
+  box.innerHTML=emo('🏅')+' Mengirim skor ke papan peringkat…';
   rkSubmit_(it).then(r=>{
     if(r&&r.ok&&r.dikecualikan){box.className='rk-res off';box.textContent='ℹ️ Akun ini tidak ikut papan peringkat.';return;}
     if(r&&r.ok){
-      const ic=r.rank===1?'🥇':r.rank===2?'🥈':r.rank===3?'🥉':'🏅';
+      const ic=emo(r.rank===1?'🥇':r.rank===2?'🥈':r.rank===3?'🥉':'🏅');
       box.className='rk-res';
       box.innerHTML=`${ic} Peringkat kamu <b>#${r.rank}</b> dari <b>${r.total}</b> peserta<br><span style="font-weight:600;">Skor terbaikmu: ${r.skorTerbaik}</span> · <a onclick="rkBukaDari_('${it.key}')">Lihat papan peringkat</a>`;
     }else{
@@ -6277,7 +6331,7 @@ function rkRenderControls_(){
   }
 }
 function rkRowHtml_(x,isQc){
-  const pos=x.rank===1?'🥇':x.rank===2?'🥈':x.rank===3?'🥉':'#'+x.rank;
+  const pos=x.rank===1?emo('🥇'):x.rank===2?emo('🥈'):x.rank===3?emo('🥉'):'#'+x.rank;
   const sub=isQc?`dari ${x.max} soal`:(x.waktu>=999999?'tanpa timer':rkFmtWaktu_(x.waktu));
   const ada=!isQc&&x.twk!=null&&x.tiu!=null&&x.tkp!=null;
   const rinci=ada?`<div class="rk-kat"><span class="twk">TWK <b>${x.twk}</b></span><span class="tiu">TIU <b>${x.tiu}</b></span><span class="tkp">TKP <b>${x.tkp}</b></span></div>`:'';
@@ -6311,7 +6365,7 @@ function rkRenderPapan_(r,isQc){
 async function rkMuatPapan_(force){
   const tok=++_rkTok,key=rkKeyDariState_(),isQc=key.indexOf('qc:')===0,id=getLoggedInId(),ck='p|'+id+'|'+key;
   const list=document.getElementById('rkList'),me=document.getElementById('rkMeBox');
-  document.getElementById('rkListTitle').textContent='🏅 '+rkLabelKey_(key);
+  document.getElementById('rkListTitle').innerHTML=emo('🏅')+' '+rkEsc_(rkLabelKey_(key));
   const c=rkCacheGet_(ck);
   if(c){rkRenderPapan_(c.r,isQc);if(force!==true&&Date.now()-c.t<RK_TTL)return;}
   else{list.innerHTML='<div class="rk-empty">Memuat…</div>';me.innerHTML='';}
@@ -6649,7 +6703,7 @@ function refreshAkunPage(){
   const st={done,lulus};
   // peringkat + progres ke peringkat berikutnya
   const ri=pfRankFor(st),rk=PF_RANKS[ri],nx=PF_RANKS[ri+1];
-  setEl('pfRank',`${rk.ic} ${rk.n}`);
+  {const _r=$('pfRank');if(_r)_r.innerHTML=`${emo(rk.ic)} ${rk.n}`;}
   const rf=$('pfRankFill');
   if(nx){const v=Math.min(nx.v(st),nx.t);if(rf)rf.style.width=Math.round(v/nx.t*100)+'%';setEl('pfRankFrac',`${v} / ${nx.t}`);const _n=$('pfRankNote');if(_n)_n.innerHTML=`Menuju ${nx.n}: ${nx.hint} <b>(${v}/${nx.t})</b>`;}
   else{if(rf)rf.style.width='100%';setEl('pfRankFrac','MAX');setEl('pfRankNote','Peringkat tertinggi tercapai. Pertahankan!');}
@@ -6683,7 +6737,7 @@ function refreshAkunPage(){
     setEl('pfAchCount',`${got.length}/${total}`);
     const af=$('pfAchFill');if(af)af.style.width=(total?Math.round(got.length/total*100):0)+'%';
     const ic=$('pfAchIcons');
-    if(ic)ic.innerHTML=got.length?got.slice(-6).reverse().map(b=>`<span title="${b.name}">${b.icon}</span>`).join(''):'<span class="none">Belum ada badge. Ketuk untuk lihat daftar.</span>';
+    if(ic)ic.innerHTML=got.length?got.slice(-6).reverse().map(b=>`<span title="${b.name}">${emo(b.icon)}</span>`).join(''):'<span class="none">Belum ada badge. Ketuk untuk lihat daftar.</span>';
   }catch(e){}
   syncSoundToggle();
 }
@@ -7675,7 +7729,7 @@ function refreshPencapaian(){
       const unlocked=b.check(stats);
       html+=`<div class="badge-card ${unlocked?'unlocked':'locked'}">
         <span class="badge-tier-tag">T${tier.tier}</span>
-        <div class="badge-icon">${b.icon}</div>
+        <div class="badge-icon">${emo(b.icon)}</div>
         <div class="badge-name">${b.name}</div>
         <div class="badge-desc">${b.desc}</div>
         <div class="badge-unlocked-check">${unlocked?'✅ Diraih!':'🔒 Belum'}</div>
@@ -8678,7 +8732,7 @@ function showNextAch(){
   if(achShowing||achQueue.length===0)return;
   achShowing=true;
   const b=achQueue.shift();
-  document.getElementById('achPopupIcon').textContent=b.icon;
+  document.getElementById('achPopupIcon').innerHTML=emo(b.icon);
   document.getElementById('achPopupName').textContent=b.name;
   document.getElementById('achPopupDesc').textContent=b.desc;
   const popup=document.getElementById('achPopup');
@@ -8695,7 +8749,7 @@ function showNextAch(){
 // ========== BACKUP & PULIHKAN PROGRES ==========
 // Progres hanya ada di localStorage perangkat ini. Backup = salinan semua kunci progres
 // (bukan sesi login / cache kredensial) dalam satu file JSON atau satu kode teks.
-const BK_RE=/^(skor(TWK|TIU|TKP)_latihan\d+|bestScore_latihan\d+|evalData_latihan\d+|skorKat_(TWK|TIU|TKP)_latihan\d+|evalData_kat_(TWK|TIU|TKP)_\d+|latihanView|katTime_(TWK|TIU|TKP)|paketUlangi_\d+|riwayat_latihan\d+|simulasi_last|simulasiCount|simulasiLulusBerturut|materiOpened|menuVisited|qc(Best|SubBest|TotalSesi|StreakMax|NoWrong|Akurasi90)_\w+|achUnlocked|skd_wrongBank|skd_bookmarkBank|skd_aktivitas_log|skd_studyDays|soundEnabled|timerEnabled|fontScale_\w+|lineHeight_\w+)$/;
+const BK_RE=/^(skor(TWK|TIU|TKP)_latihan\d+|bestScore_latihan\d+|evalData_latihan\d+|skorKat_(TWK|TIU|TKP)_latihan\d+|evalData_kat_(TWK|TIU|TKP)_\d+|latihanView|katTime_(TWK|TIU|TKP)|paketUlangi_\d+|riwayat_latihan\d+|simulasi_last|simulasiCount|simulasiLulusBerturut|materiOpened|menuVisited|qc(Best|SubBest|TotalSesi|StreakMax|NoWrong|Akurasi90)_\w+|achUnlocked|skd_wrongBank|skd_bookmarkBank|skd_aktivitas_log|skd_studyDays|soundEnabled|timerEnabled|fontScale_\w+|lineHeight_\w+|pfAvatar_\w+|pfBg_\w+)$/;
 const BK_PREFIX='SKDBACKUP1:';
 const BK_LAST_KEY='skd_lastBackup';
 function bkCollect(){const d={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(BK_RE.test(k))d[k]=localStorage.getItem(k);}return d;}
@@ -8781,7 +8835,7 @@ function restoreProgress(){
   if(!confirm(`Pulihkan progres dari backup${who} (${when})?\n\nProgres di perangkat ini akan DIGANTI dengan isi backup.`))return;
   const old=bkCollect();
   try{
-    Object.keys(old).forEach(k=>localStorage.removeItem(k));
+    Object.keys(old).forEach(k=>{if(/^pf(Avatar|Bg)_/.test(k)&&!(k in p.data))return;localStorage.removeItem(k);});   // backup lama (tanpa avatar/background) tidak menghapus avatar di perangkat ini
     Object.keys(p.data).forEach(k=>localStorage.setItem(k,p.data[k]));
   }catch(e){
     try{Object.keys(p.data).forEach(k=>localStorage.removeItem(k));Object.keys(old).forEach(k=>localStorage.setItem(k,old[k]));}catch(e2){}
@@ -8861,9 +8915,9 @@ function renderNotifPanel(){
 
   list.innerHTML = log.map(n => `
     <div class="notif-item ${n.read?'':'unread'}">
-      <div class="notif-item-icon">${n.icon}</div>
+      <div class="notif-item-icon">${emoAll(n.icon)}</div>
       <div class="notif-item-body">
-        <div class="notif-item-title">${n.title}</div>
+        <div class="notif-item-title">${emoAll(n.title)}</div>
         <div class="notif-item-desc">${n.desc}</div>
         <div class="notif-item-time">${timeAgo(n.time)}</div>
       </div>
