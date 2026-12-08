@@ -5145,7 +5145,9 @@ function _skyBirdSchedule(){
 }
 // ===== Pesawat terbang miring + jejak asap (contrail) yang perlahan menghilang =====
 // Wadah diputar sesuai sudut terbang; pesawat bergerak sepanjang sumbu x wadah, jejak muncul di belakangnya
-// lalu ujung lamanya terhapus dan seluruhnya memudar (animasi _trailLife).
+// dan tetap utuh sepanjang lintasan selama pesawat terlihat. Setiap garis jejak memakai gradasi opacity
+// (ujung belakang transparan, dekat pesawat paling pekat). Setelah pesawat keluar layar, garis menyusut ke arah
+// pesawat pergi sambil memudar (animasi _trailLife), sehingga ujungnya selalu lembut.
 let _skyPlaneTimer=null,_skyPlaneFirst=true;
 function _skySpawnPlane(){
   const box=document.getElementById('_skyPlanes');
@@ -5153,14 +5155,14 @@ function _skySpawnPlane(){
   const h=new Date().getHours();
   if(h<6||h>=19)return;                              // hanya siang sampai senja
   const dir=Math.random()<.5?'R':'L';
-  const T=_skyRand(20,30),tot=T/.6;                  // T = durasi terbang; total + 40% waktu memudar
+  const T=_skyRand(20,30),tot=T/.5;                  // T = durasi terbang; setelah pesawat keluar layar jejak masih memudar selama T lagi
   const th=_skyRand(7,14),top=Math.round(_skyRand(55,88)),w=Math.round(_skyRand(30,38));
   const hh=Math.round(w*20/48);
   const svg=_SKY_ICONS.plane.replace('<svg ','<svg width="'+w+'" height="'+hh+'" style="display:block;filter:drop-shadow(0 1px 1.5px rgba(0,40,100,.3))" ');
-  const line='position:absolute;left:0;right:0;height:1.6px;border-radius:2px;background:rgba(255,255,255,.8);box-shadow:0 0 4px rgba(255,255,255,.7);';
+  const line='position:absolute;left:0;right:0;height:1.6px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.3) 30%,rgba(255,255,255,.8) 75%,rgba(255,255,255,.95));';
   const el=document.createElement('div');
-  el.style.cssText=`position:absolute;left:${dir==='R'?-25:125}%;top:${top}%;width:150%;height:0;transform-origin:0 0;transform:${dir==='L'?'scaleX(-1) ':''}rotate(-${th.toFixed(1)}deg);`;
-  el.innerHTML=`<div style="position:absolute;left:0;top:-4px;width:100%;height:8px;animation:_trailLife ${tot.toFixed(1)}s linear both;"><i style="${line}top:1px;"></i><i style="${line}top:4.4px;opacity:.75;"></i></div>`+
+  el.style.cssText=`position:absolute;left:${dir==='R'?-10:110}%;top:${top}%;width:120%;height:0;transform-origin:0 0;transform:${dir==='L'?'scaleX(-1) ':''}rotate(-${th.toFixed(1)}deg);`;
+  el.innerHTML=`<div style="position:absolute;left:0;top:-4px;width:0;height:8px;animation:_trailLife ${tot.toFixed(1)}s linear both;"><i style="${line}top:1px;"></i><i style="${line}top:4.4px;opacity:.75;"></i></div>`+
     `<div style="position:absolute;left:0;top:0;animation:_planeFly ${T.toFixed(1)}s linear both;"><div style="transform:translate(-50%,-50%);line-height:0;">${svg}</div></div>`;
   box.appendChild(el);
   setTimeout(()=>{if(el.parentNode)el.parentNode.removeChild(el);},tot*1000+600);
@@ -5199,7 +5201,7 @@ function _buildSkyDOM(){
       @keyframes _flap{from{transform:rotate(-28deg)}to{transform:rotate(22deg)}}
       @keyframes _float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
       @keyframes _planeFly{from{left:0}to{left:100%}}
-      @keyframes _trailLife{0%{clip-path:inset(0 100% 0 0);opacity:1}30%{clip-path:inset(0 50% 0 0);opacity:1}60%{clip-path:inset(0 0 0 50%);opacity:1}100%{clip-path:inset(0 0 0 100%);opacity:0}}
+      @keyframes _trailLife{0%{left:0;width:0;opacity:1}50%{left:0;width:100%;opacity:1}100%{left:100%;width:0;opacity:0}}
       @keyframes _twinkle{0%,100%{transform:scale(.5) rotate(0deg);opacity:.2}50%{transform:scale(1.25) rotate(45deg);opacity:1}}
       @keyframes _sway{0%,100%{transform:rotate(-16deg) translateY(0)}50%{transform:rotate(16deg) translateY(-5px)}}
       @keyframes _glow{0%,100%{transform:translateY(0) scale(1);opacity:.65}50%{transform:translateY(-4px) scale(1.15);opacity:1}}
