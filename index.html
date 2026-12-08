@@ -9,6 +9,9 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html,body{overscroll-behavior:none;overscroll-behavior-y:none;}
+/* FIX melar/bounce di ujung halaman: terapkan ke SEMUA elemen scroll (bukan hanya html/body),
+   jadi efek stretch Android 12+ / bounce iOS 16+ tidak muncul di container internal. */
+*{overscroll-behavior:none;}
 html{height:100%;}
 
 /* ===== SEMBUNYIKAN SCROLLBAR (garis abu-abu di kanan saat scroll) =====
@@ -491,7 +494,16 @@ input:checked+.slider:before{transform:translateX(22px);}
 /* ========== PROFIL (redesign) ========== */
 .pf-hero{background:linear-gradient(135deg,#0D47A1,#1976D2 60%,#42A5F5);border-radius:20px;padding:18px 18px 16px;text-align:center;margin-bottom:12px;box-shadow:0 6px 20px rgba(21,101,192,.28);}
 .pf-avatar{width:64px;height:64px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;color:#fff;border:3px solid rgba(255,255,255,.6);box-shadow:0 3px 10px rgba(0,0,0,.18);text-transform:uppercase;}
-.pf-name{font-size:19px;font-weight:800;color:#fff;margin-bottom:6px;word-break:break-word;}
+.pf-name{font-size:13px;font-weight:600;color:rgba(255,255,255,.8);margin-bottom:8px;word-break:break-word;}
+.pf-nick-row{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:2px;}
+.pf-nick{font-size:21px;font-weight:800;color:#fff;word-break:break-word;}
+.pf-nick-btn{border:0;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;}
+.pf-nick-input{min-width:0;flex:1;max-width:220px;border:2px solid rgba(255,255,255,.5);border-radius:10px;padding:7px 10px;font-size:15px;font-weight:700;background:#fff;color:var(--dark);}
+.pf-nick-save,.pf-nick-cancel{border:0;border-radius:10px;padding:8px 10px;font-size:12px;font-weight:800;cursor:pointer;flex:none;}
+.pf-nick-save{background:#fff;color:var(--blue);}
+.pf-nick-cancel{background:rgba(255,255,255,.2);color:#fff;}
+.pf-nick-msg{font-size:11.5px;color:rgba(255,255,255,.9);min-height:0;margin-bottom:2px;}
+.pf-nick-msg:empty{display:none;}
 .pf-rank{display:inline-block;background:rgba(255,255,255,.2);color:#fff;padding:4px 14px;border-radius:20px;font-size:12px;font-weight:800;}
 .pf-rankbar{height:7px;border-radius:6px;background:rgba(255,255,255,.25);margin:12px 6px 6px;overflow:hidden;}
 .pf-rankfill{height:100%;width:0;border-radius:6px;background:#fff;transition:width .5s;}
@@ -2953,7 +2965,8 @@ input:checked+.slider:before{transform:translateX(22px);}
   }
   #akunPage .akun-wrap > .pf-hero{grid-column:1 / -1;margin-bottom:18px;padding:28px 24px 22px;}
   #akunPage .akun-wrap > .pf-hero .pf-avatar{width:80px;height:80px;font-size:34px;}
-  #akunPage .akun-wrap > .pf-hero .pf-name{font-size:24px;}
+  #akunPage .akun-wrap > .pf-hero .pf-name{font-size:14px;}
+  #akunPage .akun-wrap > .pf-hero .pf-nick{font-size:26px;}
   #akunPage .pf-rankbar{margin:16px 6px 8px;}
   #akunPage .pf-col{display:flex;flex-direction:column;min-width:0;}
   #akunPage .pf-col > :last-child{margin-bottom:0;}
@@ -3541,6 +3554,9 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
     <div class="akun-wrap">
       <div class="pf-hero">
         <div class="pf-avatar" id="pfAvatar">?</div>
+        <div class="pf-nick-row" id="pfNamaView"><div class="pf-nick" id="pfNamaTxt">—</div><button type="button" class="pf-nick-btn" aria-label="Ubah nama default" onclick="pfEditNama_()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button></div>
+        <div class="pf-nick-row" id="pfNamaEdit" style="display:none;"><input type="text" class="pf-nick-input" id="pfNamaInput" maxlength="20" placeholder="Nama (2–20 karakter)" autocomplete="off" onkeydown="if(event.key==='Enter')pfSimpanNama_()"><button type="button" class="pf-nick-save" onclick="pfSimpanNama_()">Simpan</button><button type="button" class="pf-nick-cancel" onclick="pfBatalNama_()">Batal</button></div>
+        <div class="pf-nick-msg" id="pfNamaMsg"></div>
         <div class="pf-name" id="akunUsername">—</div>
         <span class="pf-rank" id="pfRank">🌱 Pemula</span>
         <div class="pf-rankbar"><div class="pf-rankfill" id="pfRankFill"></div></div>
@@ -4111,12 +4127,6 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
     </div>
     <div style="height:54px;"></div>
     <div class="rk-wrap">
-      <div class="rk-card">
-        <div class="rk-title">Nama di papan peringkat</div>
-        <div class="rk-name-row" id="rkNameView"><div class="rk-name" id="rkNameTxt">—</div><button type="button" class="rk-btn" onclick="rkEditNama_()">Ubah</button></div>
-        <div class="rk-name-row" id="rkNameEdit" style="display:none;"><input type="text" class="rk-input" id="rkNameInput" maxlength="20" placeholder="Nama panggilan (2–20 karakter)" autocomplete="off"><button type="button" class="rk-btn" onclick="rkSimpanNama_()">Simpan</button></div>
-        <div class="rk-hint" id="rkNameHint">Nama ini terlihat oleh peserta lain. Jangan pakai username atau password login.</div>
-      </div>
       <div class="rk-card">
         <div class="rk-title">Lihat peringkat</div>
         <div class="rk-chips" id="rkJenis"></div>
@@ -6179,18 +6189,14 @@ async function rkMuatPapan_(){
   list.innerHTML=h;
 }
 async function rkMuatSaya_(){
-  const id=getLoggedInId(),nameTxt=document.getElementById('rkNameTxt'),mine=document.getElementById('rkMine');
-  const cached=localStorage.getItem(RK_NAMA_KEY+'_'+id);
-  const _def=DAFTAR_PENGGUNA.find(x=>x.id===id);
-  nameTxt.textContent=cached||(_def&&_def.nama)||('Peserta '+String(id||'').toUpperCase());
+  const id=getLoggedInId(),mine=document.getElementById('rkMine');
   mine.innerHTML='<div class="rk-empty">Memuat…</div>';
   let r=null;
   try{if(navigator.onLine===false)throw 0;r=await rkPost_({aksi:'peringkatsaya',id:id},20000);}catch(e){}
   if(!r||!r.ok){mine.innerHTML='<div class="rk-empty">Tidak bisa memuat. Periksa koneksi internet kamu.</div>';return;}
-  nameTxt.textContent=r.nama;
   try{localStorage.setItem(RK_NAMA_KEY+'_'+id,r.nama);}catch(e){}
+  pfTampilNama_();
   if(r.dikecualikan){mine.innerHTML='<div class="rk-empty">Akun ini tidak ikut papan peringkat.</div>';return;}
-  document.getElementById('rkNameHint').textContent=r.adaNama?'Nama ini terlihat oleh peserta lain. Jangan pakai username atau password login.':'Kamu belum mengatur nama. Tekan Ubah supaya mudah dikenali di papan peringkat.';
   const urut=k=>{const p=k.split(':');return (p[0]==='paket'?0:1)+'|'+String(p[1]).padStart(3,'0')+'|'+(p[2]||'')+'|'+(p[3]||'');};
   const hasil=(r.hasil||[]).slice().sort((a,b)=>urut(a.key)<urut(b.key)?-1:1);
   if(!hasil.length){mine.innerHTML='<div class="rk-empty">Belum ada skor. Kerjakan paket atau Latihan Cepat untuk mulai masuk peringkat.</div>';return;}
@@ -6199,34 +6205,44 @@ async function rkMuatSaya_(){
     return `<div class="rk-mine-item" onclick="rkPilihKey_('${x.key}')"><div class="rk-mine-lbl">${rkEsc_(rkLabelKey_(x.key))}<div style="font-size:11px;color:var(--gray);font-weight:600;">Skor terbaik ${x.skor}${qc?' benar':''}</div></div><div class="rk-mine-rk">#${x.rank} <span style="color:var(--gray);font-weight:700;">/ ${x.total}</span></div></div>`;
   }).join('');
 }
-function rkEditNama_(){
+function pfNamaSekarang_(){
+  const id=getLoggedInId();
+  let c=null;try{c=localStorage.getItem(RK_NAMA_KEY+'_'+id);}catch(e){}
+  const d=DAFTAR_PENGGUNA.find(x=>x.id===id);
+  return c||(d&&d.nama)||('Peserta '+String(id||'').toUpperCase());
+}
+function pfTampilNama_(){const e=document.getElementById('pfNamaTxt');if(e)e.textContent=pfNamaSekarang_();}
+function pfEditNama_(){
   playSound('menu');
-  document.getElementById('rkNameView').style.display='none';
-  document.getElementById('rkNameEdit').style.display='flex';
-  const i=document.getElementById('rkNameInput'),t=document.getElementById('rkNameTxt').textContent||'';
+  document.getElementById('pfNamaView').style.display='none';
+  document.getElementById('pfNamaEdit').style.display='flex';
+  const i=document.getElementById('pfNamaInput'),t=pfNamaSekarang_();
   i.value=/^(Peserta|Admin)\s+P?\d+$/i.test(t)?'':t;i.focus();
 }
-async function rkSimpanNama_(){
-  const i=document.getElementById('rkNameInput'),nama=(i.value||'').trim(),hint=document.getElementById('rkNameHint');
-  if(nama.length<2){hint.textContent='⚠️ Nama minimal 2 karakter.';return;}
-  hint.textContent='Menyimpan…';
+function pfBatalNama_(){
+  document.getElementById('pfNamaView').style.display='flex';
+  document.getElementById('pfNamaEdit').style.display='none';
+  document.getElementById('pfNamaMsg').textContent='';
+}
+async function pfSimpanNama_(){
+  const i=document.getElementById('pfNamaInput'),nama=(i.value||'').trim(),msg=document.getElementById('pfNamaMsg');
+  if(nama.length<2){msg.textContent='⚠️ Nama minimal 2 karakter.';return;}
+  msg.textContent='Menyimpan…';
   let r=null;
   try{r=await rkPost_({aksi:'setnama',id:getLoggedInId(),nama:nama},20000);}catch(e){}
   if(r&&r.ok){
     playSound('select');
-    document.getElementById('rkNameTxt').textContent=r.nama;
     try{localStorage.setItem(RK_NAMA_KEY+'_'+getLoggedInId(),r.nama);}catch(e){}
-    document.getElementById('rkNameView').style.display='flex';
-    document.getElementById('rkNameEdit').style.display='none';
-    hint.textContent='✅ Nama tersimpan.';
-    rkMuatPapan_();
+    pfTampilNama_();
+    document.getElementById('pfNamaView').style.display='flex';
+    document.getElementById('pfNamaEdit').style.display='none';
+    msg.textContent='✅ Nama tersimpan.';
+    setTimeout(()=>{if(msg.textContent==='✅ Nama tersimpan.')msg.textContent='';},2500);
   }else{
-    hint.textContent=(r&&r.error==='NAMA_PENDEK')?'⚠️ Nama minimal 2 karakter.':'⚠️ Gagal menyimpan. Periksa koneksi internet lalu coba lagi.';
+    msg.textContent=(r&&r.error==='NAMA_PENDEK')?'⚠️ Nama minimal 2 karakter.':'⚠️ Gagal menyimpan. Periksa koneksi internet lalu coba lagi.';
   }
 }
 function refreshPeringkat(){
-  document.getElementById('rkNameView').style.display='flex';
-  document.getElementById('rkNameEdit').style.display='none';
   rkRenderControls_();rkMuatSaya_();rkMuatPapan_();rkFlush_();
 }
 
@@ -6412,6 +6428,8 @@ function refreshAkunPage(){
   const $=id=>document.getElementById(id);
   const setEl=(id,val)=>{const e=$(id);if(e)e.textContent=val;};
   setEl('akunUsername',u);
+  pfTampilNama_();pfBatalNama_();
+  try{const _id=getLoggedInId();if(_id&&!localStorage.getItem(RK_NAMA_KEY+'_'+_id)&&navigator.onLine!==false){rkPost_({aksi:'peringkatsaya',id:_id},20000).then(r=>{if(r&&r.ok&&r.nama){try{localStorage.setItem(RK_NAMA_KEY+'_'+_id,r.nama);}catch(e){}pfTampilNama_();}}).catch(()=>{});}}catch(e){}
   const av=$('pfAvatar');if(av){av.textContent=(u&&u!=='—')?Array.from(u)[0].toUpperCase():'?';av.style.background=pfColor(u);}
   let best=0,done=0,lulus=0;
   for(let i=1;i<=JUMLAH_PAKET;i++){
