@@ -2047,6 +2047,29 @@ input:checked+.slider:before{transform:translateX(22px);}
   pointer-events:none;
 }
 #akunPage .pf-hero > *{position:relative;z-index:1;}
+/* ---- Bentuk potongan banner profil (pilihan di Ubah Profil) ---- */
+#akunPage .pf-hero{--pf-mid:74px;}
+#akunPage .pf-hero[data-shape="gelombang"]::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 70' preserveAspectRatio='none'%3E%3Cpath d='M0 36 C50 6 100 6 150 36 C200 66 250 66 300 36 C340 14 370 14 400 30 L400 70 L0 70 Z' fill='%23F3F7FF'/%3E%3C/svg%3E");}
+#akunPage .pf-hero[data-shape="miring"]::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 70' preserveAspectRatio='none'%3E%3Cpath d='M0 52 L400 12 L400 70 L0 70 Z' fill='%23F3F7FF'/%3E%3C/svg%3E");}
+#akunPage .pf-hero[data-shape="gerigi"]::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 70' preserveAspectRatio='none'%3E%3Cpath d='M0 34 L33 14 L67 34 L100 14 L133 34 L167 14 L200 34 L233 14 L267 34 L300 14 L333 34 L367 14 L400 34 L400 70 L0 70 Z' fill='%23F3F7FF'/%3E%3C/svg%3E");}
+/* lurus: banner potongan datar tanpa lengkung */
+#akunPage .pf-hero[data-shape="lurus"]::before{height:var(--pf-mid);}
+#akunPage .pf-hero[data-shape="lurus"]::after{display:none;}
+/* penuh: banner memenuhi seluruh kartu, teks di panel putih melayang */
+#akunPage .pf-hero[data-shape="penuh"]::before{height:100%;}
+#akunPage .pf-hero[data-shape="penuh"]::after{
+  top:var(--pf-mid);left:10px;right:10px;bottom:10px;height:auto;
+  background:rgba(255,255,255,.92);border-radius:22px;
+  box-shadow:0 6px 18px -8px rgba(15,40,100,.35);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+.pf-sh-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.pf-sh-opt{border:3px solid transparent;border-radius:12px;background:#fff;padding:0 0 4px;cursor:pointer;font-family:inherit;box-shadow:0 0 0 1px rgba(0,0,0,.1) inset;display:flex;flex-direction:column;align-items:center;gap:3px;overflow:hidden;position:relative;}
+.pf-sh-opt svg{width:100%;height:auto;display:block;}
+.pf-sh-opt span{font-size:10.5px;font-weight:800;color:var(--dark);}
+.pf-sh-opt.on{border-color:var(--blue);}
+.pf-sh-opt.on::after{content:'✓';position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--blue);color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;}
+
 .pf-gear{position:absolute;top:12px;right:12px;z-index:3;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.25);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);}
 #akunPage .pf-hero > .pf-gear{position:absolute;}
 .modal-box.pf-menu-box{max-width:340px;text-align:left;padding:22px 20px 20px;overflow:visible;}
@@ -2988,6 +3011,7 @@ input:checked+.slider:before{transform:translateX(22px);}
     display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);column-gap:24px;align-items:start;
   }
   #akunPage .akun-wrap > .pf-hero{grid-column:1 / -1;margin-bottom:18px;padding:28px 24px 22px;}
+  #akunPage .akun-wrap > .pf-hero{--pf-mid:102px;}
   #akunPage .pf-rankbar{margin:16px 6px 8px;}
   #akunPage .pf-col{display:flex;flex-direction:column;min-width:0;}
   #akunPage .pf-col > :last-child{margin-bottom:0;}
@@ -4576,6 +4600,8 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
     <div class="pf-av-grid" id="pfAvGrid"></div>
     <div class="pf-edit-lbl">Pilih background</div>
     <div class="pf-bg-grid" id="pfBgGrid"></div>
+    <div class="pf-edit-lbl">Bentuk potongan banner</div>
+    <div class="pf-sh-grid" id="pfShGrid"></div>
     <div class="pf-edit-lbl">Nama default</div>
     <input type="text" class="pf-edit-input" id="pfNamaInput" maxlength="20" placeholder="Ganti Peserta 01" autocomplete="off" onkeydown="if(event.key==='Enter')pfSimpanEdit_()">
     <div class="pf-edit-msg" id="pfNamaMsg"></div>
@@ -6448,6 +6474,27 @@ function pfTerapBg_(k){
   if(b&&b.bg){hero.style.setProperty('--pf-bg',b.bg);hero.classList.add('pf-hero-bg');}
   else{hero.style.removeProperty('--pf-bg');hero.classList.remove('pf-hero-bg');}
 }
+// ===== Bentuk potongan banner profil =====
+const PF_SHAPES=[
+  {k:'lengkung',n:'Lengkung',p:'<path d="M0 17 C9 9 17 9 25 14 C33 19 40 18 48 12 L48 34 L0 34Z" fill="#F3F7FF"/>'},
+  {k:'gelombang',n:'Gelombang',p:'<path d="M0 16 C6 6 12 6 18 16 C24 26 30 26 36 16 C40 10 44 10 48 14 L48 34 L0 34Z" fill="#F3F7FF"/>'},
+  {k:'miring',n:'Miring',p:'<path d="M0 22 L48 8 L48 34 L0 34Z" fill="#F3F7FF"/>'},
+  {k:'gerigi',n:'Gerigi',p:'<path d="M0 16 L8 8 L16 16 L24 8 L32 16 L40 8 L48 16 L48 34 L0 34Z" fill="#F3F7FF"/>'},
+  {k:'lurus',n:'Lurus',p:'<rect x="0" y="16" width="48" height="18" fill="#F3F7FF"/>'},
+  {k:'penuh',n:'Penuh',p:'<rect x="4" y="14" width="40" height="17" rx="5" fill="#fff" opacity=".92"/>'}
+];
+function pfShapeKey_(){return 'pfShape_'+(getLoggedInId()||'');}
+function pfShapeSekarang_(){try{const k=localStorage.getItem(pfShapeKey_());return PF_SHAPES.some(x=>x.k===k)?k:'lengkung';}catch(e){return 'lengkung';}}
+function pfTerapShape_(k){
+  const hero=document.querySelector('#akunPage .pf-hero');if(!hero)return;
+  hero.setAttribute('data-shape',PF_SHAPES.some(x=>x.k===k)?k:'lengkung');
+}
+let pfShapePilih_='lengkung';
+function pfRenderShapeGrid_(){
+  const g=document.getElementById('pfShGrid');if(!g)return;
+  g.innerHTML=PF_SHAPES.map(x=>`<button type="button" class="pf-sh-opt${x.k===pfShapePilih_?' on':''}" aria-label="Bentuk ${x.n}" onclick="pfPilihShape_('${x.k}')"><svg viewBox="0 0 48 34" preserveAspectRatio="none"><rect width="48" height="34" fill="#3B78E7"/>${x.p}</svg><span>${x.n}</span></button>`).join('');
+}
+function pfPilihShape_(k){playSound('select');pfShapePilih_=k;pfRenderShapeGrid_();pfTerapShape_(k);}
 let pfBgPilih_='biru';
 function pfRenderBgGrid_(){
   const g=document.getElementById('pfBgGrid');if(!g)return;
@@ -6480,6 +6527,7 @@ function pfBukaEdit_(){
   playSound('menu');
   pfAvPilih_=pfAvSekarang_();pfRenderGrid_();
   pfBgPilih_=pfBgSekarang_();pfRenderBgGrid_();
+  pfShapePilih_=pfShapeSekarang_();pfRenderShapeGrid_();
   const i=document.getElementById('pfNamaInput'),t=pfNamaSekarang_();
   i.value='';i.placeholder='Ganti '+t;
   document.getElementById('pfNamaMsg').textContent='';
@@ -6488,7 +6536,7 @@ function pfBukaEdit_(){
 function pfBukaMenu_(){playSound('menu');document.getElementById('pfMenuModal').classList.add('show');}
 function pfTutupMenu_(){document.getElementById('pfMenuModal').classList.remove('show');}
 function pfMenuGo_(fn){pfTutupMenu_();try{fn();}catch(e){}}
-function pfTutupEdit_(){document.getElementById('pfEditModal').classList.remove('show');pfTerapBg_(pfBgSekarang_());}
+function pfTutupEdit_(){document.getElementById('pfEditModal').classList.remove('show');pfTerapBg_(pfBgSekarang_());pfTerapShape_(pfShapeSekarang_());}
 async function pfSimpanEdit_(){
   const i=document.getElementById('pfNamaInput'),nama=(i.value||'').trim(),msg=document.getElementById('pfNamaMsg');
   const lama=pfNamaSekarang_();
@@ -6503,6 +6551,7 @@ async function pfSimpanEdit_(){
   }
   try{localStorage.setItem(pfAvKey_(),pfAvPilih_);}catch(e){}
   try{localStorage.setItem(pfBgKey_(),pfBgPilih_);}catch(e){}
+  try{localStorage.setItem(pfShapeKey_(),pfShapePilih_);}catch(e){}
   playSound('select');
   pfTampilNama_();pfTampilAvatar_();pfTutupEdit_();
 }
