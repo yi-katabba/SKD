@@ -1490,6 +1490,15 @@ html.dark #homePage .menu-sec .menu-item-name,html.dark #homePage .menu-sec .sec
 #homePage .menu-sec .menu-icon-wrap::before{display:none;}
 #homePage .menu-sec .menu-icon-wrap .mi-art{filter:drop-shadow(0 3px 3px color-mix(in srgb,var(--bar2) 25%,transparent));}
 #homePage .menu-sec .mi-art .spk{display:none;}
+
+/* ===== Animasi ikon menu: Latihan Cepat & Peringkat (hanya 2, jeda panjang) ===== */
+#homePage .menu-sec .mi-art .an-hand{transform-box:view-box;transform-origin:52px 52px;animation:anHand 4s ease-in-out infinite;}
+#homePage .menu-sec .mi-art .an-speed{animation:anSpeed 4s ease-in-out infinite;}
+#homePage .menu-sec .mi-art .an-star{transform-box:view-box;transform-origin:48px 33px;animation:anStar 5s ease-in-out 1.5s infinite;}
+@keyframes anHand{0%{transform:rotate(0)}22%{transform:rotate(360deg)}100%{transform:rotate(360deg)}}
+@keyframes anSpeed{0%,100%{opacity:.9;transform:translateX(0)}8%{opacity:.25;transform:translateX(-4px)}16%{opacity:.9;transform:translateX(0)}24%{opacity:.25;transform:translateX(-4px)}32%{opacity:.9;transform:translateX(0)}}
+@keyframes anStar{0%,70%,100%{transform:scale(1) rotate(0);opacity:1}78%{transform:scale(1.35) rotate(15deg);opacity:.85}86%{transform:scale(.9) rotate(-8deg);opacity:1}93%{transform:scale(1.12) rotate(0);opacity:1}}
+@media (prefers-reduced-motion:reduce){#homePage .menu-sec .mi-art .an-hand,#homePage .menu-sec .mi-art .an-speed,#homePage .menu-sec .mi-art .an-star{animation:none;}}
 #homePage .menu-sec .menu-item-name{font-size:calc(13px * var(--fs-scale-umum));}
 @media(max-width:350px){
   #homePage .menu-sec .menu-icon-wrap{width:60px;height:56px;}
@@ -3641,8 +3650,8 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
 <rect x="41" y="7" width="14" height="8" rx="3" fill="#F2591B"/><rect x="45" y="13" width="6" height="6" fill="#F2591B"/>
 <path d="M72 21l6-6" stroke="#F2591B" stroke-width="5" stroke-linecap="round"/>
 <circle cx="52" cy="52" r="31" fill="url(#c1)"/><circle cx="52" cy="52" r="24" fill="#fff"/>
-<path d="M52 52V36" stroke="#F2591B" stroke-width="4.5" stroke-linecap="round"/><circle cx="52" cy="52" r="4" fill="#F2591B"/>
-<g stroke="#F2591B" stroke-width="3.5" stroke-linecap="round" opacity=".9"><path d="M4 42h14M2 52h14M8 62h12"/></g>
+<path class="an-hand" d="M52 52V36" stroke="#F2591B" stroke-width="4.5" stroke-linecap="round"/><circle cx="52" cy="52" r="4" fill="#F2591B"/>
+<g class="an-speed" stroke="#F2591B" stroke-width="3.5" stroke-linecap="round" opacity=".9"><path d="M4 42h14M2 52h14M8 62h12"/></g>
 <use href="#mi-spk" class="spk s1" x="2" y="22" width="9" height="9"/><use href="#mi-spk" class="spk s2" x="84" y="14" width="11" height="11"/></svg></div>
         <div class="menu-item-name">Latihan Cepat</div>
         <div class="menu-item-desc">Latihan singkat 5 menit</div>
@@ -3670,7 +3679,7 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
 <path d="M28 14h40v22c0 13-9 21-20 21S28 49 28 36z" fill="url(#p1)"/>
 <path d="M28 20h-8c-3 0-3 8 2 13 3 3 6 3 7 3M68 20h8c3 0 3 8-2 13-3 3-6 3-7 3" fill="none" stroke="#F29A12" stroke-width="4" stroke-linecap="round"/>
 <path d="M44 56h8v12h-8z" fill="#E08B0B"/><path d="M34 68h28l3 9H31z" fill="#B8620E"/><rect x="29" y="76" width="38" height="7" rx="2.5" fill="#8A4510"/>
-<path d="M48 22l3.6 7.4 8 1.1-5.8 5.6 1.4 8L48 40.200l-7.200 3.900 1.400-8-5.800-5.600 8-1.100z" fill="#fff"/>
+<g class="an-star"><path d="M48 22l3.6 7.4 8 1.1-5.8 5.6 1.4 8L48 40.200l-7.200 3.900 1.400-8-5.800-5.600 8-1.100z" fill="#fff"/></g>
 <use href="#mi-spk" class="spk s1" x="2" y="22" width="9" height="9"/><use href="#mi-spk" class="spk s2" x="84" y="14" width="11" height="11"/></svg></div>
         <div class="menu-item-name">Peringkat</div>
         <div class="menu-item-desc">Bandingkan skor dengan peserta lain</div>
