@@ -1596,10 +1596,10 @@ html.dark #homePage .menu-sec .menu-item{background:#1E2338;}
 #homePage .hero-card{
   border-radius:20px;padding:20px 18px 20px;
   background:
-    radial-gradient(120% 90% at 0% 0%,rgba(255,255,255,.38) 0%,rgba(255,255,255,0) 55%),
-    linear-gradient(135deg,#5E9CFF 0%,#8DBBFF 40%,#BBD6FF 72%,#DCEAFF 100%);
-  border:1px solid rgba(255,255,255,.75);
-  box-shadow:0 18px 32px -16px rgba(37,99,235,.65),0 2px 6px rgba(30,64,175,.12),inset 0 1px 0 rgba(255,255,255,.7);
+    radial-gradient(120% 90% at 0% 0%,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 55%),
+    linear-gradient(135deg,#2F6BFF 0%,#4C8DFF 38%,#6FA8FF 72%,#8DBBFF 100%);
+  border:1px solid rgba(255,255,255,.6);
+  box-shadow:0 18px 32px -16px rgba(29,78,216,.75),0 2px 6px rgba(30,64,175,.15),inset 0 1px 0 rgba(255,255,255,.55);
 }
 #homePage .hero-card::before{
   left:auto;top:auto;right:-50px;bottom:-70px;width:200px;height:200px;
@@ -1611,12 +1611,12 @@ html.dark #homePage .menu-sec .menu-item{background:#1E2338;}
   background-size:16px 16px;
   -webkit-mask-image:linear-gradient(135deg,#000 0%,transparent 55%);
   mask-image:linear-gradient(135deg,#000 0%,transparent 55%);
-  opacity:.55;
+  opacity:.4;
 }
 #homePage .hero-deco{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;}
 #homePage .hero-label>span{
   display:inline-flex;align-items:center;gap:7px;
-  background:rgba(255,255,255,.38);border:1px solid rgba(255,255,255,.8);
+  background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8);
   -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
   padding:4px 13px 4px 5px;color:#16398F;font-weight:700;
   box-shadow:0 4px 10px -6px rgba(30,64,175,.5);
@@ -1626,22 +1626,23 @@ html.dark #homePage .menu-sec .menu-item{background:#1E2338;}
 #homePage .hero-count{color:#1E3A8A;font-weight:600;}
 #homePage .hero-count strong{color:#0B2A6F;font-size:40px;font-weight:900;text-shadow:0 2px 0 rgba(255,255,255,.45);}
 #homePage .hero-progbar{
-  height:12px;border-radius:12px;overflow:hidden;
-  background:rgba(23,58,150,.20);box-shadow:inset 0 2px 4px rgba(15,42,120,.25),0 1px 0 rgba(255,255,255,.55);
+  height:14px;border-radius:14px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.50),rgba(255,255,255,.34));
+  box-shadow:inset 0 2px 3px rgba(20,60,170,.25),0 1px 0 rgba(255,255,255,.55);
 }
 #homePage .hero-progbar-fill{
-  border-radius:12px;
-  background:linear-gradient(180deg,rgba(255,255,255,.45) 0%,rgba(255,255,255,0) 55%),linear-gradient(90deg,#1D4ED8,#3B82F6 60%,#7DB5FF);
-  box-shadow:0 0 12px rgba(37,99,235,.55);
+  border-radius:14px;position:relative;
+  background:linear-gradient(180deg,rgba(255,255,255,.35) 0%,rgba(255,255,255,0) 55%),linear-gradient(90deg,#16329E,#1D4ED8 55%,#2F6BFF);
+  box-shadow:0 0 10px rgba(22,50,158,.55),0 1px 2px rgba(10,32,120,.4);
 }
 #homePage .btn-lanjut{
-  background:linear-gradient(135deg,#1D4ED8 0%,#3B82F6 100%);
-  box-shadow:0 12px 20px -10px rgba(29,78,216,.85),inset 0 1px 0 rgba(255,255,255,.35);
+  background:linear-gradient(135deg,#1A3FB8 0%,#2F6BFF 100%);
+  box-shadow:0 12px 20px -10px rgba(20,50,170,.9),inset 0 1px 0 rgba(255,255,255,.35);
   border:1px solid rgba(255,255,255,.35);
 }
 #homePage .donut-wrap{width:96px;height:96px;filter:drop-shadow(0 8px 10px rgba(29,78,216,.25));}
 #homePage .donut-wrap svg{width:96px;height:96px;}
-#homePage .donut-bg{stroke:rgba(255,255,255,.55);stroke-width:8;}
+#homePage .donut-bg{stroke:rgba(255,255,255,.6);stroke-width:8;}
 #homePage .donut-fill{stroke:url(#hdg);stroke-width:8;filter:none;}
 #homePage .donut-center::before{inset:14px;background:linear-gradient(145deg,rgba(255,255,255,.75),rgba(255,255,255,.35));border:1px solid rgba(255,255,255,.85);}
 #homePage .donut-pct{color:#0B2A6F;font-size:21px;}
@@ -3754,7 +3755,7 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
       <div class="building-img">🏛️</div>
       <svg class="hero-deco" viewBox="0 0 400 220" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <g fill="none" stroke="#fff"><circle cx="352" cy="30" r="62" stroke-opacity=".30" stroke-width="2"/><circle cx="352" cy="30" r="98" stroke-opacity=".20" stroke-width="2"/><circle cx="352" cy="30" r="136" stroke-opacity=".12" stroke-width="2"/></g>
-<g fill="#fff"><circle cx="150" cy="200" r="3" opacity=".5"/><circle cx="300" cy="188" r="2.500" opacity=".55"/><circle cx="24" cy="120" r="2.500" opacity=".5"/></g></svg>
+<g fill="#fff"><circle cx="150" cy="200" r="3" opacity=".5"/><circle cx="300" cy="188" r="2.500" opacity=".55"/></g></svg>
     </div>
   </div>
 
