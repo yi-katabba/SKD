@@ -5096,6 +5096,24 @@ const _SKY_ICONS=(function(){
     sunset:horizon('#FFCCBC','#FFAB91','b'),
     moon:`<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="moonG"><stop offset="0" stop-color="#EAF1FF" stop-opacity=".55"/><stop offset=".5" stop-color="#CFDDFF" stop-opacity=".22"/><stop offset="1" stop-color="#CFDDFF" stop-opacity="0"/></radialGradient><linearGradient id="moonF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFDF0"/><stop offset="1" stop-color="#FFEFB8"/></linearGradient><filter id="moonB" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation=".7"/></filter></defs><circle cx="24" cy="24" r="24" fill="url(#moonG)"/><g filter="url(#moonB)" transform="translate(12 12)"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="url(#moonF)"/></g></svg>`,
     cloud:`<svg viewBox="0 0 64 40" xmlns="http://www.w3.org/2000/svg"><path d="M16 36a10 10 0 0 1 0-20 14 14 0 0 1 27-3 11 11 0 0 1 3 23z" fill="#fff"/></svg>`,
+    // Variasi bentuk awan (viewBox sama 64x40, dipakai bergantian di _skyClouds)
+    clouds:[
+      `<svg viewBox="0 0 64 40" xmlns="http://www.w3.org/2000/svg"><path d="M16 36a10 10 0 0 1 0-20 14 14 0 0 1 27-3 11 11 0 0 1 3 23z" fill="#fff"/></svg>`,
+      // bulat kecil dua gundukan
+      `<svg viewBox="0 0 64 40" xmlns="http://www.w3.org/2000/svg"><path d="M14 35a8 8 0 0 1 1-16 11 11 0 0 1 21-3 9 9 0 0 1 13 8 7.5 7.5 0 0 1-1 11z" fill="#fff"/></svg>`,
+      // stratus lebar & pipih
+      `<svg viewBox="0 0 64 40" xmlns="http://www.w3.org/2000/svg" fill="#fff"><rect x="2" y="24" width="60" height="10" rx="5"/><ellipse cx="22" cy="23" rx="14" ry="8"/><ellipse cx="43" cy="21" rx="12" ry="7"/></svg>`,
+      // kumulus menjulang tiga menara
+      `<svg viewBox="0 0 64 40" xmlns="http://www.w3.org/2000/svg" fill="#fff"><rect x="8" y="25" width="48" height="10" rx="5"/><circle cx="20" cy="25" r="9"/><circle cx="34" cy="17" r="13"/><circle cx="48" cy="26" r="8"/></svg>`,
+      // awan tipis memanjang (wispy)
+      `<svg viewBox="0 0 64 40" xmlns="http://www.w3.org/2000/svg" fill="#fff"><ellipse cx="32" cy="25" rx="30" ry="6"/><ellipse cx="22" cy="20" rx="14" ry="6"/><ellipse cx="42" cy="21" rx="13" ry="5"/></svg>`,
+      // dua awan kecil berdampingan
+      `<svg viewBox="0 0 64 40" xmlns="http://www.w3.org/2000/svg" fill="#fff"><path d="M6 31a6 6 0 0 1 1-12 8 8 0 0 1 15-2 7 7 0 0 1 5 14z"/><path d="M34 37a7 7 0 0 1 0-14 9 9 0 0 1 17-2 8 8 0 0 1 3 16z"/></svg>`,
+      // gumpalan besar empat gundukan
+      `<svg viewBox="0 0 64 40" xmlns="http://www.w3.org/2000/svg" fill="#fff"><rect x="4" y="24" width="56" height="12" rx="6"/><circle cx="16" cy="26" r="8"/><circle cx="28" cy="19" r="11"/><circle cx="42" cy="21" r="9"/><circle cx="52" cy="27" r="7"/></svg>`,
+      // awan bergelombang dengan satu puncak tinggi
+      `<svg viewBox="0 0 64 40" xmlns="http://www.w3.org/2000/svg"><path d="M10 35a8 8 0 0 1-1-15 9 9 0 0 1 12-4 13 13 0 0 1 24 3 9 9 0 0 1 8 16z" fill="#fff"/></svg>`
+    ],
     flower:`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">${[0,72,144,216,288].map(a=>`<circle cx="${(32+13*Math.cos((a-90)*Math.PI/180)).toFixed(1)}" cy="${(32+13*Math.sin((a-90)*Math.PI/180)).toFixed(1)}" r="10" fill="#F8BBD0"/>`).join('')}<circle cx="32" cy="32" r="7" fill="#FFE082"/></svg>`,
     bird:`<svg viewBox="0 0 64 40" xmlns="http://www.w3.org/2000/svg"><path d="M15 22L2 16.5 5 25z" fill="#fff"/><ellipse cx="28" cy="24" rx="15" ry="8" fill="#fff"/><circle cx="44" cy="19" r="6.5" fill="#fff"/><path d="M49.5 17.5L59 21l-9.5 1.8z" fill="#FFB300"/><circle cx="46" cy="17.5" r="2.2" fill="#FFFFFF"/><circle cx="46.4" cy="17.5" r="1.2" fill="#1F2A44"/><g style="transform-origin:30px 23px;animation:_flap .45s ease-in-out infinite alternate;"><path d="M20 23Q26 3 41 6 34 15 34 24z" fill="#DCEBFF"/></g></svg>`,
     plane:`<svg viewBox="0 0 48 20" xmlns="http://www.w3.org/2000/svg"><path d="M5 8L1.5 1h8.5l4 7z" fill="#DCE8FA"/><path d="M17 12.5h13L21 19.5h-5.5z" fill="#C5D8F5"/><path d="M5 8.5Q5 7.5 9 7.5H39Q47 8 47 11 47 14 39 14.5H9Q5 14.5 5 13.5z" fill="#FFFFFF"/><path d="M39 7.7Q45 8.2 46.5 10.4H39z" fill="#9DB7E0" opacity=".8"/><g fill="#6C8FD0"><circle cx="14" cy="10.6" r="1"/><circle cx="19" cy="10.6" r="1"/><circle cx="24" cy="10.6" r="1"/><circle cx="29" cy="10.6" r="1"/><circle cx="34" cy="10.6" r="1"/></g></svg>`,
@@ -5105,6 +5123,7 @@ const _SKY_ICONS=(function(){
     cityNight:city('#1F2A44','#FFD180')
   };
 })();
+function _skyCloud(v,px,aspect){const wd=Math.round(px*1.25*(aspect||1)),h=Math.round(px*.78);const svg=_SKY_ICONS.clouds[v%_SKY_ICONS.clouds.length].replace('<svg ','<svg width="'+wd+'" height="'+h+'" preserveAspectRatio="none" style="display:block" ');return `<span style="display:block;width:${wd}px;height:${h}px;line-height:0;">${svg}</span>`;}
 function _skyIc(k,px,w){const h=k==='cloud'?Math.round(px*.78):px,wd=w||(k==='cloud'?Math.round(px*1.25):px);return `<span style="display:block;width:${wd}px;height:${h}px;line-height:0;">${_SKY_ICONS[k].replace('<svg ','<svg width="'+wd+'" height="'+h+'" style="display:block" ')}</span>`;}
 // Satu burung terbang sekali melintasi layar sambil zig-zag naik turun. dir: 'R' (ke kanan, menghadap kanan) / 'L' (ke kiri, menghadap kiri)
 // Palet warna burung [badan, sayap]: putih (klasik, 2 entri = lebih sering) + warna tua agar kelihatan; bayangan tipis membantu burung putih agar kelihatan di langit biru muda maupun jingga fajar/senja.
@@ -5229,9 +5248,10 @@ function _buildSkyDOM(){
   // Build clouds
   // Awan bergerak terus dari tepi kiri ke tepi kanan lalu hilang, berulang tanpa jeda.
   // [top%, ukuran, durasi detik] - awan besar lebih lambat. Delay negatif = awan sudah tersebar saat dimuat.
-  const cData = [[10,26,74],[18,22,58],[13,28,92],[8,24,66],[20,20,49]];
-  document.getElementById('_skyClouds').innerHTML = cData.map(([y,sz,dur],i)=>
-    `<div style="position:absolute;left:-30%;top:${y}%;animation:_cloudPass ${dur}s linear infinite -${(dur*i/cData.length).toFixed(1)}s;opacity:.6;will-change:left;">${_skyIc('cloud',sz)}</div>`
+  // [top%, ukuran, durasi detik, variasi bentuk, lebar x, opacity] - tiap awan punya bentuk, proporsi & transparansi berbeda.
+  const cData = [[10,26,74,0,1,.6],[18,22,58,3,1,.55],[13,30,92,6,1.15,.65],[8,24,66,2,1.3,.5],[20,20,49,1,1,.6],[5,18,80,4,1.4,.4],[15,22,70,5,1.1,.55],[22,24,62,7,1,.5]];
+  document.getElementById('_skyClouds').innerHTML = cData.map(([y,sz,dur,v,asp,op],i)=>
+    `<div style="position:absolute;left:-30%;top:${y}%;animation:_cloudPass ${dur}s linear infinite -${(dur*i/cData.length).toFixed(1)}s;opacity:${op};will-change:left;">${_skyCloud(v,sz,asp)}</div>`
   ).join('');
 }
 
