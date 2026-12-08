@@ -149,6 +149,8 @@ var IMAGES = {
   emo_dot_green: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="#00897B"/></svg>`,
   emo_dot_red: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="#EF5350"/></svg>`,
   emo_bank: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="m8 0 6.61 3h.89a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.5.5H15v7a.5.5 0 0 1 .485.38l.5 2a.498.498 0 0 1-.485.62H.5a.498.498 0 0 1-.485-.62l.5-2A.501.501 0 0 1 1 13V6H.5a.5.5 0 0 1-.5-.5v-2A.5.5 0 0 1 .5 3h.89L8 0ZM3.777 3h8.447L8 1 3.777 3ZM2 6v7h1V6H2Zm2 0v7h2.5V6H4Zm3.5 0v7h1V6h-1Zm2 0v7H12V6H9.5ZM13 6v7h1V6h-1Zm2-1V4H1v1h14Zm-.39 9H1.39l-.25 1h13.72l-.25-1Z"/></svg>`,
+  emo_floppy: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 16 16"><path d="M2.5 2.5h8.2l2.8 2.8v8.2h-11z"/><path d="M5 2.5v3.3h5V2.5M4.8 13.5V9.2h6.4v4.3"/></svg>`,
+  emo_key: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 16 16"><circle cx="5" cy="10.8" r="2.9"/><path d="M7.1 8.7 13.5 2.3M11.2 4.6l1.9 1.9M9.6 6.2l1.4 1.4"/></svg>`,
   emo_box: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 16 16"><path d="M8 1.2 14 4.5v7L8 14.8 2 11.5v-7z"/><path d="M2 4.5 8 7.8l6-3.3M8 7.8v7"/></svg>`,
   emo_grid: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" viewBox="0 0 16 16"><rect x="2" y="2" width="5" height="5" rx="1.2"/><rect x="9" y="2" width="5" height="5" rx="1.2"/><rect x="2" y="9" width="5" height="5" rx="1.2"/><rect x="9" y="9" width="5" height="5" rx="1.2"/></svg>`,
   icon_fire: `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0c-1 3-4 4.5-4 8.5a4 4 0 1 0 8 0C12 4.5 9 3 8 0z"/></svg>`,
@@ -239,6 +241,8 @@ var EMO_MAP={
   '🟤':'emo_dot_brown',
   '🟢':'emo_dot_green',
   '🔴':'emo_dot_red',
+  '💾':'emo_floppy',
+  '🔑':'emo_key',
   '📦':'emo_box',
   '🗂':'emo_grid'
 };

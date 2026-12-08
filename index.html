@@ -476,7 +476,8 @@ input:checked+.slider:before{transform:translateX(22px);}
 .att-more{width:100%;margin-top:8px;padding:9px;border:1.5px solid var(--border);background:#fff;border-radius:10px;font-size:12px;font-weight:700;color:var(--blue);cursor:pointer;font-family:inherit;}
 /* ===== Backup ===== */
 .bk-hero{background:linear-gradient(135deg,#0D47A1,#1976D2);border-radius:18px;padding:18px;text-align:center;margin-bottom:12px;box-shadow:0 6px 20px rgba(21,101,192,.25);}
-.bk-hero-ic{font-size:30px;margin-bottom:4px;}
+.bk-hero-ic{font-size:30px;margin-bottom:4px;color:#fff;}
+.bk-hero-ic .emo svg{width:1.1em;height:1.1em;}
 .bk-hero-t{font-size:16px;font-weight:800;color:#fff;margin-bottom:6px;}
 .bk-hero-s{font-size:12px;color:rgba(255,255,255,.92);line-height:1.5;}
 .bk-hero-last{display:inline-block;margin-top:10px;background:rgba(255,255,255,.2);color:#fff;font-size:11.5px;font-weight:700;padding:4px 12px;border-radius:20px;}
@@ -2039,12 +2040,18 @@ input:checked+.slider:before{transform:translateX(22px);}
   background-size:16px 16px,100% 100%;background-position:right top,0 0;
   pointer-events:none;
 }
+#akunPage .pf-hero.pf-hero-bg::before{background:var(--pf-bg);background-size:cover;background-position:center;background-repeat:no-repeat;}
 #akunPage .pf-hero::after{
   content:'';position:absolute;left:0;right:0;top:62px;height:70px;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 70' preserveAspectRatio='none'%3E%3Cpath d='M0 38 C60 6 130 6 200 30 C270 54 340 48 400 14 L400 70 L0 70 Z' fill='%23F3F7FF'/%3E%3C/svg%3E") center/100% 100% no-repeat;
   pointer-events:none;
 }
 #akunPage .pf-hero > *{position:relative;z-index:1;}
+.pf-gear{position:absolute;top:12px;right:12px;z-index:3;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.25);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);}
+#akunPage .pf-hero > .pf-gear{position:absolute;}
+.modal-box.pf-menu-box{max-width:340px;text-align:left;padding:22px 20px 20px;overflow:visible;}
+.modal-box.pf-menu-box h3{text-align:center;padding-left:0;padding-right:0;margin-bottom:10px;}
+.modal-box.pf-menu-box .modal-btns{padding-left:0;padding-right:0;margin-left:0;margin-right:0;width:100%;}
 .pf-av-wrap{position:relative;width:96px;margin:26px auto 0;}
 .pf-av-edit{position:absolute;right:-6px;bottom:-2px;width:36px;height:36px;border-radius:50%;border:0;background:#fff;color:var(--blue-dark);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(37,99,235,.35);cursor:pointer;}
 #akunPage .pf-avatar{width:96px;height:96px;font-size:44px;margin:0;border:4px solid #fff;box-shadow:0 8px 22px rgba(37,99,235,.35);}
@@ -2064,6 +2071,12 @@ input:checked+.slider:before{transform:translateX(22px);}
 .pf-av-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;}
 .pf-av-opt{aspect-ratio:1;border-radius:50%;border:3px solid transparent;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#fff;cursor:pointer;padding:0;}
 .pf-av-opt.on{border-color:var(--blue);box-shadow:0 0 0 2px #fff inset;}
+.pf-bg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.pf-bg-opt{aspect-ratio:16/10;border-radius:10px;border:3px solid transparent;cursor:pointer;padding:0;background-size:cover;background-position:center;position:relative;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.08) inset;}
+.pf-bg-opt.on{border-color:var(--blue);box-shadow:0 0 0 2px #fff inset;}
+.pf-bg-opt.on::after{content:'✓';position:absolute;right:3px;bottom:2px;width:16px;height:16px;border-radius:50%;background:var(--blue);color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;}
+.pf-edit-input:focus::placeholder{color:transparent;}
+.pf-edit-input::placeholder{color:#64748B;font-weight:700;}
 .pf-edit-input{width:100%;border:2px solid var(--border);border-radius:12px;padding:10px 12px;font-size:15px;font-weight:700;color:var(--dark);background:#fff;}
 .pf-edit-msg{font-size:12px;color:var(--gray);min-height:16px;margin:8px 0 12px;}
 #akunPage .pf-card{
@@ -3561,9 +3574,10 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
     <!-- KONTEN -->
     <div class="akun-wrap">
       <div class="pf-hero">
+        <button type="button" class="pf-gear" aria-label="Pengaturan akun" onclick="pfBukaMenu_()"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
         <div class="pf-av-wrap">
           <div class="pf-avatar" id="pfAvatar">?</div>
-          <button type="button" class="pf-av-edit" aria-label="Ubah avatar dan nama" onclick="pfBukaEdit_()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button>
+          <button type="button" class="pf-av-edit" aria-label="Ubah avatar, background, dan nama" onclick="pfBukaEdit_()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button>
         </div>
         <div class="pf-nick" id="pfNamaTxt">—</div>
         <div class="pf-name" id="akunUsername">—</div>
@@ -3622,8 +3636,6 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
         <div class="pf-row" onclick="playSound('menu');goTo('statistikPage')"><span class="pf-row-l"><span class="pf-ic"><span data-icon="icon_menu_statistik"></span></span> Statistik Lengkap</span><span class="menu-chevron" data-icon="icon_chevron"></span></div>
         <div class="pf-row" onclick="playSound('menu');goTo('pengaturanPage')"><span class="pf-row-l"><span class="pf-ic">⚙️</span> Pengaturan Sistem</span><span class="menu-chevron" data-icon="icon_chevron"></span></div>
         <div class="pf-row" onclick="playSound('menu');goTo('backupPage')"><span class="pf-row-l"><span class="pf-ic">💾</span> Backup &amp; Pulihkan Progres</span><span class="menu-chevron" data-icon="icon_chevron"></span></div>
-        <div class="pf-row" onclick="playSound('back');showGantiUsernameModal()"><span class="pf-row-l"><span class="pf-ic"><span data-icon="icon_akun_nama"></span></span> Ganti Username</span><span class="menu-chevron" data-icon="icon_chevron"></span></div>
-        <div class="pf-row" onclick="playSound('back');showGantiPasswordModal()"><span class="pf-row-l"><span class="pf-ic">🔑</span> Ganti Password</span><span class="menu-chevron" data-icon="icon_chevron"></span></div>
       </div>
 
       <button class="btn-logout" onclick="playSound('back');showLogoutModal()"><span data-icon="icon_akun_logout"></span> Logout dari User Ini</button>
@@ -4548,13 +4560,25 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
 </div>
 
 <!-- =========== MODALS =========== -->
+<div id="pfMenuModal" class="modal-backdrop" onclick="if(event.target===this)pfTutupMenu_()">
+  <div class="modal-box pf-menu-box">
+    <h3>Pengaturan Akun</h3>
+    <div class="pf-menu-list">
+      <div class="pf-row" onclick="pfMenuGo_(showGantiUsernameModal)"><span class="pf-row-l"><span class="pf-ic"><span data-icon="icon_akun_nama"></span></span> Ganti Username</span><span class="menu-chevron" data-icon="icon_chevron"></span></div>
+      <div class="pf-row" onclick="pfMenuGo_(showGantiPasswordModal)"><span class="pf-row-l"><span class="pf-ic">🔑</span> Ganti Password</span><span class="menu-chevron" data-icon="icon_chevron"></span></div>
+    </div>
+    <div class="modal-btns" style="margin-top:12px;"><button class="btn-modal-cancel" onclick="pfTutupMenu_()">Tutup</button></div>
+  </div>
+</div>
 <div id="pfEditModal" class="modal-backdrop" onclick="if(event.target===this)pfTutupEdit_()">
   <div class="modal-box pf-edit-box">
     <h3>Ubah Profil</h3>
     <div class="pf-edit-lbl">Pilih avatar</div>
     <div class="pf-av-grid" id="pfAvGrid"></div>
+    <div class="pf-edit-lbl">Pilih background</div>
+    <div class="pf-bg-grid" id="pfBgGrid"></div>
     <div class="pf-edit-lbl">Nama default</div>
-    <input type="text" class="pf-edit-input" id="pfNamaInput" maxlength="20" placeholder="Nama (2–20 karakter)" autocomplete="off" onkeydown="if(event.key==='Enter')pfSimpanEdit_()">
+    <input type="text" class="pf-edit-input" id="pfNamaInput" maxlength="20" placeholder="Ganti Peserta 01" autocomplete="off" onkeydown="if(event.key==='Enter')pfSimpanEdit_()">
     <div class="pf-edit-msg" id="pfNamaMsg"></div>
     <div class="modal-btns">
       <button class="btn-modal-danger" style="background:var(--blue);" onclick="pfSimpanEdit_()">Simpan</button>
@@ -6248,6 +6272,37 @@ const PF_AVATARS=[
   {k:'api',e:'🔥',bg:'linear-gradient(135deg,#FF7043,#BF360C)'}
 ];
 let pfAvPilih_='huruf';
+// ===== Background banner profil =====
+function pfSvgUrl_(svg){return 'url("data:image/svg+xml,'+encodeURIComponent(svg)+'")';}
+const PF_BGS=[
+  {k:'biru',bg:null},
+  {k:'senja',bg:pfSvgUrl_('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" preserveAspectRatio="xMidYMid slice"><circle cx="300" cy="78" r="30" fill="#FFE082" opacity=".9"/><path d="M0 100 C80 80 140 108 220 92 C300 76 350 100 400 90 L400 120 L0 120Z" fill="#6A1B9A" opacity=".55"/><path d="M0 112 C90 98 170 118 260 106 C330 98 370 110 400 106 L400 120 L0 120Z" fill="#4A148C" opacity=".7"/></svg>')+',linear-gradient(180deg,#FF7043,#F06292 55%,#7E57C2)'},
+  {k:'hutan',bg:pfSvgUrl_('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" preserveAspectRatio="xMidYMid slice"><path d="M0 90 Q50 50 100 85 T200 80 T300 82 T400 70 L400 120 L0 120Z" fill="#1B5E20" opacity=".6"/><path d="M0 105 Q60 75 120 100 T240 98 T400 92 L400 120 L0 120Z" fill="#0D3B13" opacity=".75"/><circle cx="70" cy="30" r="14" fill="#F1F8E9" opacity=".6"/></svg>')+',linear-gradient(180deg,#81C784,#2E7D32)'},
+  {k:'malam',bg:'radial-gradient(1.5px 1.5px at 20px 25px,#fff,transparent),radial-gradient(1.5px 1.5px at 90px 70px,#fff,transparent),radial-gradient(1px 1px at 150px 40px,#fff,transparent),radial-gradient(1.5px 1.5px at 230px 20px,#fff,transparent),radial-gradient(1px 1px at 300px 85px,#fff,transparent),radial-gradient(1.5px 1.5px at 360px 45px,#fff,transparent),radial-gradient(circle at 85% 28%,#FFF8E1 0 11px,transparent 12px),linear-gradient(160deg,#0F172A,#1E3A8A 70%,#312E81)'},
+  {k:'laut',bg:pfSvgUrl_('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" preserveAspectRatio="xMidYMid slice"><path d="M0 70 Q50 50 100 70 T200 70 T300 70 T400 70 L400 120 L0 120Z" fill="#fff" opacity=".18"/><path d="M0 90 Q50 72 100 90 T200 90 T300 90 T400 90 L400 120 L0 120Z" fill="#fff" opacity=".22"/><path d="M0 108 Q50 94 100 108 T200 108 T300 108 T400 108 L400 120 L0 120Z" fill="#fff" opacity=".28"/></svg>')+',linear-gradient(180deg,#4DD0E1,#0277BD)'},
+  {k:'gunung',bg:pfSvgUrl_('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" preserveAspectRatio="xMidYMid slice"><path d="M0 120 L90 40 L150 95 L230 25 L320 110 L360 70 L400 105 L400 120Z" fill="#37474F" opacity=".55"/><path d="M0 120 L60 80 L130 115 L210 70 L300 120Z" fill="#263238" opacity=".7"/><path d="M230 25 L214 46 L230 40 L244 50Z" fill="#fff" opacity=".8"/></svg>')+',linear-gradient(180deg,#90CAF9,#E3F2FD)'},
+  {k:'sakura',bg:'radial-gradient(circle at 15% 30%,rgba(255,255,255,.45) 0 9px,transparent 10px),radial-gradient(circle at 40% 70%,rgba(255,255,255,.35) 0 6px,transparent 7px),radial-gradient(circle at 70% 25%,rgba(255,255,255,.4) 0 8px,transparent 9px),radial-gradient(circle at 90% 65%,rgba(255,255,255,.3) 0 11px,transparent 12px),linear-gradient(135deg,#F8BBD0,#EC407A 70%,#AD1457)'},
+  {k:'ungu',bg:'repeating-linear-gradient(45deg,rgba(255,255,255,.08) 0 14px,transparent 14px 28px),linear-gradient(135deg,#B39DDB,#7E57C2 55%,#4527A0)'}
+];
+function pfBgKey_(){return 'pfBg_'+(getLoggedInId()||'');}
+function pfBgSekarang_(){try{return localStorage.getItem(pfBgKey_())||'biru';}catch(e){return 'biru';}}
+function pfTerapBg_(k){
+  const hero=document.querySelector('#akunPage .pf-hero');if(!hero)return;
+  const b=PF_BGS.find(x=>x.k===k);
+  if(b&&b.bg){hero.style.setProperty('--pf-bg',b.bg);hero.classList.add('pf-hero-bg');}
+  else{hero.style.removeProperty('--pf-bg');hero.classList.remove('pf-hero-bg');}
+}
+let pfBgPilih_='biru';
+function pfRenderBgGrid_(){
+  const g=document.getElementById('pfBgGrid');if(!g)return;
+  g.innerHTML=PF_BGS.map(b=>`<button type="button" class="pf-bg-opt${b.k===pfBgPilih_?' on':''}" data-k="${b.k}" aria-label="Background ${b.k}" onclick="pfPilihBg_('${b.k}')"></button>`).join('');
+  g.querySelectorAll('.pf-bg-opt').forEach(el=>{
+    const b=PF_BGS.find(x=>x.k===el.dataset.k);
+    el.style.background=b.bg||'linear-gradient(135deg,#7CB4FF,#3B78E7 60%,#2A5FD6)';
+    el.style.backgroundSize='cover';el.style.backgroundPosition='center';
+  });
+}
+function pfPilihBg_(k){playSound('select');pfBgPilih_=k;pfRenderBgGrid_();pfTerapBg_(k);}
 function pfAvKey_(){return 'pfAvatar_'+(getLoggedInId()||'');}
 function pfAvSekarang_(){try{return localStorage.getItem(pfAvKey_())||'huruf';}catch(e){return 'huruf';}}
 function pfGambarAvatar_(el,k,u){
@@ -6268,12 +6323,16 @@ function pfPilihAv_(k){playSound('select');pfAvPilih_=k;pfRenderGrid_();}
 function pfBukaEdit_(){
   playSound('menu');
   pfAvPilih_=pfAvSekarang_();pfRenderGrid_();
+  pfBgPilih_=pfBgSekarang_();pfRenderBgGrid_();
   const i=document.getElementById('pfNamaInput'),t=pfNamaSekarang_();
-  i.value=/^(Peserta|Admin)\s+P?\d+$/i.test(t)?'':t;
+  i.value='';i.placeholder='Ganti '+t;
   document.getElementById('pfNamaMsg').textContent='';
   document.getElementById('pfEditModal').classList.add('show');
 }
-function pfTutupEdit_(){document.getElementById('pfEditModal').classList.remove('show');}
+function pfBukaMenu_(){playSound('menu');document.getElementById('pfMenuModal').classList.add('show');}
+function pfTutupMenu_(){document.getElementById('pfMenuModal').classList.remove('show');}
+function pfMenuGo_(fn){pfTutupMenu_();try{fn();}catch(e){}}
+function pfTutupEdit_(){document.getElementById('pfEditModal').classList.remove('show');pfTerapBg_(pfBgSekarang_());}
 async function pfSimpanEdit_(){
   const i=document.getElementById('pfNamaInput'),nama=(i.value||'').trim(),msg=document.getElementById('pfNamaMsg');
   const lama=pfNamaSekarang_();
@@ -6286,6 +6345,7 @@ async function pfSimpanEdit_(){
     try{localStorage.setItem(RK_NAMA_KEY+'_'+getLoggedInId(),r.nama);}catch(e){}
   }
   try{localStorage.setItem(pfAvKey_(),pfAvPilih_);}catch(e){}
+  try{localStorage.setItem(pfBgKey_(),pfBgPilih_);}catch(e){}
   playSound('select');
   pfTampilNama_();pfTampilAvatar_();pfTutupEdit_();
 }
