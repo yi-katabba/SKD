@@ -1453,6 +1453,55 @@ html.dark #homePage .menu-sec{background:linear-gradient(180deg,#171B2E,#141829)
 html.dark #homePage .menu-sec .menu-item{background:radial-gradient(120% 70% at 50% 0%,var(--g),transparent 70%),#1E2338;border-color:rgba(255,255,255,.06);}
 html.dark #homePage .menu-sec .menu-item-name,html.dark #homePage .menu-sec .section-title{color:#E6EAFB;}
 
+
+/* ---- Menu utama v3: kartu kotak lembut + sudut gradasi melengkung ---- */
+#homePage .menu-sec{
+  overflow:hidden;
+  background:linear-gradient(180deg,#F3F6FF 0%,#EEF2FE 100%);
+  -webkit-mask-image:none;mask-image:none;
+}
+#homePage .menu-sec::before,#homePage .menu-sec::after{
+  content:"";position:absolute;border-radius:50%;pointer-events:none;z-index:0;
+}
+#homePage .menu-sec::before{width:130%;aspect-ratio:1;right:-70%;top:-45%;background:linear-gradient(200deg,rgba(150,175,255,.30),rgba(150,175,255,.04) 70%);}
+#homePage .menu-sec::after{width:110%;aspect-ratio:1;left:-60%;bottom:-48%;background:linear-gradient(20deg,rgba(150,175,255,.28),rgba(150,175,255,.04) 70%);}
+#homePage .menu-sec .section-title,#homePage .menu-sec .menu-grid{position:relative;z-index:1;}
+#homePage .menu-sec .section-title::after{background:linear-gradient(90deg,rgba(80,120,230,.55),transparent);}
+#homePage .menu-sec .menu-grid{gap:11px;}
+#homePage .menu-sec .menu-item{
+  aspect-ratio:1/.94;border-radius:14px;
+  border:1px solid color-mix(in srgb,var(--bar1) 38%,#fff);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--bar1) 9%,#fff),color-mix(in srgb,var(--bar1) 3%,#fff));
+  box-shadow:0 6px 14px -8px color-mix(in srgb,var(--bar2) 45%,transparent),0 1px 2px rgba(30,41,80,.05);
+}
+/* sudut kiri-atas bergradasi melengkung */
+#homePage .menu-sec .menu-item::before{
+  content:"";position:absolute;left:-42%;top:-78%;bottom:auto;transform:none;
+  width:125%;height:125%;border-radius:50%;z-index:0;
+  background:linear-gradient(150deg,color-mix(in srgb,var(--bar1) 70%,#fff) 0%,color-mix(in srgb,var(--bar1) 22%,#fff) 72%,transparent 100%);
+}
+#homePage .menu-sec .menu-item::after{
+  content:"";position:absolute;left:-20%;top:-60%;bottom:auto;transform:none;
+  width:130%;height:110%;border-radius:50%;z-index:0;
+  background:linear-gradient(150deg,rgba(255,255,255,.55),rgba(255,255,255,0) 65%);
+}
+#homePage .menu-sec .menu-item-left{padding:8px 4px 10px;}
+#homePage .menu-sec .menu-icon-wrap{width:66px;height:60px;margin:0 0 4px;}
+#homePage .menu-sec .menu-icon-wrap::before{display:none;}
+#homePage .menu-sec .menu-icon-wrap .mi-art{filter:drop-shadow(0 3px 3px color-mix(in srgb,var(--bar2) 25%,transparent));}
+#homePage .menu-sec .mi-art .spk{display:none;}
+#homePage .menu-sec .menu-item-name{font-size:calc(13px * var(--fs-scale-umum));}
+@media(max-width:350px){
+  #homePage .menu-sec .menu-icon-wrap{width:60px;height:56px;}
+  #homePage .menu-sec .menu-item-name{font-size:calc(11.5px * var(--fs-scale-umum));}
+}
+@media(min-width:600px){
+  #homePage .menu-sec .menu-icon-wrap{width:88px;height:80px;}
+}
+html.dark #homePage .menu-sec{background:linear-gradient(180deg,#171B2E,#141829);}
+html.dark #homePage .menu-sec::before,html.dark #homePage .menu-sec::after{opacity:.25;}
+html.dark #homePage .menu-sec .menu-item{background:#1E2338;}
+
 /* =====================================================================
    PILIH LATIHAN SKD — redesign statis (tanpa animasi/transition baru).
    Hanya berlaku di #quizlistPage.
