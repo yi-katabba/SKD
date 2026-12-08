@@ -83,6 +83,8 @@
 
 const SHEET_ID_USERS = '188_7hGOieAJWeCX5z5xBNFwYhvjsssbkUZ8r0Xt_qbg';
 const SHEET_NAME_USERS = 'Users';
+const SHEET_NAME_SKOR = 'Skor';     // peringkat: 1 baris per (key, id) = skor TERBAIK peserta
+const SHEET_NAME_PROFIL = 'Profil'; // nama tampilan peserta di papan peringkat
 
 /* ============================================================
    ROUTER
@@ -99,7 +101,7 @@ function doPost(e) {
   // tabrakan pas update baris yang sama). Operasi baca (login) SENGAJA tidak
   // pakai lock -- biar login peserta lain tidak ikut ngantre gara-gara ada
   // yang lain sedang ganti akun.
-  const AKSI_PERLU_LOCK = ['gantiakun'];
+  const AKSI_PERLU_LOCK = ['gantiakun', 'kirimskor', 'setnama'];
 
   if (AKSI_PERLU_LOCK.includes(aksi)) {
     const lock = LockService.getScriptLock();
@@ -123,6 +125,10 @@ function doPost(e) {
 function routeAksi_(aksi, body) {
   if (aksi === 'login') return login_(body.username, body.password, body.candidateId);
   if (aksi === 'gantiakun') return gantiAkun_(body);
+  if (aksi === 'kirimskor') return kirimSkor_(body);
+  if (aksi === 'ambilperingkat') return ambilPeringkat_(body);
+  if (aksi === 'peringkatsaya') return peringkatSaya_(body);
+  if (aksi === 'setnama') return setNama_(body);
   return jsonOut_({ ok: false, error: 'Aksi tidak dikenal.' });
 }
 
@@ -259,6 +265,228 @@ function gantiAkun_(body) {
   // lama sudah dilakukan di sisi client terhadap daftar-pengguna.js)
   sheet.appendRow([id, usernameBaru, hashPw_(id, passwordBaru), new Date().toISOString()]);
   return jsonOut_({ ok: true });
+}
+
+/* ============================================================
+   PERINGKAT ANTAR PESERTA
+   ------------------------------------------------------------
+   Sheet "Skor"   : key | id | skor | max | waktu | tb | updatedAt
+                    (1 baris per peserta per "key"; yang disimpan
+                     hanya skor TERBAIK).
+   Sheet "Profil" : id | nama | updatedAt
+   "key" menandai jenis latihan, contoh:
+     paket:3            -> Paket 3 (total)
+     paket:3:twk        -> TWK Paket 3
+     qc:twk:5m          -> Latihan Cepat TWK, 5 menit
+     qc:twk:empat_konsesus_negara:5m -> Latihan Cepat sub label
+   Urutan: skor terbesar; kalau sama -> waktu (detik) lebih kecil;
+   kalau masih sama -> tb (tie-break) lebih kecil. Kalau semuanya
+   sama persis, peringkatnya SAMA (mis. 1,2,2,4).
+============================================================ */
+const RANK_KEY_RE_ = /^[a-z0-9_:.\-]{1,100}$/;
+
+// Akun yang TIDAK ikut peringkat (mis. admin). Skornya tidak disimpan & tidak dihitung,
+// jadi peringkat peserta lain tidak terpengaruh. Isi dengan "id" dari daftar-pengguna.js.
+const ID_TIDAK_IKUT_PERINGKAT = ['p01', 'p02'];
+function ikutPeringkat_(id) {
+  return ID_TIDAK_IKUT_PERINGKAT.indexOf(String(id).trim()) === -1;
+}
+
+function getSkorSheet_() {
+  const ss = SpreadsheetApp.openById(SHEET_ID_USERS);
+  let sh = ss.getSheetByName(SHEET_NAME_SKOR);
+  if (!sh) {
+    sh = ss.insertSheet(SHEET_NAME_SKOR);
+    sh.appendRow(['key', 'id', 'skor', 'max', 'waktu', 'tb', 'updatedAt']);
+  }
+  return sh;
+}
+
+function getProfilSheet_() {
+  const ss = SpreadsheetApp.openById(SHEET_ID_USERS);
+  let sh = ss.getSheetByName(SHEET_NAME_PROFIL);
+  if (!sh) {
+    sh = ss.insertSheet(SHEET_NAME_PROFIL);
+    sh.appendRow(['id', 'nama', 'updatedAt']);
+  }
+  return sh;
+}
+
+function bacaProfil_() {
+  const sh = getProfilSheet_();
+  const data = sh.getDataRange().getValues();
+  const map = {};
+  for (let i = 1; i < data.length; i++) {
+    const id = String(data[i][0]).trim();
+    const nama = String(data[i][1]).trim();
+    if (id && nama) map[id] = nama;
+  }
+  return map;
+}
+
+function namaTampil_(id, profil) {
+  return profil[id] || ('Peserta ' + String(id).toUpperCase());
+}
+
+// true kalau a LEBIH BAIK dari b (ketat)
+function lebihBaik_(a, b) {
+  if (a.skor !== b.skor) return a.skor > b.skor;
+  if (a.waktu !== b.waktu) return a.waktu < b.waktu;
+  return a.tb < b.tb;
+}
+
+function barisSkor_(row) {
+  return {
+    key: String(row[0]), id: String(row[1]).trim(),
+    skor: Number(row[2]) || 0, max: Number(row[3]) || 0,
+    waktu: Number(row[4]) || 0, tb: Number(row[5]) || 0
+  };
+}
+
+// Peringkat (kompetisi 1,2,2,4) dari 1 peserta di antara daftar peserta pada satu key.
+function hitungRank_(daftar, me) {
+  let rank = 1;
+  for (let i = 0; i < daftar.length; i++) {
+    if (daftar[i].id !== me.id && lebihBaik_(daftar[i], me)) rank++;
+  }
+  return rank;
+}
+
+function angka_(v, min, max, def) {
+  const n = Number(v);
+  if (!isFinite(n)) return def;
+  return Math.min(max, Math.max(min, n));
+}
+
+function kirimSkor_(body) {
+  const id = String(body.id || '').trim();
+  const key = String(body.key || '').trim();
+  if (!id || id.length > 40) return jsonOut_({ ok: false, error: 'ID tidak valid.' });
+  if (!RANK_KEY_RE_.test(key)) return jsonOut_({ ok: false, error: 'Key tidak valid.' });
+  if (!ikutPeringkat_(id)) return jsonOut_({ ok: true, dikecualikan: true });
+
+  const max = angka_(body.max, 0, 100000, 0);
+  const baru = {
+    key: key, id: id,
+    skor: angka_(body.skor, 0, max || 100000, 0),
+    max: max,
+    waktu: angka_(body.waktu, 0, 999999, 999999),
+    tb: angka_(body.tb, 0, 99999, 0)
+  };
+
+  const sh = getSkorSheet_();
+  const data = sh.getDataRange().getValues();
+  const daftar = [];      // semua peserta pada key ini
+  let barisMe = -1, idxMe = -1;
+  for (let i = 1; i < data.length; i++) {
+    if (String(data[i][0]) !== key) continue;
+    const r = barisSkor_(data[i]);
+    if (!ikutPeringkat_(r.id)) continue;
+    daftar.push(r);
+    if (r.id === id) { barisMe = i + 1; idxMe = daftar.length - 1; }
+  }
+
+  let rekorBaru = false;
+  const now = new Date().toISOString();
+  if (barisMe === -1) {
+    sh.appendRow([key, id, baru.skor, baru.max, baru.waktu, baru.tb, now]);
+    daftar.push(baru);
+    rekorBaru = true;
+  } else if (lebihBaik_(baru, daftar[idxMe])) {
+    sh.getRange(barisMe, 3, 1, 5).setValues([[baru.skor, baru.max, baru.waktu, baru.tb, now]]);
+    daftar[idxMe] = baru;
+    rekorBaru = true;
+  }
+
+  const terbaik = daftar.filter(r => r.id === id)[0];
+  return jsonOut_({
+    ok: true,
+    rank: hitungRank_(daftar, terbaik),
+    total: daftar.length,
+    skorTerbaik: terbaik.skor,
+    rekorBaru: rekorBaru
+  });
+}
+
+function ambilPeringkat_(body) {
+  const id = String(body.id || '').trim();
+  const key = String(body.key || '').trim();
+  const limit = angka_(body.limit, 1, 50, 10);
+  if (!RANK_KEY_RE_.test(key)) return jsonOut_({ ok: false, error: 'Key tidak valid.' });
+
+  const data = getSkorSheet_().getDataRange().getValues();
+  const daftar = [];
+  for (let i = 1; i < data.length; i++) {
+    if (String(data[i][0]) !== key) continue;
+    const rw = barisSkor_(data[i]);
+    if (ikutPeringkat_(rw.id)) daftar.push(rw);
+  }
+  const profil = bacaProfil_();
+  daftar.sort(function (a, b) {
+    if (lebihBaik_(a, b)) return -1;
+    if (lebihBaik_(b, a)) return 1;
+    return 0;
+  });
+
+  // beri peringkat (kompetisi): sama persis -> peringkat sama
+  let r = 0;
+  daftar.forEach(function (x, i) {
+    if (i === 0 || lebihBaik_(daftar[i - 1], x)) r = i + 1;
+    x.rank = r;
+  });
+
+  const fmt = function (x) {
+    return {
+      rank: x.rank, nama: namaTampil_(x.id, profil), skor: x.skor, max: x.max,
+      waktu: x.waktu, tb: x.tb, me: x.id === id
+    };
+  };
+  const top = daftar.slice(0, limit).map(fmt);
+  const mine = daftar.filter(x => x.id === id)[0];
+  const me = mine && mine.rank > limit ? fmt(mine) : null; // posisi sendiri bila di luar top
+  return jsonOut_({ ok: true, total: daftar.length, top: top, me: me, dikecualikan: !ikutPeringkat_(id) });
+}
+
+// Ringkasan semua peringkat milik 1 peserta (untuk halaman "Peringkat Saya").
+function peringkatSaya_(body) {
+  const id = String(body.id || '').trim();
+  if (!id) return jsonOut_({ ok: false, error: 'ID tidak valid.' });
+  const data = getSkorSheet_().getDataRange().getValues();
+  const perKey = {};
+  for (let i = 1; i < data.length; i++) {
+    const r = barisSkor_(data[i]);
+    if (!ikutPeringkat_(r.id)) continue;
+    (perKey[r.key] = perKey[r.key] || []).push(r);
+  }
+  const hasil = [];
+  Object.keys(perKey).forEach(function (k) {
+    const daftar = perKey[k];
+    const mine = daftar.filter(x => x.id === id)[0];
+    if (!mine) return;
+    hasil.push({ key: k, skor: mine.skor, max: mine.max, rank: hitungRank_(daftar, mine), total: daftar.length });
+  });
+  const profil = bacaProfil_();
+  return jsonOut_({ ok: true, nama: namaTampil_(id, profil), adaNama: !!profil[id], hasil: hasil, dikecualikan: !ikutPeringkat_(id) });
+}
+
+function setNama_(body) {
+  const id = String(body.id || '').trim();
+  if (!id || id.length > 40) return jsonOut_({ ok: false, error: 'ID tidak valid.' });
+  let nama = String(body.nama || '')
+    .replace(/[\u0000-\u001f\u007f]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/^[=+\-@]+/, '')   // cegah formula di Sheet
+    .trim();
+  if (nama.length < 2) return jsonOut_({ ok: false, error: 'NAMA_PENDEK' });
+  if (nama.length > 20) nama = nama.substring(0, 20).trim();
+
+  const sh = getProfilSheet_();
+  const baris = findRowById_(sh, id);
+  const now = new Date().toISOString();
+  if (baris === -1) sh.appendRow([id, nama, now]);
+  else sh.getRange(baris, 2, 1, 2).setValues([[nama, now]]);
+  return jsonOut_({ ok: true, nama: nama });
 }
 
 /* ============================================================

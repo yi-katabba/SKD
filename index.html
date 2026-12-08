@@ -676,7 +676,7 @@ input:checked+.slider:before{transform:translateX(22px);}
 .review-empty{text-align:center;padding:40px 16px;color:#94A3B8;font-size:13px;line-height:1.6;}
 
 .quiz-meta{display:flex;justify-content:space-between;margin-bottom:12px;font-weight:700;align-items:center;}
-#timerDisplay{font-size:18px;font-weight:800;color:var(--dark);}
+#timerDisplay{font-size:18px;font-weight:800;color:var(--dark);font-variant-numeric:tabular-nums;}
 .timer-badge{font-size:11px;padding:2px 9px;border-radius:20px;margin-left:6px;}
 .timer-badge.on{background:#E0F2F1;color:#00695C;}
 .timer-badge.off{background:#FFEBEE;color:#C62828;}
@@ -2081,6 +2081,38 @@ input:checked+.slider:before{transform:translateX(22px);}
 #akunPage .pf-row .menu-chevron{color:#94A3B8;}
 #akunPage .btn-logout{border-radius:16px;}
 
+/* ===== PERINGKAT ANTAR PESERTA ===== */
+.rk-wrap{padding:16px;}
+.rk-card{background:#fff;border-radius:16px;padding:14px 16px;box-shadow:var(--shadow);margin-bottom:12px;}
+.rk-title{font-size:13px;font-weight:800;color:var(--dark);margin-bottom:10px;}
+.rk-name-row{display:flex;align-items:center;gap:10px;}
+.rk-name{flex:1;font-size:15px;font-weight:800;color:var(--dark);word-break:break-word;}
+.rk-hint{font-size:11.5px;color:var(--gray);margin-top:8px;line-height:1.45;}
+.rk-btn{border:0;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:800;background:#E3F2FD;color:var(--blue);cursor:pointer;}
+.rk-input{flex:1;min-width:0;border:2px solid var(--border);border-radius:10px;padding:8px 10px;font-size:14px;font-weight:700;background:#fff;color:var(--dark);}
+.rk-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
+.rk-chip{border:2px solid var(--border);background:var(--bg);color:#334155;border-radius:20px;padding:5px 12px;font-size:12px;font-weight:800;cursor:pointer;}
+.rk-chip.on{border-color:var(--blue);background:#E3F2FD;color:var(--blue);}
+.rk-select{width:100%;border:2px solid var(--border);border-radius:10px;padding:9px 10px;font-size:13px;font-weight:700;background:#fff;color:var(--dark);margin-bottom:10px;}
+.rk-me{background:linear-gradient(135deg,#0D47A1,#1976D2);color:#fff;border-radius:16px;padding:14px 16px;margin-bottom:12px;display:flex;align-items:center;gap:14px;}
+.rk-me-no{font-size:34px;font-weight:900;line-height:1;}
+.rk-me-txt{font-size:12.5px;line-height:1.5;opacity:.96;}
+.rk-row{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid var(--border);}
+.rk-row:last-child{border-bottom:0;}
+.rk-row.me{background:#FFF8E1;border-radius:10px;padding-left:8px;padding-right:8px;}
+.rk-pos{width:32px;text-align:center;font-weight:900;font-size:14px;color:var(--gray);flex-shrink:0;}
+.rk-nm{flex:1;min-width:0;font-size:13.5px;font-weight:700;color:var(--dark);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.rk-sc{text-align:right;font-weight:900;font-size:14px;color:var(--dark);flex-shrink:0;}
+.rk-sc small{display:block;font-size:10.5px;color:var(--gray);font-weight:600;}
+.rk-gap{text-align:center;color:var(--gray);font-size:12px;padding:2px 0;}
+.rk-empty{text-align:center;color:var(--gray);font-size:13px;padding:18px 8px;line-height:1.55;}
+.rk-mine-item{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);cursor:pointer;}
+.rk-mine-item:last-child{border-bottom:0;}
+.rk-mine-lbl{flex:1;min-width:0;font-size:13px;font-weight:700;color:var(--dark);}
+.rk-mine-rk{font-weight:900;font-size:13px;color:var(--blue);white-space:nowrap;}
+.rk-res{border-radius:12px;padding:10px 12px;margin:0 0 14px;font-size:13px;font-weight:700;background:#E3F2FD;color:#0D47A1;text-align:center;line-height:1.55;}
+.rk-res.off{background:#F1F5F9;color:#475569;}
+.rk-res a,.rk-link{color:var(--blue);font-weight:800;text-decoration:underline;cursor:pointer;}
 /* ---- Kartu unduh APK (hanya tampil di versi web) ---- */
 .apk-card{display:none;background:linear-gradient(135deg,#0D47A1 0%,#1976D2 60%,#26A69A 100%);color:#fff;border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 8px 22px rgba(13,71,161,.28);position:relative;overflow:hidden;}
 .apk-card.show{display:block;}
@@ -2840,26 +2872,26 @@ input:checked+.slider:before{transform:translateX(22px);}
    Latihan Cepat, Simulasi CAT, Statistik, Pencapaian, Petunjuk, Tentang, Profil
    ===================================================================== */
 @media (min-width:900px) and (hover:hover) and (pointer:fine){
-  :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage){max-width:none !important;}
-  :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage) > div{
+  :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage,#peringkatPage){max-width:none !important;}
+  :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage,#peringkatPage) > div{
     position:relative;overflow:hidden;min-height:calc(100vh - var(--top-h)) !important;padding-bottom:80px !important;
     background:linear-gradient(180deg,#EEF2FD 0%,#E7ECFB 100%) !important;
   }
-  :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage) > div::after{
+  :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage,#peringkatPage) > div::after{
     content:'';position:absolute;left:0;right:0;bottom:0;height:240px;pointer-events:none;z-index:0;
     background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 260' preserveAspectRatio='none'%3E%0A%3Cpath d='M0 150C150 90 300 120 450 170S780 250 1200 120V260H0Z' fill='white' fill-opacity='.45'/%3E%0A%3Cpath d='M0 200C200 150 380 210 620 225S1000 170 1200 205V260H0Z' fill='white' fill-opacity='.55'/%3E%0A%3C/svg%3E") center bottom/100% 100% no-repeat;
   }
   /* header lama -> kartu breadcrumb */
-  :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage) > div > div[style*="position:fixed"]{
+  :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage,#peringkatPage) > div > div[style*="position:fixed"]{
     position:relative !important;top:auto !important;left:auto !important;transform:none !important;
     width:calc(100% - 72px) !important;max-width:none !important;margin:22px auto 18px !important;box-sizing:border-box;
     height:50px;padding:0 14px !important;border:1px solid #E6EBF8 !important;border-radius:18px;background:#fff !important;
     box-shadow:0 12px 26px -18px rgba(76,29,149,.45) !important;z-index:1;
   }
-  :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage) > div > div[style*="position:fixed"] h2{font-size:16px !important;}
-  :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage) > div > div[style*="height:54px"]{display:none !important;}
+  :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage,#peringkatPage) > div > div[style*="position:fixed"] h2{font-size:16px !important;}
+  :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage,#peringkatPage) > div > div[style*="height:54px"]{display:none !important;}
   /* area isi */
-  :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage) > div > div:not([style*="position:fixed"]):not([style*="height:54px"]):not(.mw-banner){
+  :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage,#peringkatPage) > div > div:not([style*="position:fixed"]):not([style*="height:54px"]):not(.mw-banner){
     position:relative;z-index:1;box-sizing:border-box;max-width:none;margin-left:auto !important;margin-right:auto !important;
     padding-left:36px !important;padding-right:36px !important;
   }
@@ -2877,9 +2909,9 @@ input:checked+.slider:before{transform:translateX(22px);}
   .pg-banner .mw-btxt small{font-size:14px;}
 
   /* kartu: sedikit lebih lega di layar besar */
-  :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage) .ix-card{border-radius:22px;box-shadow:0 20px 36px -26px rgba(21,101,192,.6);}
-  :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage) .ix-li{font-size:15px;}
-  :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage) .ix-section{font-size:18px;}
+  :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage,#peringkatPage) .ix-card{border-radius:22px;box-shadow:0 20px 36px -26px rgba(21,101,192,.6);}
+  :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage,#peringkatPage) .ix-li{font-size:15px;}
+  :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage,#peringkatPage) .ix-section{font-size:18px;}
 
   /* Latihan Cepat: 3 kartu sejajar */
   #quizCepatPage .qc-intro{margin-bottom:14px;}
@@ -2925,7 +2957,7 @@ input:checked+.slider:before{transform:translateX(22px);}
   #akunPage .pf-tile{padding:18px 8px 16px;}
   #akunPage .pf-card,#akunPage .apk-card{margin-bottom:16px;}
   /* tombol kembali tidak diperlukan di tampilan PC (navigasi sudah ada di bar atas) */
-  :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage) > div > div[style*="position:fixed"] .btn-back{display:none !important;}
+  :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage,#peringkatPage) > div > div[style*="position:fixed"] .btn-back{display:none !important;}
 }
 
 /* =====================================================================
@@ -3169,14 +3201,14 @@ body.on-eval .eval-fab{
   #materiPage > div{padding-top:51px !important;}
   #materiContentPage > div{padding-top:73px !important;}
   /* Halaman lain: header lama jadi bar datar (tetap fixed seperti Latihan) */
-  :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage) > div > div[style*="position:fixed"]{
+  :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage,#peringkatPage) > div > div[style*="position:fixed"]{
     position:fixed !important;top:var(--top-h) !important;left:0 !important;right:0 !important;transform:none !important;
     width:100% !important;max-width:none !important;margin:0 !important;box-sizing:border-box;height:auto;min-height:51px;
     padding:8px 14px !important;border:0 !important;border-bottom:1px solid var(--border) !important;border-radius:0 !important;
     background:#fff !important;box-shadow:0 2px 8px rgba(0,0,0,.05) !important;z-index:50;
   }
-  :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage) > div > div[style*="position:fixed"] h2{font-size:17px !important;}
-  :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage) > div{padding-top:73px !important;}
+  :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage,#peringkatPage) > div > div[style*="position:fixed"] h2{font-size:17px !important;}
+  :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage,#peringkatPage) > div{padding-top:73px !important;}
 }
 
 /* ===== TOMBOL & POPUP "TAMPILAN" (halaman soal) ===== */
@@ -3375,6 +3407,14 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
         <div class="menu-icon-wrap teal" data-icon="icon_menu_materi"></div>
         <div class="menu-item-name">Materi</div>
         <div class="menu-item-desc">Ringkasan TWK, TIU, dan TKP</div>
+      </div>
+      <div class="menu-chevron" data-icon="icon_chevron"></div>
+    </div>
+    <div class="menu-item" onclick="playSound('menu');goTo('peringkatPage')">
+      <div class="menu-item-left">
+        <div class="menu-icon-wrap cyan"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16"><path d="M1 11a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1zm5-4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zm5-5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1z"/></svg></div>
+        <div class="menu-item-name">Peringkat</div>
+        <div class="menu-item-desc">Bandingkan skor dengan peserta lain</div>
       </div>
       <div class="menu-chevron" data-icon="icon_chevron"></div>
     </div>
@@ -3912,6 +3952,7 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
       <div class="result-detail-card" id="scoreDetail"></div>
       <div class="pg-grid" id="pgGrid"></div>
       <div class="pass-banner" id="passBanner"></div>
+      <div class="rk-res" id="rkResBox" style="display:none;"></div>
       <div class="result-btns">
         <button class="btn-r-ulangi" onclick="playSound('start');restartQuiz()"><span data-icon="icon_result_ulangi"></span> Ulangi</button>
         <button class="btn-r-eval" onclick="showEvaluasi()"><span data-icon="icon_result_eval"></span> Evaluasi</button>
@@ -4054,6 +4095,34 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
     <!-- KONTEN SCROLL -->
     <div style="padding:0 16px 16px;" id="pencapaianScroll"></div>
     
+  </div>
+</div>
+
+<!-- =========== PERINGKAT =========== -->
+<div id="peringkatPage" class="page">
+  <div style="background:var(--bg);min-height:100vh;padding-bottom:80px;">
+    <div style="position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:50;background:#fff;display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.05);">
+      <button class="btn-back" data-icon="icon_back" onclick="playSound('back');goTo('homePage')"></button>
+      <h2 style="font-size:17px;font-weight:800;color:var(--dark);flex:1;margin:0;">🏅 Peringkat</h2>
+    </div>
+    <div style="height:54px;"></div>
+    <div class="rk-wrap">
+      <div class="rk-card">
+        <div class="rk-title">Nama di papan peringkat</div>
+        <div class="rk-name-row" id="rkNameView"><div class="rk-name" id="rkNameTxt">—</div><button type="button" class="rk-btn" onclick="rkEditNama_()">Ubah</button></div>
+        <div class="rk-name-row" id="rkNameEdit" style="display:none;"><input type="text" class="rk-input" id="rkNameInput" maxlength="20" placeholder="Nama panggilan (2–20 karakter)" autocomplete="off"><button type="button" class="rk-btn" onclick="rkSimpanNama_()">Simpan</button></div>
+        <div class="rk-hint" id="rkNameHint">Nama ini terlihat oleh peserta lain. Jangan pakai username atau password login.</div>
+      </div>
+      <div class="rk-card">
+        <div class="rk-title">Lihat peringkat</div>
+        <div class="rk-chips" id="rkJenis"></div>
+        <div id="rkPaketOpts"><select class="rk-select" id="rkPaketSel" onchange="rkSet_('paket',this.value)"></select><div class="rk-chips" id="rkKatChips" style="margin-bottom:0;"></div></div>
+        <div id="rkQcOpts" style="display:none;"><div class="rk-chips" id="rkQcCatChips"></div><select class="rk-select" id="rkQcSubSel" onchange="rkSet_('qcSub',this.value)"></select><div class="rk-chips" id="rkQcMenitChips" style="margin-bottom:0;"></div></div>
+      </div>
+      <div id="rkMeBox"></div>
+      <div class="rk-card"><div class="rk-title" id="rkListTitle">Papan peringkat</div><div id="rkList"></div></div>
+      <div class="rk-card"><div class="rk-title">Peringkat saya di semua latihan</div><div id="rkMine"></div></div>
+    </div>
   </div>
 </div>
 
@@ -4384,6 +4453,7 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
       <div class="qc-rs"><div class="rs-val" id="qcStatTotal">0</div><div class="rs-lbl">📝 Dijawab</div></div>
     </div>
     
+    <div class="rk-res" id="rkResBoxQC" style="display:none;"></div>
     <div style="background:#fff;border-radius:12px;padding:12px;margin-bottom:14px;font-size:13px;box-shadow:var(--shadow);" id="qcBestInfo"></div>
     
     <div class="qc-result-btns">
@@ -4611,7 +4681,7 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
   </button>
   <button class="nav-item nav-extra" data-page="pencapaianPage" onclick="playSound('menu');goTo('pencapaianPage')"><div class="nav-icon">🏆</div><div class="nav-label">Pencapaian</div></button>
   <div class="nav-more"><button class="nav-item nav-more-btn" type="button"><div class="nav-label">Lainnya ▾</div></button>
-    <div class="nav-more-menu"><button class="nav-item" data-page="petunjukPage" onclick="playSound('menu');goTo('petunjukPage')"><div class="nav-icon">💡</div><div class="nav-label">Petunjuk</div></button><button class="nav-item" data-page="tentangPage" onclick="playSound('menu');goTo('tentangPage')"><div class="nav-icon">ℹ️</div><div class="nav-label">Tentang</div></button></div></div>
+    <div class="nav-more-menu"><button class="nav-item" data-page="peringkatPage" onclick="playSound('menu');goTo('peringkatPage')"><div class="nav-icon">🏅</div><div class="nav-label">Peringkat</div></button><button class="nav-item" data-page="petunjukPage" onclick="playSound('menu');goTo('petunjukPage')"><div class="nav-icon">💡</div><div class="nav-label">Petunjuk</div></button><button class="nav-item" data-page="tentangPage" onclick="playSound('menu');goTo('tentangPage')"><div class="nav-icon">ℹ️</div><div class="nav-label">Tentang</div></button></div></div>
   <div class="nav-right">
     <button class="nav-theme" id="navThemeBtn" type="button" aria-label="Mode gelap" title="Mode gelap / terang" onclick="toggleDarkMode()"><svg id="navThemeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
     <button class="nav-bell" type="button" aria-label="Notifikasi" onclick="playSound('menu');toggleNotifPanel()">🔔</button>
@@ -5070,7 +5140,7 @@ function setRandomQuote(){
 // PENTING: ini backend TERPISAH khusus app Latihan SKD ini, BUKAN backend
 // "Pengantar Statistika / Kelas Digital". Isi URL deployment Web App dari
 // project Backend_Login_LatihanSKD.gs (Sheet & project sendiri).
-const GAS_LOGIN_URL = 'https://script.google.com/macros/s/AKfycbxx-3vg9BScmJu_AfStshmaDT9hhbVp2hOWv6ONA7cjj1wO-1DMWSMWEwvTlw242JSP4A/exec';
+const GAS_LOGIN_URL = 'https://script.google.com/macros/s/AKfycbzHOhM_2cOmQgWL2oppCF_2DO7bt-Hp7UokEHF5Tb_uagb0Cq4z5YxkcQvlA4GxrLD97g/exec';
 
 // ========== SESSION ==========
 const SESSION_KEY='skd_logged_in_user';
@@ -5084,7 +5154,7 @@ const PAGE_PARENT={
   statistikPage:'homePage',simulasiPage:'homePage',petunjukPage:'homePage',
   tentangPage:'homePage',pencapaianPage:'homePage',quizCepatPage:'homePage',
   quizCepatSubPage:'quizCepatPage',quizCepatConfirmPage:'quizCepatPage',quizCepatResultPage:'quizCepatPage',quizCepatPlayPage:'quizCepatPage',
-  akunPage:'homePage',resultPage:'quizlistPage',
+  akunPage:'homePage',peringkatPage:'homePage',resultPage:'quizlistPage',
   evaluasiListPage:'quizlistPage',pengaturanPage:'akunPage',backupPage:'akunPage',
 };
 function getLoggedInUser(){return localStorage.getItem(SESSION_KEY)||null;}
@@ -5290,6 +5360,7 @@ function finishLoginSuccess_(){
   setRandomQuote();
   updateHeaderAnim();
   loadProgressFromServer();
+  try{rkFlush_();}catch(e){}
 }
 
 // Verifikasi password saat ini terhadap akun aktif (default di daftar-pengguna.js
@@ -5502,7 +5573,7 @@ function updateNavHighlight(pageId){
 // ========== PAGE SYSTEM ==========
 const PAGES=['homePage','quizlistPage','materiPage','materiContentPage','statistikPage','simulasiPage',
   'petunjukPage','tentangPage','quizPage','resultPage','evaluasiListPage','pencapaianPage',
-  'quizCepatPage','quizCepatSubPage','quizCepatConfirmPage','quizCepatPlayPage','quizCepatResultPage','akunPage','loginPage','reviewPage','pengaturanPage','backupPage'];
+  'quizCepatPage','quizCepatSubPage','quizCepatConfirmPage','quizCepatPlayPage','quizCepatResultPage','akunPage','loginPage','reviewPage','pengaturanPage','backupPage','peringkatPage'];
 const PAGES_WITH_SIDEBAR=['quizPage'];
 let currentPage='loginPage';
 
@@ -5573,6 +5644,7 @@ function goTo(pageId){
   if(pageId==='homePage'){refreshHomeStats();setRandomQuote();updateHeaderAnim();}
   if(pageId==='statistikPage')refreshStatistik();
   if(pageId==='pencapaianPage')refreshPencapaian();
+  if(pageId==='peringkatPage')refreshPeringkat();
   if(pageId==='quizCepatPage')renderQuizCepatGrid();
   if(pageId==='akunPage')refreshAkunPage();
   if(pageId==='pengaturanPage'){syncSoundToggle();syncKatTimeInputs();}
@@ -5885,6 +5957,202 @@ function scheduleProgressSync(){ /* dimatikan: progres cuma disimpan lokal */ }
 async function syncProgressToServer(){ /* dimatikan: progres cuma disimpan lokal */ }
 async function loadProgressFromServer(){ /* dimatikan: progres cuma disimpan lokal */ }
 
+// ========== PERINGKAT ANTAR PESERTA ==========
+// Skor terbaik tiap peserta dikirim ke backend (sheet "Skor"). Kalau offline, skor ditahan di antrean
+// lokal dan dikirim otomatis saat online lagi. Satu "key" = satu papan peringkat, contoh:
+//   paket:3 (total) | paket:3:twk | qc:twk:5m | qc:twk:empat_konsesus_negara:5m
+const RANK_QUEUE_KEY='skd_rank_queue',RK_NAMA_KEY='skd_rank_nama';
+function rkSlug_(s){return String(s).toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'');}
+function rkKeyPaket_(n,kat){return kat?`paket:${n}:${String(kat).toLowerCase()}`:`paket:${n}`;}
+function rkKeyQC_(cat,menit,sub){return sub?`qc:${cat}:${rkSlug_(sub)}:${menit}m`:`qc:${cat}:${menit}m`;}
+function rkEsc_(t){return String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function rkFmtWaktu_(d){d=Math.max(0,Math.round(d));return String(Math.floor(d/60)).padStart(2,'0')+':'+String(d%60).padStart(2,'0');}
+function rkLebihBaik_(a,b){if(a.skor!==b.skor)return a.skor>b.skor;if(a.waktu!==b.waktu)return a.waktu<b.waktu;return a.tb<b.tb;}
+function rkQueueGet_(){try{const a=JSON.parse(localStorage.getItem(RANK_QUEUE_KEY)||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}}
+function rkQueueSet_(a){try{localStorage.setItem(RANK_QUEUE_KEY,JSON.stringify(a.slice(-200)));}catch(e){}}
+function rkQueueAdd_(it){
+  const q=rkQueueGet_(),i=q.findIndex(x=>x.id===it.id&&x.key===it.key);
+  if(i<0)q.push(it);else if(rkLebihBaik_(it,q[i]))q[i]=it;
+  rkQueueSet_(q);
+}
+// hapus entri antrean yang tidak lebih baik daripada yang baru terkirim
+function rkQueueDel_(it){rkQueueSet_(rkQueueGet_().filter(x=>!(x.id===it.id&&x.key===it.key&&!rkLebihBaik_(x,it))));}
+async function rkPost_(payload,ms){
+  const res=await fetchDenganTimeout_(GAS_LOGIN_URL,{method:'POST',body:JSON.stringify(payload)},ms||15000);
+  return await res.json();
+}
+async function rkKirimItem_(it){
+  if(typeof navigator!=='undefined'&&navigator.onLine===false)return null;
+  try{return await rkPost_({aksi:'kirimskor',id:it.id,key:it.key,skor:it.skor,max:it.max,waktu:it.waktu,tb:it.tb});}catch(e){return null;}
+}
+let _rkFlushing=false;
+async function rkFlush_(){
+  if(_rkFlushing)return;_rkFlushing=true;
+  try{
+    for(const it of rkQueueGet_()){
+      const r=await rkKirimItem_(it);
+      if(r&&r.ok)rkQueueDel_(it);else break;   // offline / server sibuk: coba lagi nanti
+    }
+  }finally{_rkFlushing=false;}
+}
+async function rkSubmit_(it){
+  const id=getLoggedInId();if(!id)return null;
+  it.id=id;rkQueueAdd_(it);
+  const r=await rkKirimItem_(it);
+  if(r&&r.ok){rkQueueDel_(it);rkFlush_();return r;}
+  return null;
+}
+function rkTampilHasil_(boxId,it){
+  const box=document.getElementById(boxId);if(!box)return;
+  box.className='rk-res';box.style.display='';
+  box.textContent='🏅 Mengirim skor ke papan peringkat…';
+  rkSubmit_(it).then(r=>{
+    if(r&&r.ok&&r.dikecualikan){box.className='rk-res off';box.textContent='ℹ️ Akun ini tidak ikut papan peringkat.';return;}
+    if(r&&r.ok){
+      const ic=r.rank===1?'🥇':r.rank===2?'🥈':r.rank===3?'🥉':'🏅';
+      box.className='rk-res';
+      box.innerHTML=`${ic} Peringkat kamu <b>#${r.rank}</b> dari <b>${r.total}</b> peserta<br><span style="font-weight:600;">Skor terbaikmu: ${r.skorTerbaik}</span> · <a onclick="rkBukaDari_('${it.key}')">Lihat papan peringkat</a>`;
+    }else{
+      box.className='rk-res off';
+      box.textContent='📡 Skor belum terkirim ke papan peringkat. Akan dikirim otomatis saat kamu online lagi.';
+    }
+  });
+}
+window.addEventListener('online',function(){try{if(getLoggedInUser())rkFlush_();}catch(e){}});
+setTimeout(function(){try{if(getLoggedInUser())rkFlush_();}catch(e){}},4000);
+
+// ---- Halaman Peringkat ----
+const rkState={jenis:'paket',paket:1,kat:'total',qcCat:'twk',qcSub:'',qcMenit:5};
+function rkKeyDariState_(){
+  const s=rkState;
+  if(s.jenis==='paket')return rkKeyPaket_(s.paket,s.kat==='total'?'':s.kat);
+  return rkKeyQC_(s.qcCat,s.qcMenit,s.qcSub||null);
+}
+function rkSubBySlug_(cat,slug){try{const f=getQCSubs(cat).find(x=>rkSlug_(x.sub)===slug);return f?f.sub:null;}catch(e){return null;}}
+function rkLabelKey_(key){
+  const p=String(key).split(':');
+  if(p[0]==='paket')return p[2]?`${p[2].toUpperCase()} · Paket ${p[1]}`:`Paket ${p[1]} (Total)`;
+  if(p[0]==='qc'){
+    const cat=String(p[1]).toUpperCase();
+    if(p.length===3)return `Latihan Cepat ${cat} · ${parseInt(p[2])} menit`;
+    const nm=rkSubBySlug_(p[1],p[2])||String(p[2]).replace(/_/g,' ');
+    return `Latihan Cepat ${cat} · ${nm} · ${parseInt(p[3])} menit`;
+  }
+  return key;
+}
+function rkStateDariKey_(key){
+  const p=String(key).split(':');
+  if(p[0]==='paket'){rkState.jenis='paket';rkState.paket=parseInt(p[1])||1;rkState.kat=p[2]||'total';}
+  else if(p[0]==='qc'){
+    rkState.jenis='qc';rkState.qcCat=p[1]||'twk';
+    if(p.length===3){rkState.qcSub='';rkState.qcMenit=parseInt(p[2])||5;}
+    else{rkState.qcSub=rkSubBySlug_(p[1],p[2])||'';rkState.qcMenit=parseInt(p[3])||5;}
+  }
+}
+function rkBukaDari_(key){playSound('menu');rkStateDariKey_(key);goTo('peringkatPage');}
+function rkPilihKey_(key){playSound('select');rkStateDariKey_(key);rkRenderControls_();rkMuatPapan_();window.scrollTo({top:0,behavior:'smooth'});}
+function rkSet_(k,v){
+  playSound('select');
+  if(k==='paket'||k==='qcMenit')v=parseInt(v)||1;
+  rkState[k]=v;
+  if(k==='qcCat')rkState.qcSub='';
+  rkRenderControls_();rkMuatPapan_();
+}
+function rkChips_(arr,aktif,k){return arr.map(([v,t])=>`<button type="button" class="rk-chip${String(aktif)===String(v)?' on':''}" onclick="rkSet_('${k}','${v}')">${t}</button>`).join('');}
+function rkRenderControls_(){
+  const s=rkState;
+  document.getElementById('rkJenis').innerHTML=rkChips_([['paket','📝 Paket Latihan'],['qc','⚡ Latihan Cepat']],s.jenis,'jenis');
+  document.getElementById('rkPaketOpts').style.display=s.jenis==='paket'?'':'none';
+  document.getElementById('rkQcOpts').style.display=s.jenis==='qc'?'':'none';
+  if(s.jenis==='paket'){
+    let o='';for(let i=1;i<=8;i++)o+=`<option value="${i}"${s.paket===i?' selected':''}>Paket ${i}</option>`;
+    document.getElementById('rkPaketSel').innerHTML=o;
+    document.getElementById('rkKatChips').innerHTML=rkChips_([['total','Total'],['twk','TWK'],['tiu','TIU'],['tkp','TKP']],s.kat,'kat');
+  }else{
+    document.getElementById('rkQcCatChips').innerHTML=rkChips_([['twk','TWK'],['tiu','TIU'],['tkp','TKP']],s.qcCat,'qcCat');
+    let o=`<option value=""${!s.qcSub?' selected':''}>Semua soal (tanpa sub label)</option>`;
+    try{getQCSubs(s.qcCat).forEach(x=>{o+=`<option value="${rkEsc_(x.sub)}"${s.qcSub===x.sub?' selected':''}>${rkEsc_(x.sub)}</option>`;});}catch(e){}
+    document.getElementById('rkQcSubSel').innerHTML=o;
+    document.getElementById('rkQcMenitChips').innerHTML=rkChips_([[1,'1 menit'],[3,'3 menit'],[5,'5 menit'],[10,'10 menit']],s.qcMenit,'qcMenit');
+  }
+}
+function rkRowHtml_(x,isQc){
+  const pos=x.rank===1?'🥇':x.rank===2?'🥈':x.rank===3?'🥉':'#'+x.rank;
+  const sub=isQc?`dari ${x.max} soal`:(x.waktu>=999999?'tanpa timer':rkFmtWaktu_(x.waktu));
+  return `<div class="rk-row${x.me?' me':''}"><div class="rk-pos">${pos}</div><div class="rk-nm">${rkEsc_(x.nama)}${x.me?' (kamu)':''}</div><div class="rk-sc">${x.skor}<small>${sub}</small></div></div>`;
+}
+let _rkTok=0;
+async function rkMuatPapan_(){
+  const tok=++_rkTok,key=rkKeyDariState_(),isQc=key.indexOf('qc:')===0;
+  const list=document.getElementById('rkList'),me=document.getElementById('rkMeBox');
+  document.getElementById('rkListTitle').textContent='🏅 '+rkLabelKey_(key);
+  list.innerHTML='<div class="rk-empty">Memuat…</div>';me.innerHTML='';
+  let r=null;
+  try{if(navigator.onLine===false)throw 0;r=await rkPost_({aksi:'ambilperingkat',id:getLoggedInId(),key:key,limit:10},20000);}catch(e){}
+  if(tok!==_rkTok)return;
+  if(!r||!r.ok){list.innerHTML='<div class="rk-empty">Peringkat tidak bisa dimuat. Pastikan kamu terhubung ke internet, lalu <a class="rk-link" onclick="rkMuatPapan_()">coba lagi</a>.</div>';return;}
+  if(!r.total){list.innerHTML='<div class="rk-empty">Belum ada peserta yang mengerjakan ini.<br>Jadilah yang pertama! 🚀</div>';return;}
+  const mine=(r.top||[]).find(x=>x.me)||r.me;
+  me.innerHTML=r.dikecualikan
+    ?`<div class="rk-card"><div class="rk-empty" style="padding:4px;">Akun ini tidak ikut papan peringkat (hanya melihat).</div></div>`
+    :mine
+    ?`<div class="rk-me"><div class="rk-me-no">#${mine.rank}</div><div class="rk-me-txt">Peringkat kamu dari <b>${r.total}</b> peserta<br>Skor terbaik: <b>${mine.skor}</b>${isQc?' benar':''}</div></div>`
+    :`<div class="rk-card"><div class="rk-empty" style="padding:4px;">Kamu belum punya skor di sini. Kerjakan dulu untuk masuk peringkat! 💪</div></div>`;
+  let h=(r.top||[]).map(x=>rkRowHtml_(x,isQc)).join('');
+  if(r.me)h+=`<div class="rk-gap">⋮</div>`+rkRowHtml_(r.me,isQc);
+  list.innerHTML=h;
+}
+async function rkMuatSaya_(){
+  const id=getLoggedInId(),nameTxt=document.getElementById('rkNameTxt'),mine=document.getElementById('rkMine');
+  const cached=localStorage.getItem(RK_NAMA_KEY+'_'+id);
+  nameTxt.textContent=cached||('Peserta '+String(id||'').toUpperCase());
+  mine.innerHTML='<div class="rk-empty">Memuat…</div>';
+  let r=null;
+  try{if(navigator.onLine===false)throw 0;r=await rkPost_({aksi:'peringkatsaya',id:id},20000);}catch(e){}
+  if(!r||!r.ok){mine.innerHTML='<div class="rk-empty">Tidak bisa memuat. Periksa koneksi internet kamu.</div>';return;}
+  nameTxt.textContent=r.nama;
+  try{localStorage.setItem(RK_NAMA_KEY+'_'+id,r.nama);}catch(e){}
+  if(r.dikecualikan){mine.innerHTML='<div class="rk-empty">Akun ini tidak ikut papan peringkat.</div>';return;}
+  document.getElementById('rkNameHint').textContent=r.adaNama?'Nama ini terlihat oleh peserta lain. Jangan pakai username atau password login.':'Kamu belum mengatur nama. Tekan Ubah supaya mudah dikenali di papan peringkat.';
+  const urut=k=>{const p=k.split(':');return (p[0]==='paket'?0:1)+'|'+String(p[1]).padStart(3,'0')+'|'+(p[2]||'')+'|'+(p[3]||'');};
+  const hasil=(r.hasil||[]).slice().sort((a,b)=>urut(a.key)<urut(b.key)?-1:1);
+  if(!hasil.length){mine.innerHTML='<div class="rk-empty">Belum ada skor. Kerjakan paket atau Latihan Cepat untuk mulai masuk peringkat.</div>';return;}
+  mine.innerHTML=hasil.map(x=>{
+    const qc=x.key.indexOf('qc:')===0;
+    return `<div class="rk-mine-item" onclick="rkPilihKey_('${x.key}')"><div class="rk-mine-lbl">${rkEsc_(rkLabelKey_(x.key))}<div style="font-size:11px;color:var(--gray);font-weight:600;">Skor terbaik ${x.skor}${qc?' benar':''}</div></div><div class="rk-mine-rk">#${x.rank} <span style="color:var(--gray);font-weight:700;">/ ${x.total}</span></div></div>`;
+  }).join('');
+}
+function rkEditNama_(){
+  playSound('menu');
+  document.getElementById('rkNameView').style.display='none';
+  document.getElementById('rkNameEdit').style.display='flex';
+  const i=document.getElementById('rkNameInput'),t=document.getElementById('rkNameTxt').textContent||'';
+  i.value=/^Peserta\s+P\d+$/i.test(t)?'':t;i.focus();
+}
+async function rkSimpanNama_(){
+  const i=document.getElementById('rkNameInput'),nama=(i.value||'').trim(),hint=document.getElementById('rkNameHint');
+  if(nama.length<2){hint.textContent='⚠️ Nama minimal 2 karakter.';return;}
+  hint.textContent='Menyimpan…';
+  let r=null;
+  try{r=await rkPost_({aksi:'setnama',id:getLoggedInId(),nama:nama},20000);}catch(e){}
+  if(r&&r.ok){
+    playSound('select');
+    document.getElementById('rkNameTxt').textContent=r.nama;
+    try{localStorage.setItem(RK_NAMA_KEY+'_'+getLoggedInId(),r.nama);}catch(e){}
+    document.getElementById('rkNameView').style.display='flex';
+    document.getElementById('rkNameEdit').style.display='none';
+    hint.textContent='✅ Nama tersimpan.';
+    rkMuatPapan_();
+  }else{
+    hint.textContent=(r&&r.error==='NAMA_PENDEK')?'⚠️ Nama minimal 2 karakter.':'⚠️ Gagal menyimpan. Periksa koneksi internet lalu coba lagi.';
+  }
+}
+function refreshPeringkat(){
+  document.getElementById('rkNameView').style.display='flex';
+  document.getElementById('rkNameEdit').style.display='none';
+  rkRenderControls_();rkMuatSaya_();rkMuatPapan_();rkFlush_();
+}
+
 // ========== TRACKING ==========
 function markMateriOpened(kat){const d=JSON.parse(localStorage.getItem('materiOpened')||'{}');d[kat]=true;localStorage.setItem('materiOpened',JSON.stringify(d));scheduleProgressSync();}
 function getMateriOpened(){return JSON.parse(localStorage.getItem('materiOpened')||'{}');}
@@ -6035,12 +6303,13 @@ function pfColor(name){let h=0;for(let i=0;i<name.length;i++)h=(h*31+name.charCo
 const APK_REPO_WEB = 'yi-katabba/SKD-CPNS';
 function isNativeApp_(){ try{ return !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform()); }catch(e){ return false; } }
 let _apkInfoMuat = 0;
+const TAMPILKAN_KARTU_APK_ = false;
 async function muatInfoApk_(){
   const cards = document.querySelectorAll('.apk-card');
   const keluar = document.getElementById('btnKeluarApp');
   if(isNativeApp_()){ if(keluar) keluar.style.display=''; return; }   // di APK: tombol keluar tampil, kartu unduh tidak
   if(!cards.length) return;
-  cards.forEach(c=>c.classList.add('show'));
+  if(TAMPILKAN_KARTU_APK_) cards.forEach(c=>c.classList.add('show'));   // kartu unduh APK disembunyikan sementara; ubah ke true untuk menampilkan lagi
   if(Date.now() - _apkInfoMuat < 600000) return;   // cukup sekali per 10 menit
   _apkInfoMuat = Date.now();
   try{
@@ -6854,6 +7123,7 @@ function finishQuizCepat(){
   if(qcState.noWrong&&total>0)setQCNoWrongBest(cat,total);
   if(total>0&&Math.round(benar/total*100)>=90)setQCAkurasi90(cat,true);
   scheduleProgressSync();
+  try{const rb=document.getElementById('rkResBoxQC');if(rb)rb.style.display='none';if(benar>0)rkTampilHasil_('rkResBoxQC',{key:rkKeyQC_(cat,menit,sub),skor:benar,max:total,waktu:menit*60,tb:total});}catch(e){}
   const pct=total>0?Math.round(benar/total*100):0;
   let icon='😅',title='Terus Semangat!';
   if(pct>=90){icon='🏆';title='Luar Biasa!';}else if(pct>=70){icon='🎯';title='Bagus Sekali!';}else if(pct>=50){icon='💪';title='Cukup Baik!';}
@@ -6876,8 +7146,8 @@ function ulangQuizCepat(){mulaiQuizCepat();}
 // Soal diambil dari bank Latihan Cepat + semua paket latihan, dikelompokkan menurut field "sub".
 let qcMode='kategori',qcSubCat=null,_qcSubPool=null;
 const QC_SUB_ORDER={
-  twk:['Nasionalisme','Integritas','Bela Negara','Pilar Negara','Bahasa Indonesia'],
-  tkp:['Profesionalisme','Pelayanan Publik','Jejaring Kerja','Sosial Budaya','Teknologi Informasi dan Komunikasi (TIK)','Anti Radikalisme']
+  twk:['Nasionalisme','Integritas','Bela Negara','Pilar Negara','Empat Konsesus Negara','Bahasa Indonesia'],
+  tkp:['Profesionalisme','Pelayanan Publik','Jejaring Kerja','Sosial Budaya','Teknologi Informasi dan Komunikasi (TIK)','Adaptasi TIK','Anti Radikalisme']
 };
 const QC_TIU_GROUP_ORDER=['Verbal','Numerik','Figural'];
 function buildQCSubPool(){
@@ -7774,18 +8044,25 @@ function setSubPill(el,q,kat){
   else{el.textContent='';el.style.display='none';}
 }
 // Marquee label kategori/sublabel: bergeser pelan kanan→kiri hanya bila lebarnya melebihi ruang yang ada
-function updateQuizMarquee(){
+function updateQuizMarquee(force){
   const mq=document.getElementById('qmMarq'),tr=document.getElementById('qmTrack'),g=document.getElementById('qmGrp');
   if(!mq||!tr||!g)return;
-  tr.querySelectorAll('.qm-clone').forEach(c=>c.remove());
-  mq.classList.remove('run');tr.style.removeProperty('--qm-dist');
   const gw=g.offsetWidth,avail=mq.clientWidth;
-  if(!gw||!avail||gw<=avail)return;
-  const GAP=28,c=g.cloneNode(true);
+  if(!gw||!avail||gw<=avail){
+    tr.querySelectorAll('.qm-clone').forEach(c=>c.remove());
+    mq.classList.remove('run');tr.style.removeProperty('--qm-dist');tr.removeAttribute('data-dist');
+    return;
+  }
+  const GAP=28,dist=gw+GAP;
+  // Sudah berjalan dengan jarak yang sama (mis. lebar ruang berubah sedikit karena angka timer berganti)? Jangan di-restart.
+  if(!force&&mq.classList.contains('run')&&tr.getAttribute('data-dist')===String(dist)&&tr.querySelector('.qm-clone'))return;
+  tr.querySelectorAll('.qm-clone').forEach(c=>c.remove());
+  mq.classList.remove('run');
+  const c=g.cloneNode(true);
   c.removeAttribute('id');c.classList.add('qm-clone');c.setAttribute('aria-hidden','true');
   c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
   c.style.marginLeft=GAP+'px';tr.appendChild(c);
-  const dist=gw+GAP;
+  tr.setAttribute('data-dist',String(dist));
   tr.style.setProperty('--qm-dist',(-dist)+'px');
   tr.style.setProperty('--qm-dur',Math.max(6,dist/22)+'s');
   mq.classList.add('run');
@@ -7835,7 +8112,7 @@ function loadQuestion(){
   const kat=questions[curQ].kategori||getCat(n).name;
   const hc=document.getElementById('quizHeaderCat');hc.textContent=`📍 ${kat}`;hc.className=`cat-pill qm-cat ${kat.toLowerCase()}`;
   setSubPill(document.getElementById('quizSub'),questions[curQ],kat);
-  updateQuizMarquee();requestAnimationFrame(updateQuizMarquee);
+  updateQuizMarquee(true);requestAnimationFrame(()=>updateQuizMarquee(true));
   updateBookmarkBtn();
   let html='';
   questions[curQ].options.forEach((opt,idx)=>{
@@ -8002,6 +8279,12 @@ function finishQuiz(){
     playSound(pass.all?'finish':'wrong');
     setTimeout(()=>playSound(pass.all?'skor_lulus':'skor_gagal'),600);
   }
+  try{
+    const rb=document.getElementById('rkResBox');if(rb)rb.style.display='none';
+    const tOn=getTimerEnabled();
+    if(isKat){const kl=curKat.kat.toLowerCase();const tot=getKatMinutes(curKat.kat)*60;rkTampilHasil_('rkResBox',{key:rkKeyPaket_(curKat.id,kl),skor:s[kl],max:s['m'+curKat.kat],waktu:tOn?Math.max(0,tot-timeLeft):999999,tb:0});}
+    else if(!isReview&&!wasSimulasi){rkTampilHasil_('rkResBox',{key:rkKeyPaket_(activeSet),skor:s.total,max:s.mTot,waktu:tOn?Math.max(0,6000-timeLeft):999999,tb:0});}
+  }catch(e){}
   goTo('resultPage');
   // Tambah setelah: goTo('resultPage');
 if(isReview){
