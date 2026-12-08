@@ -3316,6 +3316,16 @@ body.on-eval .eval-fab{
 html.dark{filter:invert(.92) hue-rotate(180deg);background:#fff;}
 html.dark img,html.dark video,html.dark canvas,html.dark [data-icon]{filter:invert(1) hue-rotate(180deg);}
 /* tombol berlatar warna solid + teks putih: dikembalikan ke warna asli agar kontras tetap baik */
+/* ===== Dialog aplikasi (pengganti alert/confirm bawaan browser) ===== */
+#appDialog{z-index:9000;}
+#appDialog .modal-box{max-width:330px;}
+#appDialog .modal-box p{white-space:pre-line;overflow-wrap:anywhere;margin-bottom:20px;}
+#appDialog .modal-btns{flex-direction:row;}
+#appDialog .modal-btns button{outline:none;-webkit-tap-highlight-color:transparent;}
+html.dark #appDialog .modal-box > div:first-child svg{filter:invert(.92) hue-rotate(180deg);}
+.ad-ok{background:linear-gradient(135deg,var(--ac),var(--ac-l));color:#fff;box-shadow:0 12px 18px -10px rgba(0,0,0,.45);box-shadow:0 12px 18px -10px color-mix(in srgb,var(--ac) 80%,transparent);}
+.ad-cancel{background:#F1F5F9;color:var(--dark);border:1px solid #E2E8F0 !important;}
+html.dark .ad-ok{filter:invert(.92) hue-rotate(180deg);}
 html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-modal-danger,html.dark .btn-mulai-qc,html.dark .btn-mulai-review,html.dark .btn-mulai-simulasi,html.dark .btn-next,html.dark .btn-qc-home,html.dark .btn-qc-lain,html.dark .btn-qc-next,html.dark .btn-qc-ulang,html.dark .btn-r-eval,html.dark .btn-r-home,html.dark .btn-r-ulangi,html.dark .btn-reset,html.dark .btn-sidebar,html.dark .tm-done{filter:invert(.92) hue-rotate(180deg);}
 </style>
 </head>
@@ -5045,6 +5055,80 @@ function playTone(freq,type,duration,gain,delay=0){
   g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+delay+duration);
   o.start(ctx.currentTime+delay);o.stop(ctx.currentTime+delay+duration);
 }
+
+// ========== DIALOG APLIKASI (pengganti alert()/confirm() bawaan browser) ==========
+// appAlert(pesan,{title,tone}) -> Promise<void>      appConfirm(pesan,{title,tone,ok,cancel,esc}) -> Promise<boolean>
+// tone: success | warn | error | info | question. Emoji di awal pesan (✅ ⚠️ 🎉 📌) otomatis dibaca sebagai tone lalu dibuang.
+const _AD_TONES={
+  success:{t:'Berhasil',ac:'#2E7D32',l:'#66BB6A',bg:'#E8F5E9',ic:'<path d="M5 12.5l4.5 4.5L19 7.5"/>'},
+  warn:{t:'Perhatian',ac:'#EF6C00',l:'#FFB74D',bg:'#FFF3E0',ic:'<path d="M12 8.5v4.5M12 16.6v.01"/><path d="M10.3 3.9L2.4 17.5a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>'},
+  error:{t:'Gagal',ac:'#C62828',l:'#EF5350',bg:'#FFEBEE',ic:'<circle cx="12" cy="12" r="9.5"/><path d="M8.8 8.8l6.4 6.4M15.2 8.8l-6.4 6.4"/>'},
+  info:{t:'Informasi',ac:'#1565C0',l:'#42A5F5',bg:'#E3F2FD',ic:'<circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5M12 7.8v.01"/>'},
+  question:{t:'Konfirmasi',ac:'#1565C0',l:'#42A5F5',bg:'#E3F2FD',ic:'<circle cx="12" cy="12" r="9.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2.9-1.2 1.8M12 16.6v.01"/>'}
+};
+let _adQueue=[],_adBusy=false,_adCur=null;
+function _adParse(msg,o){
+  msg=String(msg==null?'':msg);o=o||{};
+  let tone=o.tone;
+  const m=msg.match(/^\s*(✅|⚠️|⚠|🎉|📌)\s*/);
+  if(m){if(!tone)tone=m[1]==='✅'||m[1]==='🎉'?'success':m[1]==='📌'?'info':'warn';msg=msg.slice(m[0].length);}
+  return{msg:msg,tone:_AD_TONES[tone]?tone:'info'};
+}
+function _adRun(){
+  if(_adBusy||!_adQueue.length)return;
+  _adBusy=true;
+  const job=_adQueue.shift(),T=_AD_TONES[job.tone];
+  let el=document.getElementById('appDialog');
+  if(!el){
+    el=document.createElement('div');el.id='appDialog';el.className='modal-backdrop';
+    el.setAttribute('role','alertdialog');el.setAttribute('aria-modal','true');
+    document.body.appendChild(el);
+    el.addEventListener('click',e=>{if(e.target===el&&_adCur&&_adCur.dismiss)_adClose(_adCur.dismissVal);});
+  }
+  const box=document.createElement('div');box.className='modal-box';
+  box.style.cssText=`--ac:${T.ac};--ac-l:${T.l};--ac-bg:${T.bg};`;
+  const ico=document.createElement('div');
+  ico.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${T.ic}</svg>`;
+  const h=document.createElement('h3');h.textContent=job.title||T.t;
+  const p=document.createElement('p');p.textContent=job.msg;
+  const btns=document.createElement('div');btns.className='modal-btns';
+  let okBtn;
+  if(job.confirm){
+    const c=document.createElement('button');c.type='button';c.className='ad-cancel';c.textContent=job.cancel||'Batal';
+    c.onclick=()=>_adClose(false);btns.appendChild(c);
+  }
+  okBtn=document.createElement('button');okBtn.type='button';okBtn.className='ad-ok';okBtn.textContent=job.ok||(job.confirm?'Ya':'OK');
+  okBtn.onclick=()=>_adClose(true);btns.appendChild(okBtn);
+  box.appendChild(ico);box.appendChild(h);box.appendChild(p);box.appendChild(btns);
+  el.innerHTML='';el.appendChild(box);
+  h.id='adTitle';el.setAttribute('aria-labelledby','adTitle');
+  _adCur={resolve:job.resolve,dismiss:job.dismiss,dismissVal:job.confirm?false:true,confirm:job.confirm};
+  el.classList.add('show');
+  setTimeout(()=>{try{okBtn.focus();}catch(e){}},30);
+}
+function _adClose(val){
+  const el=document.getElementById('appDialog'),cur=_adCur;
+  if(!cur)return;
+  _adCur=null;
+  if(el)el.classList.remove('show');
+  _adBusy=false;
+  try{cur.resolve(val);}catch(e){}
+  setTimeout(_adRun,60);
+}
+document.addEventListener('keydown',function(e){
+  if(!_adCur)return;
+  if(e.key==='Escape'&&_adCur.dismiss){e.preventDefault();_adClose(_adCur.dismissVal);}
+  else if(e.key==='Enter'&&document.activeElement&&document.activeElement.closest&&!document.activeElement.closest('#appDialog .ad-cancel')){e.preventDefault();_adClose(true);}
+},true);
+function appAlert(msg,o){
+  const r=_adParse(msg,o);o=o||{};
+  return new Promise(res=>{_adQueue.push({msg:r.msg,tone:r.tone,title:o.title,ok:o.ok,confirm:false,dismiss:true,resolve:res});_adRun();});
+}
+function appConfirm(msg,o){
+  o=o||{};const r=_adParse(msg,Object.assign({tone:'question'},o));
+  return new Promise(res=>{_adQueue.push({msg:r.msg,tone:r.tone,title:o.title,ok:o.ok,cancel:o.cancel,confirm:true,dismiss:!!o.esc,resolve:res});_adRun();});
+}
+
 function playSound(type){
   if(!getSoundEnabled())return; // ==== cek pengaturan dahulu ====
   try{
@@ -5770,7 +5854,7 @@ async function doGantiUsername(){
   closeGantiUsernameModal();
   refreshAkunPage();
   playSound('login');
-  alert('Username berhasil diubah menjadi "' + usernameBaru + '"!');
+  appAlert('Username berhasil diubah menjadi "' + usernameBaru + '".',{tone:'success',title:'Username Diganti'});
 }
 
 async function doGantiPassword(){
@@ -5815,7 +5899,7 @@ async function doGantiPassword(){
   document.getElementById('gpNewPassword2').value = '';
   closeGantiPasswordModal();
   playSound('login');
-  alert('Password berhasil diubah!');
+  appAlert('Password kamu berhasil diubah.',{tone:'success',title:'Password Diganti'});
 }
 
 function showGantiUsernameModal(){
@@ -7323,7 +7407,7 @@ function startReviewQuiz(mode,kat){
   const store=mode==='wrong'?getWrongBank():getBookmarkBank();
   let items=Object.values(store);
   if(kat)items=items.filter(it=>(it.kategori||'')===kat);
-  if(items.length===0){alert(kat?`Tidak ada soal ${kat} di ${mode==='wrong'?'Bank Soal Salah':'Bookmark'}.`:(mode==='wrong'?'🎉 Tidak ada soal di Bank Soal Salah!':'📌 Belum ada soal yang di-bookmark.'));return;}
+  if(items.length===0){appAlert(kat?`Tidak ada soal ${kat} di ${mode==='wrong'?'Bank Soal Salah':'Bookmark'}.`:(mode==='wrong'?'🎉 Tidak ada soal di Bank Soal Salah!':'📌 Belum ada soal yang di-bookmark.'),{title:mode==='wrong'?'Bank Soal Salah':'Bookmark',tone:(!kat&&mode==='wrong')?'success':'info'});return;}
   if(timerInterval){clearInterval(timerInterval);timerInterval=null;}
   originals=items.map(it=>({question:it.question,options:[...it.options],answer:it.answer,isTKP:it.isTKP,optionScores:it.optionScores?[...it.optionScores]:null,pembahasan:it.pembahasan||'',sub:it.sub||'',kategori:it.kategori||''}));
   for(let i=originals.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[originals[i],originals[j]]=[originals[j],originals[i]];}
@@ -7543,7 +7627,7 @@ function shuffleQCOpts(d){
 function mulaiQuizCepat(){
   if(qcState.interval){clearInterval(qcState.interval);qcState.interval=null;}
   const cat=qcState.cat;const menit=qcState.timerMenit;
-  const rawSoal=qcState.sub?getQCSubSoal(cat,qcState.sub):getQCSoal(cat);if(!rawSoal||rawSoal.length===0){alert('Soal tidak tersedia!');return;}
+  const rawSoal=qcState.sub?getQCSubSoal(cat,qcState.sub):getQCSoal(cat);if(!rawSoal||rawSoal.length===0){appAlert('Soal untuk kategori ini belum tersedia.',{tone:'warn',title:'Soal Belum Tersedia'});return;}
   const soalShuffled=shuffleQCSoal(rawSoal).map(d=>{
     const isTKP=d.isTKP||(d.scores&&!d.a&&d.a!==0)||false;
     if(isTKP)return{q:d.q,opt:[...(d.opt||d.opts||[])],scores:[...(d.scores||[])],isTKP:true,pembahasan:d.pembahasan||'',sub:d.sub||''};
@@ -8347,7 +8431,7 @@ function mulaiSimulasi(){
     return hasil;
   };
   const sTWK=pickPerPosisi('twk'),sTIU=pickPerPosisi('tiu'),sTKP=pickPerPosisi('tkp');
-  if(sTWK.length+sTIU.length+sTKP.length===0){alert('⚠️ Tidak ada soal tersedia!');return;}
+  if(sTWK.length+sTIU.length+sTKP.length===0){appAlert('Tidak ada soal yang tersedia untuk simulasi.',{tone:'warn',title:'Soal Belum Tersedia'});return;}
   if(timerInterval){clearInterval(timerInterval);timerInterval=null;}
   originals=[];
   sTWK.forEach(d=>originals.push({question:d.q,options:[...d.opt],answer:d.a,isTKP:false,optionScores:null,pembahasan:d.pembahasan||'',sub:d.sub||'',kategori:'TWK'}));
@@ -8446,11 +8530,11 @@ function resumeQuiz(){
   return true;
 }
 // Dipanggil saat tombol Mulai ditekan untuk paket/kategori yang punya progres tersimpan.
-function maybeResumeQuiz_(setId,kat){
+async function maybeResumeQuiz_(setId,kat){
   const r=getQuizResume_();
   if(!r||r.set!==setId||(r.kat||null)!==(kat||null))return false;
   const nama=kat?kat+' Paket '+setId:'Latihan Paket '+setId;
-  if(confirm('Ada '+nama+' yang belum selesai (terjawab '+r.done+' dari '+r.n+' soal).\n\nOK = Lanjutkan\nBatal = Mulai ulang dari awal')){
+  if(await appConfirm(nama+' belum selesai (terjawab '+r.done+' dari '+r.n+' soal).\n\nLanjutkan dari terakhir, atau mulai ulang dari awal?',{tone:'question',title:'Lanjutkan Latihan?',ok:'Lanjutkan',cancel:'Mulai Ulang'})){
     if(resumeQuiz())return true;
     return false;
   }
@@ -8486,11 +8570,11 @@ document.addEventListener('change',function(e){if(e.target&&e.target.name==='ans
 window.addEventListener('pagehide',saveQuizProgress_);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')saveQuizProgress_();});
 
-function startQuizKategori(setId,kat){
-  if(maybeResumeQuiz_(setId,kat))return;
+async function startQuizKategori(setId,kat){
+  if(await maybeResumeQuiz_(setId,kat))return;
   if(timerInterval){clearInterval(timerInterval);timerInterval=null;}
   const orig=buildOriginals(setId).filter(q=>q.kategori===kat);
-  if(orig.length===0){alert(`⚠️ Soal ${kat} Paket ${setId} belum tersedia.`);return;}
+  if(orig.length===0){appAlert(`Soal ${kat} Paket ${setId} belum tersedia.`,{tone:'warn',title:'Soal Belum Tersedia'});return;}
   activeSet=setId;simulasiMode=false;quizSource='quizlist';reviewMode=null;lastReviewMode=null;lastReviewKat=null;katMode={id:setId,kat:kat};
   originals=orig;
   questions=originals.map(q=>shuffleOpts(q));
@@ -8506,11 +8590,11 @@ function startQuizKategori(setId,kat){
   if(timerOn){tb.textContent='⏱️ Timer ON';tb.className='timer-badge on';tb.style.display='none';startTimer();}
   else{td.style.display='none';tb.textContent='⏸️ Timer OFF';tb.className='timer-badge off';}
 }
-function startQuiz(setId){
-  if(maybeResumeQuiz_(setId,null))return;
+async function startQuiz(setId){
+  if(await maybeResumeQuiz_(setId,null))return;
   if(timerInterval){clearInterval(timerInterval);timerInterval=null;}
   const bank=getSoalBank(setId);
-  if(bank.twk.length+bank.tiu.length+bank.tkp.length===0){alert(`⚠️ Paket ${setId} belum tersedia.`);return;}
+  if(bank.twk.length+bank.tiu.length+bank.tkp.length===0){appAlert(`Paket ${setId} belum tersedia.`,{tone:'warn',title:'Paket Belum Tersedia'});return;}
   activeSet=setId;simulasiMode=false;quizSource='quizlist';katMode=null;reviewMode=null;lastReviewMode=null;lastReviewKat=null;
   originals=buildOriginals(setId);
   questions=originals.map(q=>shuffleOpts(q));
@@ -8699,7 +8783,7 @@ function toggleSidebar(){
   if(isOpen)ov.classList.add('show');else ov.classList.remove('show');
 }
 
-function konfirmSelesaiQuiz(){
+async function konfirmSelesaiQuiz(){
   playSound('select');
   let kosong=0;
   try{questions.forEach((q,i)=>{const v=q.isTKP?userScores[i]:userAnswers[i];if(v===undefined||v===null||v===-1)kosong++;});}catch(e){}
@@ -8707,7 +8791,7 @@ function konfirmSelesaiQuiz(){
   if(sel&&questions[curQ]){const v=questions[curQ].isTKP?userScores[curQ]:userAnswers[curQ];if(v===undefined||v===null||v===-1)kosong--;}
   if(kosong<0)kosong=0;
   const msg=kosong>0?`Masih ada ${kosong} soal yang belum dijawab.\n\nYakin ingin menyelesaikan latihan?`:'Selesaikan latihan dan lihat hasil?';
-  if(!confirm(msg))return;
+  if(!await appConfirm(msg,{tone:kosong>0?'warn':'question',title:'Selesaikan Latihan?',ok:'Ya, Selesai',cancel:'Kembali',esc:true}))return;
   finishQuiz();
 }
 function finishQuiz(){
@@ -8910,13 +8994,13 @@ function refreshBackupInfo(){
 }
 async function exportProgressFile(){
   const o=bkBuild();
-  if(Object.keys(o.data).length===0){alert('Belum ada progres untuk dibackup.');return;}
+  if(Object.keys(o.data).length===0){appAlert('Belum ada progres untuk dibackup.',{tone:'info',title:'Belum Ada Progres'});return;}
   const name=`skd-cpns-backup-${bkStamp()}.json`,text=JSON.stringify(o);
   // APK: simpan langsung ke folder Download/SKD CPNS (jembatan native MediaStore, tanpa izin tambahan)
   try{
     if(window.SkdFiles&&typeof window.SkdFiles.saveToDownloads==='function'){
       const res=String(window.SkdFiles.saveToDownloads(name,text)||'');
-      if(res.indexOf('OK:')===0){bkMarkDone();alert('✅ Backup tersimpan di:\n'+res.slice(3)+'\n\nBuka aplikasi File / Download, lalu cari folder "SKD CPNS".');return;}
+      if(res.indexOf('OK:')===0){bkMarkDone();appAlert('Backup tersimpan di:\n'+res.slice(3)+'\n\nBuka aplikasi File / Download, lalu cari folder "SKD CPNS".',{tone:'success',title:'Backup Tersimpan'});return;}
     }
   }catch(e){}
   // Cadangan: tulis ke cache lalu buka menu bagikan Android -> pengguna memilih tujuan (Drive, File, WhatsApp, dll)
@@ -8937,17 +9021,17 @@ async function exportProgressFile(){
     const url=URL.createObjectURL(new Blob([text],{type:'application/json'}));
     const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
     setTimeout(()=>URL.revokeObjectURL(url),4000);bkMarkDone();
-    alert('✅ Backup dibuat: '+name+'\n\nFile tersimpan di folder Download/Unduhan browser. Kalau tidak muncul, pakai tombol "Salin Kode".');
-  }catch(e){alert('⚠️ Gagal membuat file. Coba tombol "Salin Kode".');}
+    appAlert('Backup dibuat: '+name+'\n\nFile tersimpan di folder Download/Unduhan browser. Kalau tidak muncul, pakai tombol "Salin Kode".',{tone:'success',title:'Backup Dibuat'});
+  }catch(e){appAlert('Gagal membuat file. Coba tombol "Salin Kode".',{tone:'error',title:'Gagal Membuat File'});}
 }
 async function copyProgressCode(){
   const o=bkBuild();
-  if(Object.keys(o.data).length===0){alert('Belum ada progres untuk dibackup.');return;}
+  if(Object.keys(o.data).length===0){appAlert('Belum ada progres untuk dibackup.',{tone:'info',title:'Belum Ada Progres'});return;}
   const code=bkEncode(o);let ok=false;
   try{await navigator.clipboard.writeText(code);ok=true;}catch(e){}
   if(!ok){try{const t=document.createElement('textarea');t.value=code;t.style.cssText='position:fixed;top:0;left:0;opacity:0;';document.body.appendChild(t);t.focus();t.select();ok=document.execCommand('copy');t.remove();}catch(e){}}
-  if(ok){bkMarkDone();alert('✅ Kode backup disalin.\n\nTempel & simpan di tempat aman (catatan, WhatsApp ke diri sendiri, email). Di HP baru: Pulihkan dari Backup → tempel kode.');}
-  else alert('⚠️ Gagal menyalin otomatis. Gunakan tombol "Simpan File".');
+  if(ok){bkMarkDone();appAlert('Kode backup disalin.\n\nTempel & simpan di tempat aman (catatan, WhatsApp ke diri sendiri, email). Di HP baru: Pulihkan dari Backup → tempel kode.',{tone:'success',title:'Kode Disalin'});}
+  else appAlert('Gagal menyalin otomatis. Gunakan tombol "Simpan File".',{tone:'error',title:'Gagal Menyalin'});
 }
 function openRestoreModal(){document.getElementById('restoreText').value='';document.getElementById('restoreModal').classList.add('show');}
 function closeRestoreModal(){document.getElementById('restoreModal').classList.remove('show');}
@@ -8955,7 +9039,7 @@ function restoreFromFileInput(inp){
   const f=inp.files&&inp.files[0];if(!f)return;
   const r=new FileReader();
   r.onload=()=>{document.getElementById('restoreText').value=String(r.result||'');};
-  r.onerror=()=>alert('⚠️ File tidak bisa dibaca.');
+  r.onerror=()=>appAlert('File tidak bisa dibaca.',{tone:'error',title:'File Tidak Terbaca'});
   r.readAsText(f);inp.value='';
 }
 function bkParse(text){
@@ -8974,21 +9058,21 @@ function bkParse(text){
   if(!n)throw new Error('Backup tidak berisi data progres.');
   return{o,data,n};
 }
-function restoreProgress(){
-  let p;try{p=bkParse(document.getElementById('restoreText').value);}catch(e){alert('⚠️ '+e.message);return;}
+async function restoreProgress(){
+  let p;try{p=bkParse(document.getElementById('restoreText').value);}catch(e){appAlert(e.message,{tone:'error',title:'Backup Tidak Valid'});return;}
   let when='-';try{when=fmtAttemptDate(new Date(p.o.exportedAt).getTime());}catch(e){}
   const who=p.o.user?` milik "${p.o.user}"`:'';
-  if(!confirm(`Pulihkan progres dari backup${who} (${when})?\n\nProgres di perangkat ini akan DIGANTI dengan isi backup.`))return;
+  if(!await appConfirm(`Pulihkan progres dari backup${who} (${when})?\n\nProgres di perangkat ini akan DIGANTI dengan isi backup.`,{tone:'warn',title:'Pulihkan Progres?',ok:'Ya, Pulihkan',cancel:'Batal',esc:true}))return;
   const old=bkCollect();
   try{
     Object.keys(old).forEach(k=>{if(/^pf(Avatar|Bg)_/.test(k)&&!(k in p.data))return;localStorage.removeItem(k);});   // backup lama (tanpa avatar/background) tidak menghapus avatar di perangkat ini
     Object.keys(p.data).forEach(k=>localStorage.setItem(k,p.data[k]));
   }catch(e){
     try{Object.keys(p.data).forEach(k=>localStorage.removeItem(k));Object.keys(old).forEach(k=>localStorage.setItem(k,old[k]));}catch(e2){}
-    alert('⚠️ Gagal memulihkan (penyimpanan penuh?). Progres lama dikembalikan.');return;
+    appAlert('Gagal memulihkan (penyimpanan penuh?). Progres lama dikembalikan.',{tone:'error',title:'Gagal Memulihkan'});return;
   }
   closeRestoreModal();
-  alert('✅ Progres berhasil dipulihkan. Aplikasi akan dimuat ulang.');
+  await appAlert('Progres berhasil dipulihkan. Aplikasi akan dimuat ulang.',{tone:'success',title:'Progres Dipulihkan'});
   location.reload();
 }
 function resetAllProgress(){
@@ -8999,7 +9083,7 @@ function resetAllProgress(){
   localStorage.removeItem('achUnlocked');achUnlocked=[];
   localStorage.removeItem(WRONG_KEY);localStorage.removeItem(BOOKMARK_KEY);localStorage.removeItem(STUDY_KEY);
   syncProgressToServer();
-  refreshQuizList();refreshHomeStats();closeResetModal();playSound('back');alert('✅ Semua progress telah direset!');
+  refreshQuizList();refreshHomeStats();closeResetModal();playSound('back');appAlert('Semua progress telah direset.',{tone:'success',title:'Progress Direset'});
 }
 // ========== LOG AKTIVITAS / NOTIFIKASI ==========
 const NOTIF_KEY = 'skd_aktivitas_log';
