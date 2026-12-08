@@ -5097,7 +5097,7 @@ const _SKY_ICONS=(function(){
     moon:`<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="#FFF3C4"/></svg>`,
     cloud:`<svg viewBox="0 0 64 40" xmlns="http://www.w3.org/2000/svg"><path d="M16 36a10 10 0 0 1 0-20 14 14 0 0 1 27-3 11 11 0 0 1 3 23z" fill="#fff"/></svg>`,
     flower:`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">${[0,72,144,216,288].map(a=>`<circle cx="${(32+13*Math.cos((a-90)*Math.PI/180)).toFixed(1)}" cy="${(32+13*Math.sin((a-90)*Math.PI/180)).toFixed(1)}" r="10" fill="#F8BBD0"/>`).join('')}<circle cx="32" cy="32" r="7" fill="#FFE082"/></svg>`,
-    bird:`<svg viewBox="0 0 64 40" xmlns="http://www.w3.org/2000/svg"><path d="M15 22L2 16.5 5 25z" fill="#fff"/><ellipse cx="28" cy="24" rx="15" ry="8" fill="#fff"/><circle cx="44" cy="19" r="6.5" fill="#fff"/><path d="M49.5 17.5L59 21l-9.5 1.8z" fill="#FFB300"/><circle cx="46" cy="17.5" r="1.3" fill="#1F2A44"/><g style="transform-origin:30px 23px;animation:_flap .45s ease-in-out infinite alternate;"><path d="M20 23Q26 3 41 6 34 15 34 24z" fill="#DCEBFF"/></g></svg>`,
+    bird:`<svg viewBox="0 0 64 40" xmlns="http://www.w3.org/2000/svg"><path d="M15 22L2 16.5 5 25z" fill="#fff"/><ellipse cx="28" cy="24" rx="15" ry="8" fill="#fff"/><circle cx="44" cy="19" r="6.5" fill="#fff"/><path d="M49.5 17.5L59 21l-9.5 1.8z" fill="#FFB300"/><circle cx="46" cy="17.5" r="2.2" fill="#FFFFFF"/><circle cx="46.4" cy="17.5" r="1.2" fill="#1F2A44"/><g style="transform-origin:30px 23px;animation:_flap .45s ease-in-out infinite alternate;"><path d="M20 23Q26 3 41 6 34 15 34 24z" fill="#DCEBFF"/></g></svg>`,
     sparkle:`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M32 4L38 26 60 32 38 38 32 60 26 38 4 32 26 26z" fill="#FFF59D"/></svg>`,
     star:`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M32 6l7.5 17 18.5 1.8-14 12.3 4.2 18.1L32 45.7 15.8 55.2 20 37.1 6 24.8 24.5 23z" fill="#FFD54F"/></svg>`,
     cityDusk:city('#2B2A4C','#FF8A65'),
@@ -5106,8 +5106,11 @@ const _SKY_ICONS=(function(){
 })();
 function _skyIc(k,px,w){const h=k==='cloud'?Math.round(px*.78):px,wd=w||(k==='cloud'?Math.round(px*1.25):px);return `<span style="display:block;width:${wd}px;height:${h}px;line-height:0;">${_SKY_ICONS[k].replace('<svg ','<svg width="'+wd+'" height="'+h+'" style="display:block" ')}</span>`;}
 // Satu burung terbang sekali melintasi layar sambil zig-zag naik turun. dir: 'R' (ke kanan, menghadap kanan) / 'L' (ke kiri, menghadap kiri)
+// Palet warna burung [badan, sayap]: cukup gelap agar kelihatan di langit biru muda maupun jingga fajar/senja.
+const _SKY_BIRD_COLORS=[['#2F4A7A','#6F95D6'],['#37474F','#8FA4AE'],['#00796B','#4DB6AC'],['#6A1B9A','#B58BDB'],['#5D4037','#B08F82'],['#C62828','#F08A8A'],['#E65100','#FFB74D']];
 function _skyBird(top,w,dur,dir,delay,zig,zigPhase){
-  const h=Math.round(w*.625),svg=_SKY_ICONS.bird.replace('<svg ','<svg width="'+w+'" height="'+h+'" style="display:block" ');
+  const pal=_SKY_BIRD_COLORS[Math.floor(Math.random()*_SKY_BIRD_COLORS.length)];
+  const h=Math.round(w*.625),svg=_SKY_ICONS.bird.replace(/#fff(?=")/g,pal[0]).replace('#DCEBFF',pal[1]).replace('<svg ','<svg width="'+w+'" height="'+h+'" style="display:block" ');
   return `<div class="_skyBird" style="position:absolute;left:${dir==='R'?-14:112}%;top:${top}%;opacity:.9;animation:${dir==='R'?'_birdR':'_birdL'} ${dur}s linear ${delay}s 1 both;"><div style="animation:_zig ${zig}s ease-in-out infinite -${zigPhase||0}s;"><div style="line-height:0;${dir==='L'?'transform:scaleX(-1);':''}">${svg}</div></div></div>`;
 }
 // Intensitas burung per jam (jam 5-17) = rata-rata burung muncul per menit: ramai pagi & sore, sepi siang hari.
