@@ -297,7 +297,7 @@ function getSkorSheet_() {
   let sh = ss.getSheetByName(SHEET_NAME_SKOR);
   if (!sh) {
     sh = ss.insertSheet(SHEET_NAME_SKOR);
-    sh.appendRow(['key', 'id', 'skor', 'max', 'waktu', 'tb', 'updatedAt']);
+    sh.appendRow(['key', 'id', 'skor', 'max', 'waktu', 'tb', 'updatedAt', 'twk', 'tiu', 'tkp']);
   }
   return sh;
 }
@@ -324,8 +324,23 @@ function bacaProfil_() {
   return map;
 }
 
+// Nama tampilan DEFAULT (sebelum peserta mengubah namanya sendiri). Samakan dengan daftar-pengguna.js.
+const NAMA_DEFAULT = {
+  p01: 'Admin 1', p02: 'Admin 2',
+  p03: 'Peserta 1',
+  p04: 'Peserta 2',
+  p05: 'Peserta 3',
+  p06: 'Peserta 4',
+  p07: 'Peserta 5',
+  p08: 'Peserta 6',
+  p09: 'Peserta 7',
+  p10: 'Peserta 8',
+  p11: 'Peserta 9',
+  p12: 'Peserta 10',
+};
+
 function namaTampil_(id, profil) {
-  return profil[id] || ('Peserta ' + String(id).toUpperCase());
+  return profil[id] || NAMA_DEFAULT[id] || ('Peserta ' + String(id).toUpperCase());
 }
 
 // true kalau a LEBIH BAIK dari b (ketat)
@@ -335,11 +350,19 @@ function lebihBaik_(a, b) {
   return a.tb < b.tb;
 }
 
+function nilaiOpsional_(v) {
+  if (v === '' || v === null || v === undefined) return null;
+  const n = Number(v);
+  return isFinite(n) ? n : null;
+}
+
 function barisSkor_(row) {
   return {
     key: String(row[0]), id: String(row[1]).trim(),
     skor: Number(row[2]) || 0, max: Number(row[3]) || 0,
-    waktu: Number(row[4]) || 0, tb: Number(row[5]) || 0
+    waktu: Number(row[4]) || 0, tb: Number(row[5]) || 0,
+    // rincian per kategori (kolom H-J); null untuk data lama / key non-paket-total
+    twk: nilaiOpsional_(row[7]), tiu: nilaiOpsional_(row[8]), tkp: nilaiOpsional_(row[9])
   };
 }
 
@@ -371,7 +394,10 @@ function kirimSkor_(body) {
     skor: angka_(body.skor, 0, max || 100000, 0),
     max: max,
     waktu: angka_(body.waktu, 0, 999999, 999999),
-    tb: angka_(body.tb, 0, 99999, 0)
+    tb: angka_(body.tb, 0, 99999, 0),
+    twk: body.twk === undefined || body.twk === null ? null : angka_(body.twk, 0, 100000, 0),
+    tiu: body.tiu === undefined || body.tiu === null ? null : angka_(body.tiu, 0, 100000, 0),
+    tkp: body.tkp === undefined || body.tkp === null ? null : angka_(body.tkp, 0, 100000, 0)
   };
 
   const sh = getSkorSheet_();
@@ -389,11 +415,12 @@ function kirimSkor_(body) {
   let rekorBaru = false;
   const now = new Date().toISOString();
   if (barisMe === -1) {
-    sh.appendRow([key, id, baru.skor, baru.max, baru.waktu, baru.tb, now]);
+    sh.appendRow([key, id, baru.skor, baru.max, baru.waktu, baru.tb, now, baru.twk, baru.tiu, baru.tkp]);
     daftar.push(baru);
     rekorBaru = true;
   } else if (lebihBaik_(baru, daftar[idxMe])) {
-    sh.getRange(barisMe, 3, 1, 5).setValues([[baru.skor, baru.max, baru.waktu, baru.tb, now]]);
+    sh.getRange(barisMe, 3, 1, 8).setValues([[baru.skor, baru.max, baru.waktu, baru.tb, now,
+      baru.twk === null ? '' : baru.twk, baru.tiu === null ? '' : baru.tiu, baru.tkp === null ? '' : baru.tkp]]);
     daftar[idxMe] = baru;
     rekorBaru = true;
   }
@@ -438,7 +465,7 @@ function ambilPeringkat_(body) {
   const fmt = function (x) {
     return {
       rank: x.rank, nama: namaTampil_(x.id, profil), skor: x.skor, max: x.max,
-      waktu: x.waktu, tb: x.tb, me: x.id === id
+      waktu: x.waktu, tb: x.tb, twk: x.twk, tiu: x.tiu, tkp: x.tkp, me: x.id === id
     };
   };
   const top = daftar.slice(0, limit).map(fmt);

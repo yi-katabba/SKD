@@ -28,11 +28,20 @@
 ============================================================ */
 
 const daftarPengguna = [
-  { id: 'p01', username: 'admin01', password: '12345' },
-  { id: 'p02', username: 'admin02', password: '12345' },
-  { id: 'p03', username: 'peserta01', password: '12345' },
-  { id: 'p04', username: 'peserta02', password: '12345' },
-  { id: 'p05', username: 'peserta03', password: '12345' },
+  { id: 'p01', username: 'admin01', password: '12345', nama: 'Admin 1' },
+  { id: 'p02', username: 'admin02', password: '12345', nama: 'Admin 2' },
+  { id: 'p03', username: 'peserta01', password: '12345', nama: 'Peserta 1' },
+  { id: 'p04', username: 'peserta02', password: '12345', nama: 'Peserta 2' },
+  { id: 'p05', username: 'peserta03', password: '12345', nama: 'Peserta 3' },
+  { id: 'p06', username: 'peserta04', password: '12345', nama: 'Peserta 4' },
+  { id: 'p07', username: 'peserta05', password: '12345', nama: 'Peserta 5' },
+  { id: 'p08', username: 'peserta06', password: '12345', nama: 'Peserta 6' },
+  { id: 'p09', username: 'peserta07', password: '12345', nama: 'Peserta 7' },
+  { id: 'p10', username: 'peserta08', password: '12345', nama: 'Peserta 8' },
+  { id: 'p11', username: 'peserta09', password: '12345', nama: 'Peserta 9' },
+  { id: 'p12', username: 'peserta10', password: '12345', nama: 'Peserta 10' },
   // Tambahkan akun baru di bawah ini, contoh:
-  // { id: 'p04', username: 'budisantoso', password: 'ganti123' },
+  // { id: 'p13', username: 'budisantoso', password: 'ganti123', nama: 'Peserta 11' },
+  // "nama" = nama tampilan DEFAULT di papan peringkat sebelum peserta mengubahnya sendiri.
+  // (Samakan juga dengan tabel NAMA_DEFAULT di Google Apps Script.)
 ];
