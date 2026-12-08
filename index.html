@@ -6130,7 +6130,7 @@ async function rkSubmit_(it){
   const id=getLoggedInId();if(!id)return null;
   it.id=id;rkQueueAdd_(it);
   const r=await rkKirimItem_(it);
-  if(r&&r.ok){rkQueueDel_(it);rkFlush_();return r;}
+  if(r&&r.ok){rkQueueDel_(it);rkCacheClear_();rkFlush_();return r;}
   return null;
 }
 function rkTampilHasil_(boxId,it){
@@ -6214,17 +6214,21 @@ function rkRowHtml_(x,isQc){
   const rinci=ada?`<div class="rk-kat"><span class="twk">TWK <b>${x.twk}</b></span><span class="tiu">TIU <b>${x.tiu}</b></span><span class="tkp">TKP <b>${x.tkp}</b></span></div>`:'';
   return `<div class="rk-row${x.me?' me':''}"><div class="rk-pos">${pos}</div><div class="rk-nm">${rkEsc_(x.nama)}${x.me?' (kamu)':''}${rinci}</div><div class="rk-sc">${x.skor}<small>${sub}</small></div></div>`;
 }
+// ---- Cache peringkat: tampil instan dari cache, lalu segarkan di latar belakang ----
+const RK_CACHE_KEY='skd_rk_cache',RK_TTL=60000;
+let _rkCache=(function(){try{return JSON.parse(localStorage.getItem(RK_CACHE_KEY)||'{}')||{};}catch(e){return {};}})();
+function rkCacheGet_(k){return _rkCache[k]||null;}
+function rkCacheSet_(k,r){
+  _rkCache[k]={t:Date.now(),r:r};
+  const ks=Object.keys(_rkCache);
+  if(ks.length>40)ks.sort((x,y)=>_rkCache[x].t-_rkCache[y].t).slice(0,ks.length-40).forEach(x=>{delete _rkCache[x];});
+  try{localStorage.setItem(RK_CACHE_KEY,JSON.stringify(_rkCache));}catch(e){}
+}
+function rkCacheClear_(){_rkCache={};try{localStorage.removeItem(RK_CACHE_KEY);}catch(e){}}
 let _rkTok=0;
-async function rkMuatPapan_(){
-  const tok=++_rkTok,key=rkKeyDariState_(),isQc=key.indexOf('qc:')===0;
+function rkRenderPapan_(r,isQc){
   const list=document.getElementById('rkList'),me=document.getElementById('rkMeBox');
-  document.getElementById('rkListTitle').textContent='🏅 '+rkLabelKey_(key);
-  list.innerHTML='<div class="rk-empty">Memuat…</div>';me.innerHTML='';
-  let r=null;
-  try{if(navigator.onLine===false)throw 0;r=await rkPost_({aksi:'ambilperingkat',id:getLoggedInId(),key:key,limit:10},20000);}catch(e){}
-  if(tok!==_rkTok)return;
-  if(!r||!r.ok){list.innerHTML='<div class="rk-empty">Peringkat tidak bisa dimuat. Pastikan kamu terhubung ke internet, lalu <a class="rk-link" onclick="rkMuatPapan_()">coba lagi</a>.</div>';return;}
-  if(!r.total){list.innerHTML='<div class="rk-empty">Belum ada peserta yang mengerjakan ini.<br>Jadilah yang pertama! 🚀</div>';return;}
+  if(!r.total){list.innerHTML='<div class="rk-empty">Belum ada peserta yang mengerjakan ini.<br>Jadilah yang pertama! 🚀</div>';me.innerHTML='';return;}
   const mine=(r.top||[]).find(x=>x.me)||r.me;
   me.innerHTML=r.dikecualikan
     ?`<div class="rk-card"><div class="rk-empty" style="padding:4px;">Akun ini tidak ikut papan peringkat (hanya melihat).</div></div>`
@@ -6235,14 +6239,25 @@ async function rkMuatPapan_(){
   if(r.me)h+=`<div class="rk-gap">⋮</div>`+rkRowHtml_(r.me,isQc);
   list.innerHTML=h;
 }
-async function rkMuatSaya_(){
-  const id=getLoggedInId(),mine=document.getElementById('rkMine');
-  mine.innerHTML='<div class="rk-empty">Memuat…</div>';
+async function rkMuatPapan_(force){
+  const tok=++_rkTok,key=rkKeyDariState_(),isQc=key.indexOf('qc:')===0,id=getLoggedInId(),ck='p|'+id+'|'+key;
+  const list=document.getElementById('rkList'),me=document.getElementById('rkMeBox');
+  document.getElementById('rkListTitle').textContent='🏅 '+rkLabelKey_(key);
+  const c=rkCacheGet_(ck);
+  if(c){rkRenderPapan_(c.r,isQc);if(force!==true&&Date.now()-c.t<RK_TTL)return;}
+  else{list.innerHTML='<div class="rk-empty">Memuat…</div>';me.innerHTML='';}
   let r=null;
-  try{if(navigator.onLine===false)throw 0;r=await rkPost_({aksi:'peringkatsaya',id:id},20000);}catch(e){}
-  if(!r||!r.ok){mine.innerHTML='<div class="rk-empty">Tidak bisa memuat. Periksa koneksi internet kamu.</div>';return;}
-  try{localStorage.setItem(RK_NAMA_KEY+'_'+id,r.nama);}catch(e){}
-  pfTampilNama_();
+  try{if(navigator.onLine===false)throw 0;r=await rkPost_({aksi:'ambilperingkat',id:id,key:key,limit:10},20000);}catch(e){}
+  if(tok!==_rkTok)return;
+  if(!r||!r.ok){
+    if(c)return;   // tetap tampilkan data cache kalau gagal menyegarkan
+    list.innerHTML='<div class="rk-empty">Peringkat tidak bisa dimuat. Pastikan kamu terhubung ke internet, lalu <a class="rk-link" onclick="rkMuatPapan_(true)">muat ulang</a>.</div>';return;
+  }
+  rkCacheSet_(ck,r);
+  rkRenderPapan_(r,isQc);
+}
+function rkRenderSaya_(r){
+  const mine=document.getElementById('rkMine');
   if(r.dikecualikan){mine.innerHTML='<div class="rk-empty">Akun ini tidak ikut papan peringkat.</div>';return;}
   const urut=k=>{const p=k.split(':');return (p[0]==='paket'?0:1)+'|'+String(p[1]).padStart(3,'0')+'|'+(p[2]||'')+'|'+(p[3]||'');};
   const hasil=(r.hasil||[]).slice().sort((a,b)=>urut(a.key)<urut(b.key)?-1:1);
@@ -6252,13 +6267,31 @@ async function rkMuatSaya_(){
     return `<div class="rk-mine-item" onclick="rkPilihKey_('${x.key}')"><div class="rk-mine-lbl">${rkEsc_(rkLabelKey_(x.key))}<div style="font-size:11px;color:var(--gray);font-weight:600;">Skor terbaik ${x.skor}${qc?' benar':''}</div></div><div class="rk-mine-rk">#${x.rank} <span style="color:var(--gray);font-weight:700;">/ ${x.total}</span></div></div>`;
   }).join('');
 }
+async function rkMuatSaya_(force){
+  const id=getLoggedInId(),mine=document.getElementById('rkMine'),ck='s|'+id;
+  const c=rkCacheGet_(ck);
+  if(c){rkRenderSaya_(c.r);if(force!==true&&Date.now()-c.t<RK_TTL)return;}
+  else mine.innerHTML='<div class="rk-empty">Memuat…</div>';
+  let r=null;
+  try{if(navigator.onLine===false)throw 0;r=await rkPost_({aksi:'peringkatsaya',id:id},20000);}catch(e){}
+  if(!r||!r.ok){
+    if(c)return;
+    mine.innerHTML='<div class="rk-empty">Tidak bisa memuat. Periksa koneksi internet kamu.</div>';return;
+  }
+  try{localStorage.setItem(RK_NAMA_KEY+'_'+id,r.nama);}catch(e){}
+  pfTampilNama_();
+  rkCacheSet_(ck,r);
+  rkRenderSaya_(r);
+}
 function pfNamaSekarang_(){
   const id=getLoggedInId();
   let c=null;try{c=localStorage.getItem(RK_NAMA_KEY+'_'+id);}catch(e){}
   const d=DAFTAR_PENGGUNA.find(x=>x.id===id);
   return c||(d&&d.nama)||('Peserta '+String(id||'').toUpperCase());
 }
-function pfTampilNama_(){const e=document.getElementById('pfNamaTxt');if(e)e.textContent=pfNamaSekarang_();}
+function pfTampilNama_(){const e=document.getElementById('pfNamaTxt');if(e)e.textContent=pfNamaSekarang_();
+  const n=pfNamaSekarang_(),a=document.getElementById('homeUsernameStrip'),b=document.getElementById('hwUser');
+  if(a&&getLoggedInUser())a.textContent=n;if(b&&getLoggedInUser())b.textContent=n;}
 const PF_AVATARS=[
   {k:'huruf'},
   {k:'singa',e:'🦁',bg:'linear-gradient(135deg,#FFB74D,#F57C00)'},
@@ -6343,6 +6376,7 @@ async function pfSimpanEdit_(){
     try{r=await rkPost_({aksi:'setnama',id:getLoggedInId(),nama:nama},20000);}catch(e){}
     if(!(r&&r.ok)){msg.textContent=(r&&r.error==='NAMA_PENDEK')?'⚠️ Nama minimal 2 karakter.':'⚠️ Gagal menyimpan nama. Periksa koneksi internet lalu coba lagi.';return;}
     try{localStorage.setItem(RK_NAMA_KEY+'_'+getLoggedInId(),r.nama);}catch(e){}
+    rkCacheClear_();
   }
   try{localStorage.setItem(pfAvKey_(),pfAvPilih_);}catch(e){}
   try{localStorage.setItem(pfBgKey_(),pfBgPilih_);}catch(e){}
@@ -6367,7 +6401,7 @@ function refreshHomeWeb_(){
   const $=function(id){return document.getElementById(id);};
   if(!$('homeWeb'))return;
   try{
-    $('hwUser').textContent=getLoggedInUser()||'—';
+    $('hwUser').textContent=(getLoggedInUser()?pfNamaSekarang_():'—');
     const att=getAllAttempts();
     $('hwSLatihan').textContent=att.length;
     let sum=0,best=0,next=0,cat='',doneSoal=0,totSoal=0,paketSoal=0,todayCnt=0;
@@ -6421,7 +6455,7 @@ function refreshHomeWeb_(){
   }catch(e){}
 }
 function refreshHomeStats(){
-  const user=getLoggedInUser()||'—';
+  const user=getLoggedInUser()?pfNamaSekarang_():'—';
   const strip=document.getElementById('homeUsernameStrip');if(strip)strip.textContent=user;
   const gDay=document.getElementById('homeGreetingDay');
   if(gDay){const h=new Date().getHours();gDay.textContent=h<5?'Selamat subuh, ':h<11?'Selamat pagi, ':h<15?'Selamat siang, ':h<18?'Selamat sore, ':'Selamat malam, ';}
