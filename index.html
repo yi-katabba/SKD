@@ -5088,16 +5088,17 @@ for(let i=0;i<22;i++) SKY_STARS_CACHE.push({
 // ===== Ikon langit SVG (sama di semua perangkat, tidak bergantung emoji) =====
 const _SKY_ICONS=(function(){
   const rays=(cx,cy,r1,r2,n,col,w,from,to)=>{let o='';for(let i=0;i<n;i++){const a=(from+(to-from)*(n===1?0:i/(n-1)))*Math.PI/180;o+=`<line x1="${(cx+r1*Math.cos(a)).toFixed(1)}" y1="${(cy+r1*Math.sin(a)).toFixed(1)}" x2="${(cx+r2*Math.cos(a)).toFixed(1)}" y2="${(cy+r2*Math.sin(a)).toFixed(1)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;}return o;};
-  const horizon=(col,ray)=>`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">${rays(32,44,19,27,7,ray,4,180,360)}<path d="M18 44a14 14 0 0 1 28 0z" fill="${col}"/><rect x="8" y="47" width="48" height="3.5" rx="1.75" fill="${col}" opacity=".9"/><rect x="16" y="54" width="32" height="3.5" rx="1.75" fill="${col}" opacity=".6"/></svg>`;
+  const horizon=(col,ray,id)=>`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="hz${id}" cx="32" cy="44" r="32" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${ray}" stop-opacity=".9"/><stop offset=".45" stop-color="${ray}" stop-opacity=".4"/><stop offset="1" stop-color="${ray}" stop-opacity="0"/></radialGradient><filter id="hb${id}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.3"/></filter></defs><circle cx="32" cy="44" r="32" fill="url(#hz${id})"/><g filter="url(#hb${id})" opacity="1">${rays(32,44,19,27,7,ray,4,180,360)}<path d="M18 44a14 14 0 0 1 28 0z" fill="${col}"/><rect x="8" y="47" width="48" height="3.5" rx="1.75" fill="${col}" opacity=".7"/><rect x="16" y="54" width="32" height="3.5" rx="1.75" fill="${col}" opacity=".4"/></g></svg>`;
   const city=(col,sun)=>`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><circle cx="44" cy="30" r="11" fill="${sun}"/><path d="M4 58V38h9v-6h8v10h6V26h9v14h7v-8h9v26z" fill="${col}"/></svg>`;
   return {
-    sun:`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">${rays(32,32,20,28,8,'#FFC107',4,0,315)}<circle cx="32" cy="32" r="13" fill="#FFD54F" stroke="#FFB300" stroke-width="2"/></svg>`,
-    sunrise:horizon('#FFB74D','#FFA726'),
-    sunset:horizon('#FF8A65','#FF7043'),
-    moon:`<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="#FFF3C4"/></svg>`,
+    sun:`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="sunG"><stop offset="0" stop-color="#FFFBE0"/><stop offset=".3" stop-color="#FFF1A8"/><stop offset=".55" stop-color="#FFD54F" stop-opacity=".55"/><stop offset="1" stop-color="#FFB300" stop-opacity="0"/></radialGradient><filter id="sunB" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.4"/></filter></defs><circle cx="32" cy="32" r="32" fill="url(#sunG)"/><g filter="url(#sunB)">${rays(32,32,19,27,8,'#FFE082',4,0,315)}<circle cx="32" cy="32" r="12" fill="#FFF6C2"/></g></svg>`,
+    sunrise:horizon('#FFE0A3','#FFCC80','a'),
+    sunset:horizon('#FFCCBC','#FFAB91','b'),
+    moon:`<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="moonG"><stop offset="0" stop-color="#EAF1FF" stop-opacity=".55"/><stop offset=".5" stop-color="#CFDDFF" stop-opacity=".22"/><stop offset="1" stop-color="#CFDDFF" stop-opacity="0"/></radialGradient><linearGradient id="moonF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFDF0"/><stop offset="1" stop-color="#FFEFB8"/></linearGradient><filter id="moonB" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation=".7"/></filter></defs><circle cx="24" cy="24" r="24" fill="url(#moonG)"/><g filter="url(#moonB)" transform="translate(12 12)"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="url(#moonF)"/></g></svg>`,
     cloud:`<svg viewBox="0 0 64 40" xmlns="http://www.w3.org/2000/svg"><path d="M16 36a10 10 0 0 1 0-20 14 14 0 0 1 27-3 11 11 0 0 1 3 23z" fill="#fff"/></svg>`,
     flower:`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">${[0,72,144,216,288].map(a=>`<circle cx="${(32+13*Math.cos((a-90)*Math.PI/180)).toFixed(1)}" cy="${(32+13*Math.sin((a-90)*Math.PI/180)).toFixed(1)}" r="10" fill="#F8BBD0"/>`).join('')}<circle cx="32" cy="32" r="7" fill="#FFE082"/></svg>`,
     bird:`<svg viewBox="0 0 64 40" xmlns="http://www.w3.org/2000/svg"><path d="M15 22L2 16.5 5 25z" fill="#fff"/><ellipse cx="28" cy="24" rx="15" ry="8" fill="#fff"/><circle cx="44" cy="19" r="6.5" fill="#fff"/><path d="M49.5 17.5L59 21l-9.5 1.8z" fill="#FFB300"/><circle cx="46" cy="17.5" r="2.2" fill="#FFFFFF"/><circle cx="46.4" cy="17.5" r="1.2" fill="#1F2A44"/><g style="transform-origin:30px 23px;animation:_flap .45s ease-in-out infinite alternate;"><path d="M20 23Q26 3 41 6 34 15 34 24z" fill="#DCEBFF"/></g></svg>`,
+    plane:`<svg viewBox="0 0 48 20" xmlns="http://www.w3.org/2000/svg"><path d="M5 8L1.5 1h8.5l4 7z" fill="#DCE8FA"/><path d="M17 12.5h13L21 19.5h-5.5z" fill="#C5D8F5"/><path d="M5 8.5Q5 7.5 9 7.5H39Q47 8 47 11 47 14 39 14.5H9Q5 14.5 5 13.5z" fill="#FFFFFF"/><path d="M39 7.7Q45 8.2 46.5 10.4H39z" fill="#9DB7E0" opacity=".8"/><g fill="#6C8FD0"><circle cx="14" cy="10.6" r="1"/><circle cx="19" cy="10.6" r="1"/><circle cx="24" cy="10.6" r="1"/><circle cx="29" cy="10.6" r="1"/><circle cx="34" cy="10.6" r="1"/></g></svg>`,
     sparkle:`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M32 4L38 26 60 32 38 38 32 60 26 38 4 32 26 26z" fill="#FFF59D"/></svg>`,
     star:`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M32 6l7.5 17 18.5 1.8-14 12.3 4.2 18.1L32 45.7 15.8 55.2 20 37.1 6 24.8 24.5 23z" fill="#FFD54F"/></svg>`,
     cityDusk:city('#2B2A4C','#FF8A65'),
@@ -5106,11 +5107,11 @@ const _SKY_ICONS=(function(){
 })();
 function _skyIc(k,px,w){const h=k==='cloud'?Math.round(px*.78):px,wd=w||(k==='cloud'?Math.round(px*1.25):px);return `<span style="display:block;width:${wd}px;height:${h}px;line-height:0;">${_SKY_ICONS[k].replace('<svg ','<svg width="'+wd+'" height="'+h+'" style="display:block" ')}</span>`;}
 // Satu burung terbang sekali melintasi layar sambil zig-zag naik turun. dir: 'R' (ke kanan, menghadap kanan) / 'L' (ke kiri, menghadap kiri)
-// Palet warna burung [badan, sayap]: cukup gelap agar kelihatan di langit biru muda maupun jingga fajar/senja.
-const _SKY_BIRD_COLORS=[['#2F4A7A','#6F95D6'],['#37474F','#8FA4AE'],['#00796B','#4DB6AC'],['#6A1B9A','#B58BDB'],['#5D4037','#B08F82'],['#C62828','#F08A8A'],['#E65100','#FFB74D']];
+// Palet warna burung [badan, sayap]: putih (klasik, 2 entri = lebih sering) + warna tua agar kelihatan; bayangan tipis membantu burung putih agar kelihatan di langit biru muda maupun jingga fajar/senja.
+const _SKY_BIRD_COLORS=[['#fff','#DCEBFF'],['#fff','#DCEBFF'],['#2F4A7A','#6F95D6'],['#37474F','#8FA4AE'],['#00796B','#4DB6AC'],['#6A1B9A','#B58BDB'],['#5D4037','#B08F82'],['#C62828','#F08A8A'],['#E65100','#FFB74D'],['#F9A825','#FFE082'],['#D81B60','#F8A5C2'],['#43A047','#A5D6A7'],['#0288D1','#81D4FA'],['#212121','#757575'],['#3949AB','#9FA8DA']];
 function _skyBird(top,w,dur,dir,delay,zig,zigPhase){
   const pal=_SKY_BIRD_COLORS[Math.floor(Math.random()*_SKY_BIRD_COLORS.length)];
-  const h=Math.round(w*.625),svg=_SKY_ICONS.bird.replace(/#fff(?=")/g,pal[0]).replace('#DCEBFF',pal[1]).replace('<svg ','<svg width="'+w+'" height="'+h+'" style="display:block" ');
+  const h=Math.round(w*.625),svg=_SKY_ICONS.bird.replace(/#fff(?=")/g,pal[0]).replace('#DCEBFF',pal[1]).replace('<svg ','<svg width="'+w+'" height="'+h+'" style="display:block;filter:drop-shadow(0 1px 1.5px rgba(0,50,110,.35))" ');
   return `<div class="_skyBird" style="position:absolute;left:${dir==='R'?-14:112}%;top:${top}%;opacity:.9;animation:${dir==='R'?'_birdR':'_birdL'} ${dur}s linear ${delay}s 1 both;"><div style="animation:_zig ${zig}s ease-in-out infinite -${zigPhase||0}s;"><div style="line-height:0;${dir==='L'?'transform:scaleX(-1);':''}">${svg}</div></div></div>`;
 }
 // Intensitas burung per jam (jam 5-17) = rata-rata burung muncul per menit: ramai pagi & sore, sepi siang hari.
@@ -5142,7 +5143,38 @@ function _skyBirdSchedule(){
   else wait=(60000/n)*_skyRand(.4,1.6);          // makin tinggi intensitas, makin sering (acak)
   _skyBirdTimer=setTimeout(()=>{_skySpawnBird();_skyBirdSchedule();},wait);
 }
-function _skyEx(k,px,pos,op,anim){return `<div style="position:absolute;${pos}opacity:${op};animation:${anim};">${_skyIc(k,px)}</div>`;}
+// ===== Pesawat terbang miring + jejak asap (contrail) yang perlahan menghilang =====
+// Wadah diputar sesuai sudut terbang; pesawat bergerak sepanjang sumbu x wadah, jejak muncul di belakangnya
+// lalu ujung lamanya terhapus dan seluruhnya memudar (animasi _trailLife).
+let _skyPlaneTimer=null,_skyPlaneFirst=true;
+function _skySpawnPlane(){
+  const box=document.getElementById('_skyPlanes');
+  if(!box||document.hidden||box.children.length)return;
+  const h=new Date().getHours();
+  if(h<6||h>=19)return;                              // hanya siang sampai senja
+  const dir=Math.random()<.5?'R':'L';
+  const T=_skyRand(20,30),tot=T/.6;                  // T = durasi terbang; total + 40% waktu memudar
+  const th=_skyRand(7,14),top=Math.round(_skyRand(55,88)),w=Math.round(_skyRand(30,38));
+  const hh=Math.round(w*20/48);
+  const svg=_SKY_ICONS.plane.replace('<svg ','<svg width="'+w+'" height="'+hh+'" style="display:block;filter:drop-shadow(0 1px 1.5px rgba(0,40,100,.3))" ');
+  const line='position:absolute;left:0;right:0;height:1.6px;border-radius:2px;background:rgba(255,255,255,.8);box-shadow:0 0 4px rgba(255,255,255,.7);';
+  const el=document.createElement('div');
+  el.style.cssText=`position:absolute;left:${dir==='R'?-25:125}%;top:${top}%;width:150%;height:0;transform-origin:0 0;transform:${dir==='L'?'scaleX(-1) ':''}rotate(-${th.toFixed(1)}deg);`;
+  el.innerHTML=`<div style="position:absolute;left:0;top:-4px;width:100%;height:8px;animation:_trailLife ${tot.toFixed(1)}s linear both;"><i style="${line}top:1px;"></i><i style="${line}top:4.4px;opacity:.75;"></i></div>`+
+    `<div style="position:absolute;left:0;top:0;animation:_planeFly ${T.toFixed(1)}s linear both;"><div style="transform:translate(-50%,-50%);line-height:0;">${svg}</div></div>`;
+  box.appendChild(el);
+  setTimeout(()=>{if(el.parentNode)el.parentNode.removeChild(el);},tot*1000+600);
+}
+function _skyPlaneSchedule(){
+  clearTimeout(_skyPlaneTimer);
+  const h=new Date().getHours(),aktif=h>=6&&h<19;
+  let wait;
+  if(_skyPlaneFirst){_skyPlaneFirst=false;wait=_skyRand(6000,14000);}
+  else if(!aktif)wait=30000;
+  else wait=_skyRand(45000,100000);
+  _skyPlaneTimer=setTimeout(()=>{_skySpawnPlane();_skyPlaneSchedule();},wait);
+}
+function _skyEx(k,px,pos,op,anim){return `<div style="position:absolute;${pos}opacity:${op};"><div style="animation:${anim};">${_skyIc(k,px)}</div></div>`;}
 
 function updateHeaderAnim(){
   if(_skyRaf) cancelAnimationFrame(_skyRaf);
@@ -5166,6 +5198,12 @@ function _buildSkyDOM(){
       @keyframes _zig{0%,100%{transform:translateY(0)}25%{transform:translateY(-9px)}50%{transform:translateY(4px)}75%{transform:translateY(-6px)}}
       @keyframes _flap{from{transform:rotate(-28deg)}to{transform:rotate(22deg)}}
       @keyframes _float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+      @keyframes _planeFly{from{left:0}to{left:100%}}
+      @keyframes _trailLife{0%{clip-path:inset(0 100% 0 0);opacity:1}30%{clip-path:inset(0 50% 0 0);opacity:1}60%{clip-path:inset(0 0 0 50%);opacity:1}100%{clip-path:inset(0 0 0 100%);opacity:0}}
+      @keyframes _twinkle{0%,100%{transform:scale(.5) rotate(0deg);opacity:.2}50%{transform:scale(1.25) rotate(45deg);opacity:1}}
+      @keyframes _sway{0%,100%{transform:rotate(-16deg) translateY(0)}50%{transform:rotate(16deg) translateY(-5px)}}
+      @keyframes _glow{0%,100%{transform:translateY(0) scale(1);opacity:.65}50%{transform:translateY(-4px) scale(1.15);opacity:1}}
+      @keyframes _moonrock{0%,100%{transform:rotate(-14deg) translateY(0)}50%{transform:rotate(14deg) translateY(-5px)}}
       @keyframes _shoot{0%{opacity:1;transform:rotate(28deg) translateX(0)}100%{opacity:0;transform:rotate(28deg) translateX(110px)}}
     `;
     document.head.appendChild(s);
@@ -5177,12 +5215,14 @@ function _buildSkyDOM(){
     <div id="_skyClouds" style="position:absolute;inset:0;z-index:2;pointer-events:none;transition:opacity 3s ease;opacity:0;"></div>
     <div id="_skyExtras" style="position:absolute;inset:0;z-index:3;pointer-events:none;"></div>
     <div id="_skyBirds" style="position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden;"></div>
+    <div id="_skyPlanes" style="position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;"></div>
     <div id="_skyOrbit" style="position:absolute;width:300px;height:150px;bottom:0;left:50%;transform:translateX(-50%);z-index:1;pointer-events:none;overflow:visible;">
       <div id="_skyBody" style="position:absolute;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:30px;line-height:1;will-change:transform;"></div>
     </div>
   `;
 
   _skyBirdSchedule();
+  _skyPlaneSchedule();
 
   // Build clouds
   // Awan bergerak terus dari tepi kiri ke tepi kanan lalu hilang, berulang tanpa jeda.
@@ -5242,10 +5282,10 @@ function _skyLoop(ts){
   if(body){
     body.style.transform = `translate(${bx-20}px,${by-20}px)`;
     let k,px,fl;
-    if(h>=6&&h<7){k='sunrise';px=32;fl='drop-shadow(0 0 8px rgba(255,140,40,.9))';}
-    else if(h>=7&&h<17){k='sun';px=(h>=11&&h<15)?38:34;fl=(h>=11&&h<15)?'drop-shadow(0 0 16px rgba(255,235,50,1))':'drop-shadow(0 0 10px rgba(255,210,60,.75))';}
-    else if(h>=17&&h<19){k='sunset';px=32;fl='drop-shadow(0 0 8px rgba(255,90,20,.85))';}
-    else{k='moon';px=30;fl='drop-shadow(0 0 10px rgba(200,220,255,.65))';}
+    if(h>=6&&h<7){k='sunrise';px=44;fl='drop-shadow(0 0 8px rgba(255,150,60,.6))';}
+    else if(h>=7&&h<17){k='sun';px=(h>=11&&h<15)?54:48;fl=(h>=11&&h<15)?'drop-shadow(0 0 14px rgba(255,235,120,.8))':'drop-shadow(0 0 10px rgba(255,215,90,.55))';}
+    else if(h>=17&&h<19){k='sunset';px=44;fl='drop-shadow(0 0 8px rgba(255,110,50,.6))';}
+    else{k='moon';px=56;fl='drop-shadow(0 0 8px rgba(200,220,255,.45))';}
     const sig=k+px;
     if(body.dataset.sig!==sig){body.dataset.sig=sig;body.innerHTML=_skyIc(k,px);body.style.filter=fl;}
   }
@@ -5322,27 +5362,21 @@ function _applySkyPhase(h){
   if(clouds) clouds.style.opacity=cloudAlpha;
 
   // Dekorasi per fase
-  const F=(k,px,pos,op,sec,delay)=>_skyEx(k,px,pos,op,`_float ${sec}s ease-in-out infinite${delay?' '+delay+'s':''}`);
+  const _ANI={sparkle:'_twinkle',star:'_twinkle',flower:'_sway',moon:'_moonrock'};
+  const F=(k,px,pos,op,sec,delay)=>_skyEx(k,px,pos,Math.min(1,op*1.8),`${_ANI[k]||'_glow'} ${sec}s ease-in-out infinite${delay?' '+delay+'s':''}`);
   const EXTRAS={
-    0:'',1:'',2:'',3:'',4:'',
-    5:F('sunrise',20,'left:10%;bottom:22%;',.35,5),
-    6:F('flower',20,'right:7%;bottom:18%;',.45,4),
-    7:F('flower',14,'left:6%;top:22%;',.6,2.5),
-    8:'',
-    9:'',10:'',
+    0:'',1:'',2:'',3:'',4:'',5:'',6:'',7:'',8:'',9:'',10:'',
     11:F('sparkle',12,'left:4%;top:20%;',.5,2),
     12:F('sparkle',12,'left:4%;top:20%;',.5,2)+F('sparkle',10,'right:6%;top:16%;',.45,1.5,.5),
-    13:'',14:'',
-    15:F('sunset',24,'right:5%;bottom:16%;',.28,4),
-    16:F('sunset',24,'right:5%;bottom:16%;',.28,4),
-    17:F('cityDusk',20,'right:5%;bottom:16%;',.25,4),
-    18:F('cityDusk',18,'right:8%;bottom:20%;',.35,5)+F('star',10,'left:10%;top:18%;',.4,3,.5),
+    13:'',14:'',15:'',16:'',17:'',
+    18:F('star',10,'left:10%;top:18%;',.4,3,.5),
     19:F('star',10,'left:10%;top:18%;',.4,3,.5),
-    20:F('moon',20,'right:10%;bottom:22%;',.2,6),
-    21:F('moon',20,'right:10%;bottom:22%;',.2,6)+F('sparkle',10,'left:16%;top:14%;',.4,4,1),
+    20:'',
+    21:F('sparkle',10,'left:16%;top:14%;',.4,4,1),
     22:F('sparkle',10,'left:16%;top:14%;',.4,4,1),
     23:'',
   };
+
   if(extras) extras.innerHTML=EXTRAS[h]||'';
 }
 
