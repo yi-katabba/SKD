@@ -85,6 +85,8 @@ const SHEET_ID_USERS = '188_7hGOieAJWeCX5z5xBNFwYhvjsssbkUZ8r0Xt_qbg';
 const SHEET_NAME_USERS = 'Users';
 const SHEET_NAME_SKOR = 'Skor';     // peringkat: 1 baris per (key, id) = skor TERBAIK peserta
 const SHEET_NAME_PROFIL = 'Profil'; // nama tampilan peserta di papan peringkat
+const SHEET_NAME_TO_KUNCI = 'TryOutKunci';     // status buka/kunci tiap Try Out (diatur admin)
+const SHEET_NAME_TO_PESERTA = 'TryOutPeserta'; // 1 baris per (Try Out, peserta): kapan mulai, kapan selesai, jawaban
 
 /* ============================================================
    ROUTER
@@ -101,7 +103,7 @@ function doPost(e) {
   // tabrakan pas update baris yang sama). Operasi baca (login) SENGAJA tidak
   // pakai lock -- biar login peserta lain tidak ikut ngantre gara-gara ada
   // yang lain sedang ganti akun.
-  const AKSI_PERLU_LOCK = ['gantiakun', 'kirimskor', 'setnama'];
+  const AKSI_PERLU_LOCK = ['gantiakun', 'kirimskor', 'setnama', 'tryoutkunci', 'tryoutmulai', 'tryoutselesai'];
 
   if (AKSI_PERLU_LOCK.includes(aksi)) {
     const lock = LockService.getScriptLock();
@@ -129,6 +131,10 @@ function routeAksi_(aksi, body) {
   if (aksi === 'ambilperingkat') return ambilPeringkat_(body);
   if (aksi === 'peringkatsaya') return peringkatSaya_(body);
   if (aksi === 'setnama') return setNama_(body);
+  if (aksi === 'tryoutstatus') return tryoutStatus_(body);
+  if (aksi === 'tryoutkunci') return tryoutKunci_(body);
+  if (aksi === 'tryoutmulai') return tryoutMulai_(body);
+  if (aksi === 'tryoutselesai') return tryoutSelesai_(body);
   return jsonOut_({ ok: false, error: 'Aksi tidak dikenal.' });
 }
 
@@ -386,6 +392,8 @@ function kirimSkor_(body) {
   const key = String(body.key || '').trim();
   if (!id || id.length > 40) return jsonOut_({ ok: false, error: 'ID tidak valid.' });
   if (!RANK_KEY_RE_.test(key)) return jsonOut_({ ok: false, error: 'Key tidak valid.' });
+  // Skor Try Out HANYA boleh masuk lewat aksi "tryoutselesai" (harus lewat tryoutmulai dulu, sekali saja).
+  if (key.indexOf('tryout:') === 0) return jsonOut_({ ok: false, error: 'Key tidak valid.' });
   if (!ikutPeringkat_(id)) return jsonOut_({ ok: true, dikecualikan: true });
 
   const max = angka_(body.max, 0, 100000, 0);
@@ -399,7 +407,12 @@ function kirimSkor_(body) {
     tiu: body.tiu === undefined || body.tiu === null ? null : angka_(body.tiu, 0, 100000, 0),
     tkp: body.tkp === undefined || body.tkp === null ? null : angka_(body.tkp, 0, 100000, 0)
   };
+  return jsonOut_(simpanSkorPeringkat_(baru));
+}
 
+// Simpan skor ke sheet "Skor" (hanya bila lebih baik dari skor tersimpan) dan hitung peringkatnya.
+function simpanSkorPeringkat_(baru) {
+  const key = baru.key, id = baru.id;
   const sh = getSkorSheet_();
   const data = sh.getDataRange().getValues();
   const daftar = [];      // semua peserta pada key ini
@@ -426,14 +439,198 @@ function kirimSkor_(body) {
   }
 
   const terbaik = daftar.filter(r => r.id === id)[0];
-  return jsonOut_({
+  return {
     ok: true,
     rank: hitungRank_(daftar, terbaik),
     total: daftar.length,
     skorTerbaik: terbaik.skor,
     rekorBaru: rekorBaru
-  });
+  };
 }
+
+/* ============================================================
+   TRY OUT
+   ------------------------------------------------------------
+   - Semua Try Out DEFAULT TERKUNCI. Hanya akun admin (ID_ADMIN_)
+     yang bisa membuka / mengunci (aksi "tryoutkunci").
+   - Tiap peserta hanya boleh mengerjakan SEKALI per Try Out:
+       tryoutmulai   -> mencatat waktu mulai (waktu server). Kalau peserta
+                        sudah pernah mulai tapi belum selesai (mis. browser
+                        tertutup), waktu mulai yang sama dikembalikan supaya
+                        bisa dilanjutkan selama 100 menit pertama.
+       tryoutselesai -> mencatat jawaban + skor, lalu skor masuk peringkat
+                        dengan key "tryout:N" (sheet "Skor", sama seperti paket).
+   - Setelah selesai peserta tidak bisa mulai lagi, tetapi jawabannya tetap
+     tersimpan di sheet "TryOutPeserta" sehingga evaluasi bisa dibuka lagi
+     dari perangkat mana pun.
+   Sheet "TryOutKunci"   : no | terbuka | updatedAt | oleh
+   Sheet "TryOutPeserta" : no | id | mulai | selesai | skor | max | twk | tiu | tkp | waktu | jawab
+   (Kedua sheet dibuat otomatis saat pertama dipakai.)
+============================================================ */
+const ID_ADMIN_ = ['p01', 'p02'];   // samakan dengan akun admin di daftar-pengguna.js
+const TO_DURASI_DETIK_ = 6000;      // 100 menit
+
+function adminTO_(id) { return ID_ADMIN_.indexOf(String(id).trim()) !== -1; }
+
+function getTOKunciSheet_() {
+  const ss = SpreadsheetApp.openById(SHEET_ID_USERS);
+  let sh = ss.getSheetByName(SHEET_NAME_TO_KUNCI);
+  if (!sh) { sh = ss.insertSheet(SHEET_NAME_TO_KUNCI); sh.appendRow(['no', 'terbuka', 'updatedAt', 'oleh']); }
+  return sh;
+}
+function getTOPesertaSheet_() {
+  const ss = SpreadsheetApp.openById(SHEET_ID_USERS);
+  let sh = ss.getSheetByName(SHEET_NAME_TO_PESERTA);
+  if (!sh) {
+    sh = ss.insertSheet(SHEET_NAME_TO_PESERTA);
+    sh.appendRow(['no', 'id', 'mulai', 'selesai', 'skor', 'max', 'twk', 'tiu', 'tkp', 'waktu', 'jawab']);
+  }
+  return sh;
+}
+function noTO_(v) {
+  const n = parseInt(v, 10);
+  return (isFinite(n) && n >= 1 && n <= 999) ? n : null;
+}
+function bacaKunciTO_() {
+  const data = getTOKunciSheet_().getDataRange().getValues();
+  const map = {};
+  for (let i = 1; i < data.length; i++) {
+    const no = noTO_(data[i][0]);
+    if (no) map[no] = (data[i][1] === true || String(data[i][1]).toLowerCase() === 'true');
+  }
+  return map;
+}
+// nomor baris (1-based) peserta pada Try Out tertentu; -1 kalau belum ada
+function cariBarisTO_(data, no, id) {
+  for (let i = 1; i < data.length; i++) {
+    if (Number(data[i][0]) === no && String(data[i][1]).trim() === id) return i + 1;
+  }
+  return -1;
+}
+function ringkasTO_(row, termasukJawaban) {
+  const selesai = String(row[3] || '');
+  const o = {
+    mulai: Number(row[2]) || 0,
+    selesai: !!selesai,
+    skor: Number(row[4]) || 0, max: Number(row[5]) || 0,
+    twk: Number(row[6]) || 0, tiu: Number(row[7]) || 0, tkp: Number(row[8]) || 0,
+    waktu: Number(row[9]) || 0
+  };
+  if (termasukJawaban && selesai) {
+    try { o.jawab = JSON.parse(String(row[10] || '[]')); } catch (e) { o.jawab = []; }
+  }
+  return o;
+}
+
+// Status semua Try Out: kunci (berlaku untuk semua) + progres peserta ini.
+function tryoutStatus_(body) {
+  const id = String(body.id || '').trim();
+  if (!id || id.length > 40) return jsonOut_({ ok: false, error: 'ID tidak valid.' });
+  const kunci = bacaKunciTO_();
+  const data = getTOPesertaSheet_().getDataRange().getValues();
+  const saya = {};
+  for (let i = 1; i < data.length; i++) {
+    if (String(data[i][1]).trim() !== id) continue;
+    saya[Number(data[i][0])] = ringkasTO_(data[i], true);
+  }
+  return jsonOut_({ ok: true, admin: adminTO_(id), kunci: kunci, saya: saya, now: Date.now() });
+}
+
+// Admin membuka / mengunci Try Out.
+function tryoutKunci_(body) {
+  const id = String(body.id || '').trim();
+  const no = noTO_(body.no);
+  if (!adminTO_(id)) return jsonOut_({ ok: false, error: 'HANYA_ADMIN' });
+  if (!no) return jsonOut_({ ok: false, error: 'Nomor Try Out tidak valid.' });
+  const buka = body.terbuka === true || String(body.terbuka).toLowerCase() === 'true';
+  const sh = getTOKunciSheet_();
+  const data = sh.getDataRange().getValues();
+  const now = new Date().toISOString();
+  let baris = -1;
+  for (let i = 1; i < data.length; i++) { if (Number(data[i][0]) === no) { baris = i + 1; break; } }
+  if (baris === -1) sh.appendRow([no, buka, now, id]);
+  else sh.getRange(baris, 2, 1, 3).setValues([[buka, now, id]]);
+  return jsonOut_({ ok: true, no: no, terbuka: buka });
+}
+
+// Peserta mulai mengerjakan. Hanya sekali per Try Out.
+function tryoutMulai_(body) {
+  const id = String(body.id || '').trim();
+  const no = noTO_(body.no);
+  if (!id || id.length > 40) return jsonOut_({ ok: false, error: 'ID tidak valid.' });
+  if (!no) return jsonOut_({ ok: false, error: 'Nomor Try Out tidak valid.' });
+
+  const sh = getTOPesertaSheet_();
+  const data = sh.getDataRange().getValues();
+  const baris = cariBarisTO_(data, no, id);
+  const now = Date.now();
+  if (baris !== -1) {
+    const r = ringkasTO_(data[baris - 1], false);
+    if (r.selesai) return jsonOut_({ ok: false, error: 'SUDAH_SELESAI' });
+    // sudah mulai tapi belum selesai -> lanjutkan dengan waktu mulai yang sama
+    return jsonOut_({ ok: true, mulai: r.mulai, now: now, lanjut: true });
+  }
+  if (!bacaKunciTO_()[no]) return jsonOut_({ ok: false, error: 'TERKUNCI' });
+  sh.appendRow([no, id, now, '', '', '', '', '', '', '', '']);
+  return jsonOut_({ ok: true, mulai: now, now: now, lanjut: false });
+}
+
+// Peserta selesai: simpan jawaban + skor, lalu masukkan ke peringkat (key "tryout:N").
+function tryoutSelesai_(body) {
+  const id = String(body.id || '').trim();
+  const no = noTO_(body.no);
+  if (!id || id.length > 40) return jsonOut_({ ok: false, error: 'ID tidak valid.' });
+  if (!no) return jsonOut_({ ok: false, error: 'Nomor Try Out tidak valid.' });
+
+  const sh = getTOPesertaSheet_();
+  const data = sh.getDataRange().getValues();
+  const baris = cariBarisTO_(data, no, id);
+  if (baris === -1) return jsonOut_({ ok: false, error: 'BELUM_MULAI' });
+  const lama = ringkasTO_(data[baris - 1], false);
+  const key = 'tryout:' + no;
+
+  if (lama.selesai) {
+    // Sudah pernah tersimpan (mis. kirim ulang karena koneksi putus): kembalikan hasil yang ada.
+    return jsonOut_(Object.assign({ ok: true, sudah: true, dikecualikan: !ikutPeringkat_(id) }, infoRankTO_(key, id)));
+  }
+
+  const max = angka_(body.max, 0, 100000, 0);
+  const twk = angka_(body.twk, 0, 100000, 0), tiu = angka_(body.tiu, 0, 100000, 0), tkp = angka_(body.tkp, 0, 100000, 0);
+  const skor = angka_(body.skor, 0, max || 100000, 0);
+  // waktu pengerjaan dihitung di server (bukan dari klien), maksimal sama dengan durasi ujian
+  const waktu = Math.round(Math.min(TO_DURASI_DETIK_, Math.max(0, (Date.now() - lama.mulai) / 1000)));
+  let jawab = [];
+  if (Array.isArray(body.jawab)) {
+    jawab = body.jawab.slice(0, 400).map(function (v) {
+      return (v === null || v === undefined || v === '') ? null : angka_(v, 0, 20, 0);
+    });
+  }
+
+  sh.getRange(baris, 4, 1, 8).setValues([[new Date().toISOString(), skor, max, twk, tiu, tkp, waktu, JSON.stringify(jawab)]]);
+
+  let hasil = { ok: true, dikecualikan: !ikutPeringkat_(id), waktu: waktu };
+  if (ikutPeringkat_(id)) {
+    hasil = Object.assign(hasil, simpanSkorPeringkat_({ key: key, id: id, skor: skor, max: max, waktu: waktu, tb: 0, twk: twk, tiu: tiu, tkp: tkp }));
+  }
+  return jsonOut_(hasil);
+}
+
+function infoRankTO_(key, id) {
+  if (!ikutPeringkat_(id)) return {};
+  const data = getSkorSheet_().getDataRange().getValues();
+  const daftar = [];
+  let me = null;
+  for (let i = 1; i < data.length; i++) {
+    if (String(data[i][0]) !== key) continue;
+    const r = barisSkor_(data[i]);
+    if (!ikutPeringkat_(r.id)) continue;
+    daftar.push(r);
+    if (r.id === id) me = r;
+  }
+  if (!me) return {};
+  return { rank: hitungRank_(daftar, me), total: daftar.length, skorTerbaik: me.skor, rekorBaru: false };
+}
+
 
 function ambilPeringkat_(body) {
   const id = String(body.id || '').trim();

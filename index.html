@@ -2085,10 +2085,10 @@ html.dark #quizCepatPage .qc-cat-card,html.dark #quizCepatSubPage .qcs-row,html.
 /* =====================================================================
    SIMULASI CAT, MATERI, PETUNJUK, TENTANG — selaras dengan Pilih Latihan SKD.
    ===================================================================== */
-#simulasiPage,#petunjukPage,#tentangPage,#materiPage,#materiContentPage{
+#tryoutPage,#petunjukPage,#tentangPage,#materiPage,#materiContentPage{
   --ac:#1565C0;--ac-l:#42A5F5;--ac-bg:#E3F2FD;
 }
-#simulasiPage{--ac:#7B1FA2;--ac-l:#BA68C8;--ac-bg:#F3E5F5;}
+#tryoutPage{--ac:#7B1FA2;--ac-l:#BA68C8;--ac-bg:#F3E5F5;}
 #petunjukPage{--ac:#C62828;--ac-l:#EF5350;--ac-bg:#FFEBEE;}
 #tentangPage{--ac:#00838F;--ac-l:#26C6DA;--ac-bg:#E0F7FA;}
 #materiPage,#materiContentPage{--ac:#00796B;--ac-l:#4DB6AC;--ac-bg:#E0F2F1;}
@@ -2179,7 +2179,7 @@ html.dark #quizCepatPage .qc-cat-card,html.dark #quizCepatSubPage .qcs-row,html.
 .ix-copy{text-align:center;font-size:11.5px;font-weight:700;color:#94A3B8;margin:4px 0 8px;}
 
 /* Simulasi */
-#simulasiPage .btn-mulai-simulasi{
+#tryoutPage .btn-mulai-simulasi{
   padding:16px;border-radius:18px;font-size:16px;font-weight:800;letter-spacing:.2px;
   background:linear-gradient(135deg,var(--ac),var(--ac-l));
   box-shadow:0 14px 22px -10px rgba(0,0,0,.4);
@@ -2221,141 +2221,6 @@ html.dark #quizCepatPage .qc-cat-card,html.dark #quizCepatSubPage .qcs-row,html.
   font-size:12px;font-weight:600;color:#64748b;line-height:1.4;
 }
 #materiPage .mcc-foot .qci-go{font-size:12.5px;font-weight:800;color:var(--ac);white-space:nowrap;}
-
-/* ---- Simulasi & Materi: gaya tile menu utama (mobile) ---- */
-@media (max-width:899px){
-#simulasiPage{--ac:#7B3FE4;--ac-l:#A06BFF;--ac-bg:#F1EAFF;--bar1:#A06BFF;--bar2:#7B3FE4;}
-#simulasiPage .ix-card{position:relative;overflow:hidden;isolation:isolate;border-radius:18px;
-  border:1px solid color-mix(in srgb,var(--bar1) 38%,#fff);
-  background:linear-gradient(180deg,color-mix(in srgb,var(--bar1) 9%,#fff),color-mix(in srgb,var(--bar1) 3%,#fff));
-  box-shadow:0 6px 14px -8px color-mix(in srgb,var(--bar2) 45%,transparent),0 1px 2px rgba(30,41,80,.05);}
-#simulasiPage .ix-card::before,#materiPage .materi-cat-card::before{content:"";position:absolute;left:-42%;top:-90%;width:125%;height:150%;border-radius:50%;z-index:0;pointer-events:none;
-  background:linear-gradient(150deg,color-mix(in srgb,var(--bar1) 70%,#fff) 0%,color-mix(in srgb,var(--bar1) 22%,#fff) 72%,transparent 100%);}
-#simulasiPage .ix-card::after,#materiPage .materi-cat-card::after{content:"";position:absolute;left:-20%;top:-75%;width:130%;height:130%;border-radius:50%;z-index:0;pointer-events:none;
-  background:linear-gradient(150deg,rgba(255,255,255,.55),rgba(255,255,255,0) 65%);}
-#simulasiPage .ix-card>*,#materiPage .materi-cat-card>*{position:relative;z-index:1;}
-#simulasiPage .ix-list::before,#simulasiPage .ix-list::after{display:none;}
-#simulasiPage .ix-head{background:none;}
-#simulasiPage .ix-tile{width:52px;height:52px;border-radius:16px;background:linear-gradient(145deg,var(--bar1),var(--bar2));
-  box-shadow:0 10px 16px -8px color-mix(in srgb,var(--bar2) 80%,transparent),inset 0 1px 0 rgba(255,255,255,.4);}
-#simulasiPage .ix-pill{background:rgba(255,255,255,.8);}
-/* kartu utama simulasi: gaya kartu progres (pekat) */
-#simulasiPage .sim-hero{
-  background:radial-gradient(120% 90% at 0% 0%,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 55%),linear-gradient(135deg,#6D3BE0 0%,#8B5CF6 48%,#A78BFA 100%);
-  border:1px solid rgba(255,255,255,.6);
-  box-shadow:0 18px 32px -16px rgba(91,52,200,.75),0 2px 6px rgba(70,40,160,.15),inset 0 1px 0 rgba(255,255,255,.55);
-}
-#simulasiPage .sim-hero::before{display:none;}
-#simulasiPage .sim-hero::after{left:auto;top:-40px;right:-30px;width:150px;height:150px;border-radius:50%;background:none;border:2px solid rgba(255,255,255,.25);box-shadow:0 0 0 22px rgba(255,255,255,.07);}
-#simulasiPage .sim-hero .ix-tile{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 14px -8px rgba(40,20,120,.5);}
-#simulasiPage .sim-hero .ix-title b{color:#fff;text-shadow:0 2px 6px rgba(40,20,120,.3);}
-#simulasiPage .sim-hero .ix-title small{color:rgba(255,255,255,.88);}
-#simulasiPage .sim-hero .ix-pill{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.55);color:#fff;}
-#simulasiPage .sim-hero .ix-stat{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);}
-#simulasiPage .sim-hero .ix-stat b{color:#fff;text-shadow:0 2px 6px rgba(40,20,120,.3);}
-#simulasiPage .sim-hero .ix-stat span{color:rgba(255,255,255,.9);}
-#simulasiPage .sim-hero .ix-badges .qci-badge{background:rgba(255,255,255,.9);}
-#simulasiPage .ix-section,#materiPage .ix-section{display:flex;align-items:center;gap:8px;font-size:16px;}
-#simulasiPage .ix-section::before,#materiPage .ix-section::before{content:"";width:4px;height:18px;border-radius:4px;background:linear-gradient(180deg,#FB7185,#E11D48);flex-shrink:0;}
-#simulasiPage .ix-li{border-top:1px dashed color-mix(in srgb,var(--bar1) 40%,#fff);}
-#simulasiPage .ix-li:first-child{border-top:none;}
-#simulasiPage .ix-dot{width:32px;height:32px;border-radius:11px;font-size:15px;
-  background:rgba(255,255,255,.85);border:1px solid color-mix(in srgb,var(--bar1) 40%,#fff);box-shadow:0 6px 10px -7px color-mix(in srgb,var(--bar2) 60%,transparent);}
-#simulasiPage .btn-mulai-simulasi{background:linear-gradient(145deg,#A06BFF,#6D3BE0);border:1px solid rgba(255,255,255,.35);
-  box-shadow:0 14px 22px -10px rgba(91,52,200,.8),inset 0 1px 0 rgba(255,255,255,.4);}
-
-/* Materi: kartu kategori */
-#materiPage .materi-cat-card{--ac:#7B3FE4;--ac-l:#A06BFF;--ac-bg:#F1EAFF;--bar1:#A06BFF;--bar2:#7B3FE4;margin-bottom:12px;}
-#materiPage .materi-cat-card.twk,#materiPage .materi-cat-card.tiu,#materiPage .materi-cat-card.tkp{background:none;}
-#materiPage .materi-cat-card.twk{--ac:#7B3FE4;--ac-l:#A06BFF;--ac-bg:#F1EAFF;--bar1:#A06BFF;--bar2:#7B3FE4;}
-#materiPage .materi-cat-card.tiu{--ac:#F2701B;--ac-l:#FFA24A;--ac-bg:#FFEFE0;--bar1:#FFA24A;--bar2:#F2701B;}
-#materiPage .materi-cat-card.tkp{--ac:#16A877;--ac-l:#4ADE9C;--ac-bg:#E3F8EF;--bar1:#4ADE9C;--bar2:#16A877;}
-#materiPage .materi-cat-card{position:relative;overflow:hidden;isolation:isolate;border-radius:18px;
-  border:1px solid color-mix(in srgb,var(--bar1) 38%,#fff);
-  background:linear-gradient(180deg,color-mix(in srgb,var(--bar1) 9%,#fff),color-mix(in srgb,var(--bar1) 3%,#fff));
-  box-shadow:0 6px 14px -8px color-mix(in srgb,var(--bar2) 45%,transparent),0 1px 2px rgba(30,41,80,.05);}
-#materiPage .materi-cat-card.twk,#materiPage .materi-cat-card.tiu,#materiPage .materi-cat-card.tkp{background:linear-gradient(180deg,color-mix(in srgb,var(--bar1) 9%,#fff),color-mix(in srgb,var(--bar1) 3%,#fff));}
-#materiPage .mcc-head{background:none;}
-#materiPage .mc-icon{width:52px;height:52px;border-radius:16px;background:linear-gradient(145deg,var(--bar1),var(--bar2));
-  box-shadow:0 10px 16px -8px color-mix(in srgb,var(--bar2) 80%,transparent),inset 0 1px 0 rgba(255,255,255,.4);}
-#materiPage .mcc-pill{background:rgba(255,255,255,.8);}
-#materiPage .mcc-foot{border-top:1px dashed color-mix(in srgb,var(--bar1) 45%,#fff);background:transparent;}
-#materiPage .mcc-foot .qci-go{color:var(--bar2);}
-html.dark #simulasiPage .ix-card:not(.sim-hero),html.dark #materiPage .materi-cat-card{background:#1E2338 !important;border-color:rgba(255,255,255,.06);}
-}
-
-/* ---- Statistik, Petunjuk, Tentang: gaya tile menu utama (mobile) ---- */
-@media (max-width:899px){
-#statistikPage{--bar1:#4C8DFF;--bar2:#2563EB;}
-#statsBars{--bar1:#4C8DFF;--bar2:#2563EB;--ac:#2563EB;}
-#statsPaketKat{--bar1:#7C83F5;--bar2:#4F46E5;--ac:#4F46E5;}
-#statsWeak{--bar1:#FB7185;--bar2:#E11D48;--ac:#E11D48;}
-#statsTrend{--bar1:#38BDF8;--bar2:#0EA5C8;--ac:#0EA5C8;}
-#statsHistory{--bar1:#4ADE9C;--bar2:#16A877;--ac:#16A877;}
-#statsQCHistory{--bar1:#FFA24A;--bar2:#F2701B;--ac:#F2701B;}
-#statistikPage .stats-mini:nth-child(1){--bar1:#4C8DFF;--bar2:#2563EB;--ac:#2563EB;--ac-l:#4C8DFF;}
-#statistikPage .stats-mini:nth-child(2){--bar1:#FFC83D;--bar2:#F59E0B;--ac:#F59E0B;--ac-l:#FFC83D;}
-#statistikPage .stats-mini:nth-child(3){--bar1:#4ADE9C;--bar2:#16A877;--ac:#16A877;--ac-l:#4ADE9C;}
-#statsBars,#statsPaketKat,#statsWeak,#statsTrend,#statsHistory,#statsQCHistory,#statistikPage .stats-mini{position:relative;overflow:hidden;isolation:isolate;border-radius:18px;
-  border:1px solid color-mix(in srgb,var(--bar1) 38%,#fff);
-  background:linear-gradient(180deg,color-mix(in srgb,var(--bar1) 9%,#fff),color-mix(in srgb,var(--bar1) 3%,#fff));
-  box-shadow:0 6px 14px -8px color-mix(in srgb,var(--bar2) 45%,transparent),0 1px 2px rgba(30,41,80,.05);}
-#statsBars::before,#statsPaketKat::before,#statsWeak::before,#statsTrend::before,#statsHistory::before,#statsQCHistory::before{content:"";position:absolute;left:-42%;top:-100px;width:125%;height:160px;border-radius:50%;z-index:0;pointer-events:none;
-  background:linear-gradient(150deg,color-mix(in srgb,var(--bar1) 70%,#fff) 0%,color-mix(in srgb,var(--bar1) 22%,#fff) 72%,transparent 100%);}
-#statsBars::after,#statsPaketKat::after,#statsWeak::after,#statsTrend::after,#statsHistory::after,#statsQCHistory::after{content:"";position:absolute;left:-20%;top:-100px;width:130%;height:160px;border-radius:50%;z-index:0;pointer-events:none;
-  background:linear-gradient(150deg,rgba(255,255,255,.55),rgba(255,255,255,0) 65%);}
-#statsBars>*,#statsPaketKat>*,#statsWeak>*,#statsTrend>*,#statsHistory>*,#statsQCHistory>*{position:relative;z-index:1;}
-#statistikPage .stats-mini::before{content:"";position:absolute;left:-42%;top:-70%;width:125%;height:120%;border-radius:50%;z-index:0;pointer-events:none;
-  background:linear-gradient(150deg,color-mix(in srgb,var(--bar1) 70%,#fff) 0%,color-mix(in srgb,var(--bar1) 22%,#fff) 72%,transparent 100%);}
-#statistikPage .stats-mini::after{content:"";position:absolute;left:-20%;top:-70%;width:130%;height:120%;border-radius:50%;z-index:0;pointer-events:none;
-  background:linear-gradient(150deg,rgba(255,255,255,.55),rgba(255,255,255,0) 65%);}
-#statistikPage .stats-mini>*{position:relative;z-index:1;}
-#statsPaketKat{padding:0 14px 14px;margin-top:14px !important;}
-#statistikPage .stats-title{background:none;position:relative;}
-#statistikPage .stats-title::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--bar1) 55%,#fff),transparent);}
-#statistikPage .stats-mini .mi-icon{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,var(--bar1),var(--bar2));box-shadow:0 10px 16px -8px color-mix(in srgb,var(--bar2) 80%,transparent),inset 0 1px 0 rgba(255,255,255,.4);}
-#statistikPage .pk-card,#statistikPage .trend-wrap,#statistikPage .att-row{background:rgba(255,255,255,.78);border:1px solid color-mix(in srgb,var(--bar1) 30%,#fff);box-shadow:0 4px 10px -8px color-mix(in srgb,var(--bar2) 50%,transparent);}
-#statistikPage .weak-card{background:rgba(255,255,255,.82);}
-#statistikPage .stats-table th{background:color-mix(in srgb,var(--bar1) 16%,#fff);color:var(--bar2);}
-#statistikPage .stats-table{background:rgba(255,255,255,.7);}
-#statsBars .stats-bar{background:color-mix(in srgb,var(--bar1) 14%,#fff);}
-#petunjukPage .ix-card{--ac:#0EA5C8;--ac-l:#38BDF8;--ac-bg:#E0F5FC;--bar1:#38BDF8;--bar2:#0EA5C8;margin-bottom:12px;}
-#petunjukPage .ix-card.ix-tips{--ac:#F59E0B;--ac-l:#FFC83D;--ac-bg:#FFF4D6;--bar1:#FFC83D;--bar2:#F59E0B;}
-#petunjukPage .ix-card,#tentangPage .ix-card:not(.upd-card),#tentangPage .apk-card{position:relative;overflow:hidden;isolation:isolate;border-radius:18px;
-  border:1px solid color-mix(in srgb,var(--bar1) 38%,#fff);
-  background:linear-gradient(180deg,color-mix(in srgb,var(--bar1) 9%,#fff),color-mix(in srgb,var(--bar1) 3%,#fff));
-  box-shadow:0 6px 14px -8px color-mix(in srgb,var(--bar2) 45%,transparent),0 1px 2px rgba(30,41,80,.05);}
-#petunjukPage .ix-card::before,#tentangPage .ix-card:not(.upd-card)::before{content:"";position:absolute;left:-42%;top:-100px;width:125%;height:160px;border-radius:50%;z-index:0;pointer-events:none;
-  background:linear-gradient(150deg,color-mix(in srgb,var(--bar1) 70%,#fff) 0%,color-mix(in srgb,var(--bar1) 22%,#fff) 72%,transparent 100%);}
-#petunjukPage .ix-card::after,#tentangPage .ix-card:not(.upd-card)::after{content:"";position:absolute;left:-20%;top:-100px;width:130%;height:160px;border-radius:50%;z-index:0;pointer-events:none;
-  background:linear-gradient(150deg,rgba(255,255,255,.55),rgba(255,255,255,0) 65%);}
-#petunjukPage .ix-card>*,#tentangPage .ix-card:not(.upd-card)>*{position:relative;z-index:1;}
-#petunjukPage .ix-head,#tentangPage .ix-head{background:none;}
-#petunjukPage .ix-tile,#tentangPage .ix-tile{width:52px;height:52px;border-radius:16px;background:linear-gradient(145deg,var(--bar1),var(--bar2));box-shadow:0 10px 16px -8px color-mix(in srgb,var(--bar2) 80%,transparent),inset 0 1px 0 rgba(255,255,255,.4);}
-#petunjukPage .ix-tile.tip{background:linear-gradient(145deg,var(--bar1),var(--bar2));}
-#petunjukPage .ix-pill,#tentangPage .ix-pill{background:rgba(255,255,255,.8);}
-#petunjukPage .ix-step,#petunjukPage .ix-li,#tentangPage .ix-li{border-top:1px dashed color-mix(in srgb,var(--bar1) 40%,#fff);}
-#petunjukPage .ix-step:first-child,#petunjukPage .ix-li:first-child,#tentangPage .ix-li:first-child{border-top:none;}
-#petunjukPage .ix-step i{width:28px;height:28px;min-width:28px;background:linear-gradient(145deg,var(--bar1),var(--bar2));box-shadow:0 6px 10px -6px color-mix(in srgb,var(--bar2) 80%,transparent),inset 0 1px 0 rgba(255,255,255,.4);}
-#petunjukPage .ix-dot,#tentangPage .ix-dot{width:30px;height:30px;border-radius:10px;background:rgba(255,255,255,.85);border:1px solid color-mix(in srgb,var(--bar1) 40%,#fff);color:var(--bar2);box-shadow:0 6px 10px -7px color-mix(in srgb,var(--bar2) 60%,transparent);}
-#petunjukPage .ix-section,#tentangPage .ix-section{display:flex;align-items:center;gap:8px;}
-#tentangPage .ix-section::before{content:"";width:4px;height:18px;border-radius:4px;background:linear-gradient(180deg,#FB7185,#E11D48);flex-shrink:0;}
-#tentangPage .ix-card{--ac:#52627F;--ac-l:#8EA0BE;--ac-bg:#ECEFF6;--bar1:#8EA0BE;--bar2:#52627F;margin-bottom:12px;}
-#tentangPage .ix-card:first-child{
-  background:radial-gradient(120% 90% at 0% 0%,rgba(255,255,255,.2) 0%,rgba(255,255,255,0) 55%),linear-gradient(135deg,#34457A 0%,#52669F 50%,#8499C6 100%);
-  border:1px solid rgba(255,255,255,.55);
-  box-shadow:0 18px 32px -16px rgba(40,55,110,.75),0 2px 6px rgba(40,55,110,.15),inset 0 1px 0 rgba(255,255,255,.5);}
-#tentangPage .ix-card:first-child::before{display:none;}
-#tentangPage .ix-card:first-child::after{left:auto;top:-40px;right:-30px;width:150px;height:150px;border-radius:50%;background:none;border:2px solid rgba(255,255,255,.25);box-shadow:0 0 0 22px rgba(255,255,255,.07);}
-#tentangPage .ix-card:first-child .ix-tile{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 14px -8px rgba(20,30,80,.5);}
-#tentangPage .ix-card:first-child .ix-title b{color:#fff;text-shadow:0 2px 6px rgba(20,30,80,.3);}
-#tentangPage .ix-card:first-child .ix-title small{color:rgba(255,255,255,.88);}
-#tentangPage .ix-card:first-child .ix-pill{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.55);color:#fff;}
-#tentangPage .ix-card:first-child .ix-text{color:rgba(255,255,255,.94);}
-#tentangPage .ix-stat{background:rgba(255,255,255,.78);}
-#tentangPage .ix-stats.three + *{border-top-color:color-mix(in srgb,var(--bar1) 40%,#fff);}
-html.dark #petunjukPage .ix-card,html.dark #tentangPage .ix-card:not(:first-child),html.dark #statsBars,html.dark #statsPaketKat,html.dark #statsWeak,html.dark #statsTrend,html.dark #statsHistory,html.dark #statsQCHistory,html.dark #statistikPage .stats-mini{background:#1E2338 !important;border-color:rgba(255,255,255,.06);}
-}
 
 /* Materi: isi bacaan */
 #materiContentPage .materi-full{
@@ -3584,33 +3449,33 @@ html.dark #peringkatPage .rk-card,html.dark #peringkatPage .rk-row,html.dark #pe
    Latihan Cepat, Simulasi CAT, Statistik, Pencapaian, Petunjuk, Tentang, Profil
    ===================================================================== */
 @media (min-width:900px) and (hover:hover) and (pointer:fine){
-  :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage,#peringkatPage){max-width:none !important;}
-  :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage,#peringkatPage) > div{
+  :is(#quizCepatPage,#tryoutPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage,#peringkatPage){max-width:none !important;}
+  :is(#quizCepatPage,#tryoutPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage,#peringkatPage) > div{
     position:relative;overflow:hidden;min-height:calc(100vh - var(--top-h)) !important;padding-bottom:80px !important;
     background:linear-gradient(180deg,#EEF2FD 0%,#E7ECFB 100%) !important;
   }
-  :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage,#peringkatPage) > div::after{
+  :is(#quizCepatPage,#tryoutPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage,#peringkatPage) > div::after{
     content:'';position:absolute;left:0;right:0;bottom:0;height:240px;pointer-events:none;z-index:0;
     background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 260' preserveAspectRatio='none'%3E%0A%3Cpath d='M0 150C150 90 300 120 450 170S780 250 1200 120V260H0Z' fill='white' fill-opacity='.45'/%3E%0A%3Cpath d='M0 200C200 150 380 210 620 225S1000 170 1200 205V260H0Z' fill='white' fill-opacity='.55'/%3E%0A%3C/svg%3E") center bottom/100% 100% no-repeat;
   }
   /* header lama -> kartu breadcrumb */
-  :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage,#peringkatPage) > div > div[style*="position:fixed"]{
+  :is(#quizCepatPage,#tryoutPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage,#peringkatPage) > div > div[style*="position:fixed"]{
     position:relative !important;top:auto !important;left:auto !important;transform:none !important;
     width:calc(100% - 72px) !important;max-width:none !important;margin:22px auto 18px !important;box-sizing:border-box;
     height:50px;padding:0 14px !important;border:1px solid #E6EBF8 !important;border-radius:18px;background:#fff !important;
     box-shadow:0 12px 26px -18px rgba(76,29,149,.45) !important;z-index:1;
   }
-  :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage,#peringkatPage) > div > div[style*="position:fixed"] h2{font-size:16px !important;}
-  :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage,#peringkatPage) > div > div[style*="height:54px"]{display:none !important;}
+  :is(#quizCepatPage,#tryoutPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage,#peringkatPage) > div > div[style*="position:fixed"] h2{font-size:16px !important;}
+  :is(#quizCepatPage,#tryoutPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage,#peringkatPage) > div > div[style*="height:54px"]{display:none !important;}
   /* area isi */
-  :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage,#peringkatPage) > div > div:not([style*="position:fixed"]):not([style*="height:54px"]):not(.mw-banner){
+  :is(#quizCepatPage,#tryoutPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage,#peringkatPage) > div > div:not([style*="position:fixed"]):not([style*="height:54px"]):not(.mw-banner){
     position:relative;z-index:1;box-sizing:border-box;max-width:none;margin-left:auto !important;margin-right:auto !important;
     padding-left:36px !important;padding-right:36px !important;
   }
   /* banner judul halaman */
   .pg-banner{width:calc(100% - 72px);max-width:none;margin:0 auto 22px;box-sizing:border-box;height:118px;z-index:1;}
   .pg-banner[data-pg="quizCepatPage"]{--b1:#E65100;--b2:#FB923C;}
-  .pg-banner[data-pg="simulasiPage"]{--b1:#6A1B9A;--b2:#B05CD0;}
+  .pg-banner[data-pg="tryoutPage"]{--b1:#6A1B9A;--b2:#B05CD0;}
   .pg-banner[data-pg="statistikPage"]{--b1:#1565C0;--b2:#42A5F5;}
   .pg-banner[data-pg="pencapaianPage"]{--b1:#D97706;--b2:#FBBF24;}
   .pg-banner[data-pg="petunjukPage"]{--b1:#C62828;--b2:#F2706C;}
@@ -3621,9 +3486,9 @@ html.dark #peringkatPage .rk-card,html.dark #peringkatPage .rk-row,html.dark #pe
   .pg-banner .mw-btxt small{font-size:14px;}
 
   /* kartu: sedikit lebih lega di layar besar */
-  :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage,#peringkatPage) .ix-card{border-radius:22px;box-shadow:0 20px 36px -26px rgba(21,101,192,.6);}
-  :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage,#peringkatPage) .ix-li{font-size:15px;}
-  :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage,#peringkatPage) .ix-section{font-size:18px;}
+  :is(#quizCepatPage,#tryoutPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage,#peringkatPage) .ix-card{border-radius:22px;box-shadow:0 20px 36px -26px rgba(21,101,192,.6);}
+  :is(#quizCepatPage,#tryoutPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage,#peringkatPage) .ix-li{font-size:15px;}
+  :is(#quizCepatPage,#tryoutPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage,#peringkatPage) .ix-section{font-size:18px;}
 
   /* Latihan Cepat: 3 kartu sejajar */
   #quizCepatPage .qc-intro{margin-bottom:14px;}
@@ -3631,11 +3496,11 @@ html.dark #peringkatPage .rk-card,html.dark #peringkatPage .rk-row,html.dark #pe
   #quizCepatGrid,#quizCepatSubGrid{grid-template-columns:repeat(3,1fr) !important;gap:0 20px !important;align-items:start;}
 
   /* Simulasi CAT: dua kolom */
-  #simulasiPage .sim-wrap{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;align-items:start;}
-  #simulasiPage .sim-hero{grid-column:1;grid-row:1 / span 2;}
-  #simulasiPage .sim-wrap > .ix-section{grid-column:2;grid-row:1;padding-top:0;}
-  #simulasiPage .sim-wrap > .ix-list{grid-column:2;grid-row:2;}
-  #simulasiPage .btn-mulai-simulasi{grid-column:1 / -1;grid-row:3;max-width:560px;justify-self:center;width:100%;margin-top:8px;}
+  #tryoutPage .sim-wrap{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;align-items:start;}
+  #tryoutPage .sim-hero{grid-column:1;grid-row:1 / span 2;}
+  #tryoutPage .sim-wrap > .ix-section{grid-column:2;grid-row:1;padding-top:0;}
+  #tryoutPage .sim-wrap > .ix-list{grid-column:2;grid-row:2;}
+  #tryoutPage .btn-mulai-simulasi{grid-column:1 / -1;grid-row:3;max-width:560px;justify-self:center;width:100%;margin-top:8px;}
 
   /* Statistik / Petunjuk / Tentang: dua kolom mengalir */
   #statistikPage > div > div[style*="padding:16px"],#petunjukPage > div > div[style*="padding:16px"],#tentangPage > div > div[style*="padding:16px"]{
@@ -3668,7 +3533,7 @@ html.dark #peringkatPage .rk-card,html.dark #peringkatPage .rk-row,html.dark #pe
   #akunPage .pf-tile{padding:18px 8px 16px;}
   #akunPage .pf-card,#akunPage .apk-card{margin-bottom:16px;}
   /* tombol kembali tidak diperlukan di tampilan PC (navigasi sudah ada di bar atas) */
-  :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage,#peringkatPage) > div > div[style*="position:fixed"] .btn-back{display:none !important;}
+  :is(#quizCepatPage,#tryoutPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage,#peringkatPage) > div > div[style*="position:fixed"] .btn-back{display:none !important;}
 }
 
 /* =====================================================================
@@ -3780,7 +3645,7 @@ html.dark #peringkatPage .rk-card,html.dark #peringkatPage .rk-row,html.dark #pe
 /* Banner menu: tanpa bendera; ilustrasi pojok kanan disesuaikan tema tiap menu */
 @media (min-width:900px) and (hover:hover) and (pointer:fine){
   .pg-banner[data-pg="quizCepatPage"]::after{background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 160' preserveAspectRatio='xMaxYMax meet'%3E%3Cg transform='translate%28176 46%29 scale%281%29'%3E%3Crect x='0' y='0' width='60' height='9' rx='3' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Crect x='0' y='81' width='60' height='9' rx='3' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Cpath d='M7 9h46c0 26-14 30-18 36 4 6 18 10 18 36H7c0-26 14-30 18-36C21 39 7 35 7 9z' fill='rgba%28255%2C255%2C255%2C0.17%29' stroke='rgba%28255%2C255%2C255%2C0.30%29' stroke-width='4'/%3E%3Cpath d='M20 70h20l4 11H16z' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3C/g%3E%3Cg transform='translate%28262 22%29 scale%281.12%29'%3E%3Ccircle cx='55' cy='68' r='50' fill='rgba%28255%2C255%2C255%2C0.17%29' stroke='rgba%28255%2C255%2C255%2C0.30%29' stroke-width='8'/%3E%3Crect x='43' y='0' width='24' height='12' rx='4' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Crect x='51' y='11' width='8' height='10' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Cpath d='M55 68V38M55 68l20 12' stroke='rgba%28255%2C255%2C255%2C0.30%29' stroke-width='7' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='55' cy='68' r='6' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3C/g%3E%3Cg transform='translate%28396 40%29 scale%281%29'%3E%3Cpath d='M28 0L0 48h19L10 88 46 34H26l14-34z' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3C/g%3E%3Cg transform='translate%28450 66%29 scale%280.72%29'%3E%3Cpath d='M28 0L0 48h19L10 88 46 34H26l14-34z' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3C/g%3E%3Cg transform='translate%28490 26%29 scale%280.55%29'%3E%3Ccircle cx='55' cy='68' r='50' fill='rgba%28255%2C255%2C255%2C0.17%29' stroke='rgba%28255%2C255%2C255%2C0.30%29' stroke-width='8'/%3E%3Crect x='43' y='0' width='24' height='12' rx='4' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Crect x='51' y='11' width='8' height='10' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Cpath d='M55 68V38M55 68l20 12' stroke='rgba%28255%2C255%2C255%2C0.30%29' stroke-width='7' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='55' cy='68' r='6' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3C/g%3E%3Cpath d='M540 111Q540 120 549 120Q540 120 540 129Q540 120 531 120Q540 120 540 111Z' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3Cpath d='M236 20Q236 28 244 28Q236 28 236 36Q236 28 228 28Q236 28 236 20Z' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3C/svg%3E") right bottom/auto 100% no-repeat;}
-  .pg-banner[data-pg="simulasiPage"]::after{background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 160' preserveAspectRatio='xMaxYMax meet'%3E%3Cg transform='translate%28172 40%29 scale%281%29'%3E%3Crect x='0' y='0' width='78' height='102' rx='9' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3Cg fill='rgba%28255%2C255%2C255%2C0.30%29'%3E%3Crect x='12' y='16' width='54' height='7' rx='3.5'/%3E%3Crect x='12' y='34' width='40' height='7' rx='3.5'/%3E%3Crect x='12' y='52' width='54' height='7' rx='3.5'/%3E%3C/g%3E%3Cg fill='none' stroke='rgba%28255%2C255%2C255%2C0.30%29' stroke-width='3'%3E%3Ccircle cx='20' cy='78' r='6'/%3E%3Ccircle cx='42' cy='78' r='6'/%3E%3Ccircle cx='64' cy='78' r='6'/%3E%3C/g%3E%3Ccircle cx='42' cy='78' r='3.5' fill='rgba%28255%2C255%2C255%2C0.5%29'/%3E%3C/g%3E%3Cg transform='translate%28262 30%29 scale%281.0%29'%3E%3Crect x='0' y='0' width='150' height='100' rx='12' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3Crect x='10' y='10' width='130' height='80' rx='6' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Cg stroke='rgba%28255%2C255%2C255%2C0.5%29' stroke-width='7' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpath d='M26 32l7 7 12-14'/%3E%3Cpath d='M26 62l7 7 12-14'/%3E%3C/g%3E%3Cg fill='rgba%28255%2C255%2C255%2C0.5%29'%3E%3Crect x='58' y='28' width='72' height='8' rx='4'/%3E%3Crect x='58' y='58' width='56' height='8' rx='4'/%3E%3C/g%3E%3Crect x='63' y='100' width='24' height='14' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3Crect x='38' y='112' width='74' height='9' rx='4' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3C/g%3E%3Cg transform='translate%28430 36%29 scale%280.95%29'%3E%3Crect x='0' y='10' width='86' height='110' rx='10' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3Crect x='24' y='0' width='38' height='18' rx='6' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Cg fill='rgba%28255%2C255%2C255%2C0.30%29'%3E%3Ccircle cx='20' cy='44' r='7'/%3E%3Ccircle cx='20' cy='70' r='7'/%3E%3Ccircle cx='20' cy='96' r='7'/%3E%3C/g%3E%3Cg fill='rgba%28255%2C255%2C255%2C0.30%29'%3E%3Crect x='36' y='40' width='38' height='7' rx='3.5'/%3E%3Crect x='36' y='66' width='30' height='7' rx='3.5'/%3E%3Crect x='36' y='92' width='38' height='7' rx='3.5'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%28526 70%29 scale%281%29'%3E%3Ccircle cx='14' cy='14' r='12' fill='none' stroke='rgba%28255%2C255%2C255%2C0.17%29' stroke-width='5'/%3E%3Cpath d='M14 7v8l5 3' stroke='rgba%28255%2C255%2C255%2C0.17%29' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/g%3E%3Cpath d='M250 14Q250 22 258 22Q250 22 250 30Q250 22 242 22Q250 22 250 14Z' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3C/svg%3E") right bottom/auto 100% no-repeat;}
+  .pg-banner[data-pg="tryoutPage"]::after{background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 160' preserveAspectRatio='xMaxYMax meet'%3E%3Cg transform='translate%28172 40%29 scale%281%29'%3E%3Crect x='0' y='0' width='78' height='102' rx='9' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3Cg fill='rgba%28255%2C255%2C255%2C0.30%29'%3E%3Crect x='12' y='16' width='54' height='7' rx='3.5'/%3E%3Crect x='12' y='34' width='40' height='7' rx='3.5'/%3E%3Crect x='12' y='52' width='54' height='7' rx='3.5'/%3E%3C/g%3E%3Cg fill='none' stroke='rgba%28255%2C255%2C255%2C0.30%29' stroke-width='3'%3E%3Ccircle cx='20' cy='78' r='6'/%3E%3Ccircle cx='42' cy='78' r='6'/%3E%3Ccircle cx='64' cy='78' r='6'/%3E%3C/g%3E%3Ccircle cx='42' cy='78' r='3.5' fill='rgba%28255%2C255%2C255%2C0.5%29'/%3E%3C/g%3E%3Cg transform='translate%28262 30%29 scale%281.0%29'%3E%3Crect x='0' y='0' width='150' height='100' rx='12' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3Crect x='10' y='10' width='130' height='80' rx='6' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Cg stroke='rgba%28255%2C255%2C255%2C0.5%29' stroke-width='7' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cpath d='M26 32l7 7 12-14'/%3E%3Cpath d='M26 62l7 7 12-14'/%3E%3C/g%3E%3Cg fill='rgba%28255%2C255%2C255%2C0.5%29'%3E%3Crect x='58' y='28' width='72' height='8' rx='4'/%3E%3Crect x='58' y='58' width='56' height='8' rx='4'/%3E%3C/g%3E%3Crect x='63' y='100' width='24' height='14' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3Crect x='38' y='112' width='74' height='9' rx='4' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3C/g%3E%3Cg transform='translate%28430 36%29 scale%280.95%29'%3E%3Crect x='0' y='10' width='86' height='110' rx='10' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3Crect x='24' y='0' width='38' height='18' rx='6' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Cg fill='rgba%28255%2C255%2C255%2C0.30%29'%3E%3Ccircle cx='20' cy='44' r='7'/%3E%3Ccircle cx='20' cy='70' r='7'/%3E%3Ccircle cx='20' cy='96' r='7'/%3E%3C/g%3E%3Cg fill='rgba%28255%2C255%2C255%2C0.30%29'%3E%3Crect x='36' y='40' width='38' height='7' rx='3.5'/%3E%3Crect x='36' y='66' width='30' height='7' rx='3.5'/%3E%3Crect x='36' y='92' width='38' height='7' rx='3.5'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%28526 70%29 scale%281%29'%3E%3Ccircle cx='14' cy='14' r='12' fill='none' stroke='rgba%28255%2C255%2C255%2C0.17%29' stroke-width='5'/%3E%3Cpath d='M14 7v8l5 3' stroke='rgba%28255%2C255%2C255%2C0.17%29' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/g%3E%3Cpath d='M250 14Q250 22 258 22Q250 22 250 30Q250 22 242 22Q250 22 250 14Z' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3C/svg%3E") right bottom/auto 100% no-repeat;}
   .pg-banner[data-pg="statistikPage"]::after{background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 160' preserveAspectRatio='xMaxYMax meet'%3E%3Cg transform='translate%28176 34%29 scale%281%29'%3E%3Crect x='0' y='52' width='26' height='58' rx='5' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3Crect x='34' y='26' width='26' height='84' rx='5' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3Crect x='68' y='40' width='26' height='70' rx='5' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3Crect x='102' y='0' width='26' height='110' rx='5' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3C/g%3E%3Cg transform='translate%28176 46%29 scale%281%29'%3E%3Cpath d='M0 46L40 24 74 36 126 -8' transform='translate%282 14%29' stroke='rgba%28255%2C255%2C255%2C0.30%29' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='2' cy='60' r='6' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Ccircle cx='42' cy='38' r='6' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Ccircle cx='76' cy='50' r='6' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3C/g%3E%3Cg transform='translate%28300 50%29 scale%280.95%29'%3E%3Ccircle cx='48' cy='48' r='46' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3Cpath d='M48 48V2A46 46 0 0 1 94 48Z' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Cpath d='M48 48L94 48A46 46 0 0 1 30 90Z' fill='rgba%28255%2C255%2C255%2C0.5%29' opacity='.55'/%3E%3C/g%3E%3Cg transform='translate%28412 52%29 scale%280.9%29'%3E%3Crect x='0' y='0' width='150' height='96' rx='12' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3Cg stroke='rgba%28255%2C255%2C255%2C0.30%29' stroke-width='3'%3E%3Cpath d='M16 24h118M16 48h118M16 72h118' opacity='.6'/%3E%3C/g%3E%3Cpath d='M16 70L50 46 80 58 134 20' stroke='rgba%28255%2C255%2C255%2C0.5%29' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate%28482 34%29 scale%280.72%29'%3E%3Ccircle cx='32' cy='32' r='26' fill='rgba%28255%2C255%2C255%2C0.17%29' stroke='rgba%28255%2C255%2C255%2C0.30%29' stroke-width='8'/%3E%3Cpath d='M52 52L76 76' stroke='rgba%28255%2C255%2C255%2C0.30%29' stroke-width='11' stroke-linecap='round'/%3E%3C/g%3E%3Cpath d='M398 16Q398 24 406 24Q398 24 398 32Q398 24 390 24Q398 24 398 16Z' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3C/svg%3E") right bottom/auto 100% no-repeat;}
   .pg-banner[data-pg="pencapaianPage"]::after{background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 160' preserveAspectRatio='xMaxYMax meet'%3E%3Cg transform='translate%28172 56%29 scale%281.0%29'%3E%3Crect x='0' y='38' width='36' height='52' rx='3' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3Crect x='40' y='10' width='36' height='80' rx='3' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Crect x='80' y='56' width='36' height='34' rx='3' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3Cg fill='rgba%28255%2C255%2C255%2C0.5%29' font-family='sans-serif'%3E%3Ccircle cx='58' cy='34' r='0'/%3E%3C/g%3E%3Cpolygon points='58.0%2C-15.0 60.9%2C-8.0 68.5%2C-7.4 62.7%2C-2.5 64.5%2C4.9 58.0%2C1.0 51.5%2C4.9 53.3%2C-2.5 47.5%2C-7.4 55.1%2C-8.0' fill='rgba%28255%2C255%2C255%2C0.5%29'/%3E%3C/g%3E%3Cg transform='translate%28300 26%29 scale%281.0%29'%3E%3Cpath d='M20 0h80v40c0 28-18 44-40 44S20 68 20 40z' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Cpath d='M20 12H-4c0 24 10 38 30 42M100 12h24c0 24-10 38-30 42' stroke='rgba%28255%2C255%2C255%2C0.17%29' stroke-width='9' fill='none' stroke-linecap='round'/%3E%3Crect x='52' y='82' width='16' height='24' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Crect x='30' y='104' width='60' height='14' rx='5' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Cpolygon points='60.0%2C18.0 64.8%2C29.4 77.1%2C30.4 67.7%2C38.5 70.6%2C50.6 60.0%2C44.1 49.4%2C50.6 52.3%2C38.5 42.9%2C30.4 55.2%2C29.4' fill='rgba%28255%2C255%2C255%2C0.5%29'/%3E%3C/g%3E%3Cg transform='translate%28436 40%29 scale%281%29'%3E%3Cpath d='M14 0l20 32M54 0L34 32' stroke='rgba%28255%2C255%2C255%2C0.30%29' stroke-width='10'/%3E%3Ccircle cx='34' cy='56' r='26' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Ccircle cx='34' cy='56' r='17' fill='none' stroke='rgba%28255%2C255%2C255%2C0.5%29' stroke-width='4'/%3E%3Cpolygon points='34.0%2C45.0 36.9%2C52.0 44.5%2C52.6 38.7%2C57.5 40.5%2C64.9 34.0%2C61.0 27.5%2C64.9 29.3%2C57.5 23.5%2C52.6 31.1%2C52.0' fill='rgba%28255%2C255%2C255%2C0.5%29'/%3E%3C/g%3E%3Cg transform='translate%28466 6%29 scale%280.66%29'%3E%3Cpath d='M0 40L8 6l22 18L44 0l14 24L80 6l8 34z' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Crect x='0' y='44' width='88' height='10' rx='3' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3C/g%3E%3Cpolygon points='530.0%2C86.0 533.7%2C94.9 543.3%2C95.7 536.0%2C101.9 538.2%2C111.3 530.0%2C106.3 521.8%2C111.3 524.0%2C101.9 516.7%2C95.7 526.3%2C94.9' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3Cpolygon points='270.0%2C26.0 272.6%2C32.4 279.5%2C32.9 274.3%2C37.4 275.9%2C44.1 270.0%2C40.5 264.1%2C44.1 265.7%2C37.4 260.5%2C32.9 267.4%2C32.4' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3Cpath d='M420 120Q420 128 428 128Q420 128 420 136Q420 128 412 128Q420 128 420 120Z' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3C/svg%3E") right bottom/auto 100% no-repeat;}
   .pg-banner[data-pg="petunjukPage"]::after{background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 160' preserveAspectRatio='xMaxYMax meet'%3E%3Cg transform='translate%28172 50%29 scale%281%29'%3E%3Crect x='36' y='0' width='8' height='110' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3Cpath d='M0 14h56l12 12-12 12H0z' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Cpath d='M80 54H24L12 66l12 12h56z' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3C/g%3E%3Cg transform='translate%28250 30%29 scale%281.0%29'%3E%3Ccircle cx='44' cy='44' r='42' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Crect x='24' y='84' width='40' height='11' rx='4' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Crect x='30' y='98' width='28' height='9' rx='4' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Cpath d='M30 46l10 14 4-26 4 26 10-14' stroke='rgba%28255%2C255%2C255%2C0.5%29' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M44.0 -12.0L44.0 -26.0' stroke='rgba%28255%2C255%2C255%2C0.17%29' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M4.4 4.4L-5.5 -5.5' stroke='rgba%28255%2C255%2C255%2C0.17%29' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M83.6 4.4L93.5 -5.5' stroke='rgba%28255%2C255%2C255%2C0.17%29' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M-12.0 44.0L-26.0 44.0' stroke='rgba%28255%2C255%2C255%2C0.17%29' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M100.0 44.0L114.0 44.0' stroke='rgba%28255%2C255%2C255%2C0.17%29' stroke-width='7' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate%28356 60%29 scale%280.95%29'%3E%3Cpath d='M0 12C20 4 40 6 56 16V92C40 82 20 80 0 88z' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3Cpath d='M112 12C92 4 72 6 56 16V92C72 82 92 80 112 88z' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3Cg stroke='rgba%28255%2C255%2C255%2C0.5%29' stroke-width='4' stroke-linecap='round' fill='none'%3E%3Cpath d='M10 30c14-3 26-1 38 6M10 46c14-3 26-1 38 6M68 36c12-7 24-9 38-6M68 52c12-7 24-9 38-6'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%28476 40%29 scale%280.9%29'%3E%3Cpath d='M10 0h70a10 10 0 0 1 10 10v44a10 10 0 0 1-10 10H40L22 82V64H10A10 10 0 0 1 0 54V10A10 10 0 0 1 10 0z' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3Cpath d='M34 22c0-14 24-14 24 0 0 10-12 10-12 20' stroke='rgba%28255%2C255%2C255%2C0.30%29' stroke-width='7' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='52' r='4.5' fill='rgba%28255%2C255%2C255%2C0.30%29'/%3E%3C/g%3E%3Cpath d='M340 25Q340 34 349 34Q340 34 340 43Q340 34 331 34Q340 34 340 25Z' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3Cpath d='M534 118Q534 126 542 126Q534 126 534 134Q534 126 526 126Q534 126 534 118Z' fill='rgba%28255%2C255%2C255%2C0.17%29'/%3E%3C/svg%3E") right bottom/auto 100% no-repeat;}
@@ -3912,14 +3777,14 @@ body.on-eval .eval-fab{
   #materiPage > div{padding-top:51px !important;}
   #materiContentPage > div{padding-top:73px !important;}
   /* Halaman lain: header lama jadi bar datar (tetap fixed seperti Latihan) */
-  :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage,#peringkatPage) > div > div[style*="position:fixed"]{
+  :is(#quizCepatPage,#tryoutPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage,#peringkatPage) > div > div[style*="position:fixed"]{
     position:fixed !important;top:var(--top-h) !important;left:0 !important;right:0 !important;transform:none !important;
     width:100% !important;max-width:none !important;margin:0 !important;box-sizing:border-box;height:auto;min-height:51px;
     padding:8px 14px !important;border:0 !important;border-bottom:1px solid var(--border) !important;border-radius:0 !important;
     background:#fff !important;box-shadow:0 2px 8px rgba(0,0,0,.05) !important;z-index:50;
   }
-  :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage,#peringkatPage) > div > div[style*="position:fixed"] h2{font-size:17px !important;}
-  :is(#quizCepatPage,#simulasiPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage,#peringkatPage) > div{padding-top:73px !important;}
+  :is(#quizCepatPage,#tryoutPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage,#peringkatPage) > div > div[style*="position:fixed"] h2{font-size:17px !important;}
+  :is(#quizCepatPage,#tryoutPage,#statistikPage,#pencapaianPage,#petunjukPage,#tentangPage,#akunPage,#peringkatPage) > div{padding-top:73px !important;}
 }
 
 /* ===== TOMBOL & POPUP "TAMPILAN" (halaman soal) ===== */
@@ -4008,6 +3873,48 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
   html.dark .bottom-nav .nav-item .nav-label,html.dark .bottom-nav .nav-item.active .nav-label{color:#E6EAFB;}
   html.dark .bottom-nav .nav-art,html.dark .bottom-nav .nav-item.active .nav-art{color:#E6EAFB;}
 }
+
+/* ========== TRY OUT ========== */
+#tryoutPage .to-listwrap{grid-column:1 / -1;}
+#tryoutPage .to-sechead{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+#tryoutPage .to-refresh{border:1px solid #E6ECF8;background:#fff;color:var(--ac);font-weight:800;font-size:12px;padding:6px 12px;border-radius:999px;cursor:pointer;}
+.to-note{background:#FFF8E1;border-left:4px solid #F57C00;padding:12px 14px;border-radius:0 14px 14px 0;font-size:13px;line-height:1.6;margin-bottom:12px;color:#5D4037;}
+.to-note a{color:#BF360C;font-weight:800;text-decoration:underline;cursor:pointer;}
+.to-empty{text-align:center;color:#64748b;font-weight:700;font-size:13px;padding:22px 10px;}
+.to-card{background:#fff;border:1px solid #E6ECF8;border-radius:20px;padding:14px;margin-bottom:12px;box-shadow:0 10px 24px -16px rgba(106,27,154,.55);}
+.to-top{display:flex;align-items:center;gap:12px;}
+.to-no{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#7B1FA2,#BA68C8);color:#fff;font-weight:900;font-size:19px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.to-ttl{flex:1;min-width:0;}
+.to-ttl b{display:block;font-size:15.5px;font-weight:800;color:var(--dark);}
+.to-ttl small{display:block;font-size:11.5px;font-weight:600;color:#64748b;margin-top:2px;line-height:1.4;}
+.to-st{font-size:11px;font-weight:800;padding:5px 11px;border-radius:999px;white-space:nowrap;flex-shrink:0;}
+.to-st.open{background:#E0F2F1;color:#00695C;}
+.to-st.lock{background:#FFEBEE;color:#C62828;}
+.to-st.done{background:#E3F2FD;color:#1565C0;}
+.to-st.prog{background:#FFF3E0;color:#E65100;}
+.to-st.load{background:#ECEFF1;color:#546E7A;}
+.to-skor{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;}
+.to-skor span{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:#F1F5F9;color:#334155;}
+.to-skor span.twk{background:#F3E5F5;color:#6A1B9A;}
+.to-skor span.tiu{background:#FFF3E0;color:#BF360C;}
+.to-skor span.tkp{background:#E0F2F1;color:#00695C;}
+.to-skor span.tot{background:#E3F2FD;color:#1565C0;}
+.to-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+.to-btn{flex:1 1 130px;border:none;border-radius:13px;padding:12px 12px;font-weight:800;font-size:13.5px;cursor:pointer;transition:.15s;display:flex;align-items:center;justify-content:center;gap:6px;}
+.to-btn:active{transform:scale(.97);}
+.to-btn.pri{background:linear-gradient(135deg,#7B1FA2,#BA68C8);color:#fff;box-shadow:0 10px 18px -10px rgba(123,31,162,.7);}
+.to-btn.light{background:#F3E5F5;color:#6A1B9A;}
+.to-btn.adm{background:#FFF3E0;color:#BF360C;border:1px dashed #FFB74D;}
+.to-btn:disabled{background:#ECEFF1;color:#90A4AE;box-shadow:none;cursor:not-allowed;transform:none;}
+html.dark .to-card{background:#1E2338;border-color:rgba(255,255,255,.06);}
+html.dark .to-ttl b{color:#EEF2FF;}
+html.dark .to-ttl small{color:#94A3B8;}
+html.dark .to-skor span{background:#2A3050;color:#CBD5E1;}
+html.dark .to-btn.light{background:#2A3050;color:#D9B8F2;}
+html.dark .to-btn.adm{background:#3A2A1C;color:#FFB74D;}
+html.dark .to-btn:disabled{background:#2A3050;color:#64748B;}
+html.dark #tryoutPage .to-refresh{background:#1E2338;border-color:rgba(255,255,255,.08);}
+html.dark .to-note{background:#3A2F14;color:#FFE0B2;}
 </style>
 </head>
 <body>
@@ -4175,16 +4082,16 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
       </div>
       <div class="menu-chevron" data-icon="icon_chevron"></div>
     </div>
-    <div class="menu-item" onclick="playSound('menu');goTo('simulasiPage')">
+    <div class="menu-item" onclick="playSound('menu');goTo('tryoutPage')">
       <div class="menu-item-left">
         <div class="menu-icon-wrap"><svg class="mi-art" viewBox="0 0 96 96" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="s1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9B6BFF"/><stop offset="1" stop-color="#6A33D8"/></linearGradient><linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#EDE4FF"/></linearGradient></defs>
 <rect x="9" y="17" width="78" height="50" rx="8" fill="url(#s1)"/>
 <rect x="14" y="22" width="68" height="38" rx="4" fill="url(#s2)"/>
-<text x="48" y="49" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" font-weight="800" font-size="22" fill="#5A28C8" letter-spacing="1">CAT</text>
+<text x="48" y="49" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" font-weight="800" font-size="21" fill="#5A28C8" letter-spacing="1">TRY</text>
 <path d="M42 67h12l3 11H39z" fill="#6A33D8"/><rect x="30" y="77" width="36" height="6" rx="3" fill="#4B1FB0"/>
 <use href="#mi-spk" class="spk s1" x="2" y="22" width="9" height="9"/><use href="#mi-spk" class="spk s2" x="84" y="14" width="11" height="11"/></svg></div>
-        <div class="menu-item-name">Simulasi CAT</div>
-        <div class="menu-item-desc">Pengalaman seperti ujian asli</div>
+        <div class="menu-item-name">Try Out</div>
+        <div class="menu-item-desc">Ujian sekali kerja, masuk peringkat</div>
       </div>
       <div class="menu-chevron" data-icon="icon_chevron"></div>
     </div>
@@ -4332,8 +4239,8 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
         <div class="hw-row"><span class="hw-ic sm" data-icon="icon_menu_latihan"></span><div class="hw-info"><b id="hwAkTitle">—</b><small id="hwAkSub">Belum ada aktivitas</small></div><span class="hw-chev" data-icon="icon_chevron"></span></div>
         <button class="hw-btn light" onclick="playSound('menu');goTo('statistikPage')">☰ Lihat Riwayat</button></div>
       <div class="hw-card"><h4 class="b3">⭐ Rekomendasi Hari Ini</h4>
-        <div class="hw-row"><span class="hw-ic sm pur" data-icon="icon_menu_simulasi"></span><div class="hw-info"><b>Simulasi CAT</b><small>Latihan simulasi dengan soal terbaru</small></div><span class="hw-chev" data-icon="icon_chevron"></span></div>
-        <button class="hw-btn purple" onclick="playSound('start');goTo('simulasiPage')">▶ Mulai Sekarang</button></div>
+        <div class="hw-row"><span class="hw-ic sm pur" data-icon="icon_menu_simulasi"></span><div class="hw-info"><b>Try Out</b><small>Ujian resmi sekali kerja, masuk peringkat</small></div><span class="hw-chev" data-icon="icon_chevron"></span></div>
+        <button class="hw-btn purple" onclick="playSound('start');goTo('tryoutPage')">▶ Buka Try Out</button></div>
     </div>
     <div class="hw-target"><span class="hw-emo2">🎯</span><div class="hw-tt"><b>Target Belajar</b><small>Selesaikan 50 soal hari ini untuk mencapai target!</small></div><div class="hw-tbar"><i id="hwTBar"></i></div><b class="hw-tn" id="hwTN">0 / 50</b><button class="hw-btn light sm" onclick="playSound('menu');goTo('statistikPage')">📊 Lihat Detail</button></div>
   </div>
@@ -4745,7 +4652,7 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
 <div id="evaluasiListPage" class="page">
   <div style="background:var(--bg);height:calc(var(--vh, 1vh) * 100);max-height:calc(var(--vh, 1vh) * 100);display:flex;flex-direction:column;overflow:hidden;">
     <div class="page-header" style="border-radius:0;margin-bottom:0;">
-      <button class="btn-back" data-icon="icon_back" onclick="playSound('back');goTo('quizlistPage')"></button>
+      <button class="btn-back" data-icon="icon_back" onclick="playSound('back');goTo(evalBackPage)"></button>
       <h2><span data-icon="icon_result_eval" class="ic-sm"></span> Evaluasi Jawaban</h2>
     </div>
     <div class="eval-top">
@@ -4933,23 +4840,24 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
         <div class="rk-title">Lihat peringkat</div>
         <div class="rk-chips" id="rkJenis"></div>
         <div id="rkPaketOpts"><select class="rk-select" id="rkPaketSel" onchange="rkSet_('paket',this.value)"></select><div class="rk-chips" id="rkKatChips" style="margin-bottom:0;"></div></div>
+        <div id="rkToOpts" style="display:none;"><select class="rk-select" id="rkToSel" onchange="rkSet_('tryout',this.value)" style="margin-bottom:0;"></select></div>
         <div id="rkQcOpts" style="display:none;"><div class="rk-chips" id="rkQcCatChips"></div><select class="rk-select" id="rkQcSubSel" onchange="rkSet_('qcSub',this.value)"></select><div class="rk-chips" id="rkQcMenitChips" style="margin-bottom:0;"></div></div>
       </div>
       <div id="rkMeBox"></div>
       <div class="rk-card"><div class="rk-title" id="rkListTitle">Papan peringkat</div><div id="rkList"></div></div>
-      <div class="rk-card"><div class="rk-title">Peringkat saya di semua latihan</div><div id="rkMine"></div></div>
+      <div class="rk-card"><div class="rk-title">Peringkat saya di semua latihan &amp; Try Out</div><div id="rkMine"></div></div>
     </div>
   </div>
 </div>
 
-<!-- =========== SIMULASI =========== -->
-<div id="simulasiPage" class="page">
+<!-- =========== TRY OUT =========== -->
+<div id="tryoutPage" class="page">
   <div style="background:var(--bg);min-height:100vh;padding-bottom:80px;">
     
     <!-- HEADER FIXED -->
     <div style="position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:50;background:#fff;display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.05);">
       <button class="btn-back" data-icon="icon_back" onclick="playSound('back');goTo('homePage')"></button>
-      <h2 style="font-size:17px;font-weight:800;color:var(--dark);flex:1;margin:0;"><span data-icon="icon_menu_simulasi" class="ic-sm"></span> Simulasi Ujian SKD</h2>
+      <h2 style="font-size:17px;font-weight:800;color:var(--dark);flex:1;margin:0;"><span data-icon="icon_menu_simulasi" class="ic-sm"></span> Try Out SKD</h2>
     </div>
     
     <!-- SPACER -->
@@ -4960,7 +4868,7 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
       <div class="ix-card sim-hero">
         <div class="ix-head">
           <span class="ix-tile" data-icon="icon_menu_simulasi"></span>
-          <span class="ix-title"><b>Simulasi CAT</b><small>Suasana seperti ujian SKD yang asli</small></span>
+          <span class="ix-title"><b>Try Out</b><small>Ujian SKD sekali kerja, masuk peringkat</small></span>
           <span class="status-pill ix-pill">Mode Ujian</span>
         </div>
         <div class="ix-stats">
@@ -4974,11 +4882,15 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
       </div>
       <div class="ix-section">Sebelum Memulai</div>
       <div class="ix-card ix-list">
-        <div class="ix-li"><span class="ix-dot">⏱</span><span>Waktu <strong>100 menit</strong> dan <strong>tidak bisa dijeda</strong>.</span></div>
-        <div class="ix-li"><span class="ix-dot">🗂</span><span>Soal diambil dari <strong>semua paket</strong> yang tersedia.</span></div>
-        <div class="ix-li"><span class="ix-dot">📊</span><span>Hasil muncul setelah waktu habis atau semua soal selesai.</span></div>
+        <div class="ix-li"><span class="ix-dot">🔒</span><span>Try Out <strong>terkunci</strong> sampai dibuka oleh <strong>admin</strong>.</span></div>
+        <div class="ix-li"><span class="ix-dot">☝️</span><span>Hanya bisa dikerjakan <strong>satu kali</strong>. Setelah selesai, <strong>evaluasi</strong> tetap bisa dibuka kapan saja.</span></div>
+        <div class="ix-li"><span class="ix-dot">⏱</span><span>Waktu <strong>100 menit</strong>, <strong>tidak bisa dijeda</strong>, dan tetap berjalan walau aplikasi ditutup.</span></div>
+        <div class="ix-li"><span class="ix-dot">📶</span><span>Butuh <strong>internet</strong> saat memulai. Skor otomatis masuk <strong>Peringkat</strong>.</span></div>
       </div>
-      <button class="btn-mulai-simulasi" onclick="playSound('start');mulaiSimulasi()"><span data-icon="icon_simulasi_mulai"></span> MULAI SIMULASI UJIAN</button>
+      <div class="to-listwrap">
+        <div class="ix-section to-sechead"><span>Daftar Try Out</span><button type="button" class="to-refresh" onclick="playSound('select');toMuat_()" aria-label="Muat ulang">↻ Muat ulang</button></div>
+        <div id="toList"><div class="to-note">Memuat…</div></div>
+      </div>
     </div>
     
   </div>
@@ -5519,7 +5431,7 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
   </button>
   <button class="nav-item nav-extra" data-page="materiPage" onclick="playSound('menu');goTo('materiPage')"><div class="nav-icon">📖</div><div class="nav-label">Materi</div></button>
   <button class="nav-item nav-extra" data-page="quizCepatPage" onclick="playSound('menu');goTo('quizCepatPage')"><div class="nav-icon">⚡</div><div class="nav-label">Latihan Cepat</div></button>
-  <button class="nav-item nav-extra" data-page="simulasiPage" onclick="playSound('menu');goTo('simulasiPage')"><div class="nav-icon">🖥️</div><div class="nav-label">Simulasi CAT</div></button>
+  <button class="nav-item nav-extra" data-page="tryoutPage" onclick="playSound('menu');goTo('tryoutPage')"><div class="nav-icon">🖥️</div><div class="nav-label">Try Out</div></button>
   <button class="nav-item" id="navStat" onclick="navTo('statistikPage','navStat')">
     <span class="nav-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V12M12 20V5M19 20v-9"/></svg></span>
     <div class="nav-icon" data-icon="icon_statistik"></div>
@@ -5567,7 +5479,7 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
 <script src="paket5.js"></script>
 <script src="paket6.js"></script>
 <script src="paket7.js"></script>
-<script src="paket8.js"></script>
+<script src="TryOut1.js"></script>
 <script src="quiztwk.js"></script>
 <script src="quiztiu.js"></script>
 <script src="quiztkp.js"></script>
@@ -6287,7 +6199,7 @@ function setRandomQuote(){
 // PENTING: ini backend TERPISAH khusus app Latihan SKD ini, BUKAN backend
 // "Pengantar Statistika / Kelas Digital". Isi URL deployment Web App dari
 // project Backend_Login_LatihanSKD.gs (Sheet & project sendiri).
-const GAS_LOGIN_URL = 'https://script.google.com/macros/s/AKfycbyUei6KwPdcXXGjgXj_aJU0vCJvGaWk-Y-n9tdJaI5zeB8fWIKPx4OytsKXYpgpw0Hd_g/exec';
+const GAS_LOGIN_URL = 'https://script.google.com/macros/s/AKfycbyFJk8CuYIBHvEdC1f4bu5LeDM51XNSLGcB6v5CIM7P6UUTzPnb9CZm_LeiWSK4qsLSyQ/exec';
 
 // ========== SESSION ==========
 const SESSION_KEY='skd_logged_in_user';
@@ -6298,7 +6210,7 @@ const ACTIVE_PAGE_KEY='skd_active_page';
 const NON_RESTORABLE=['loginPage','quizPage','quizCepatPlayPage'];
 const PAGE_PARENT={
   quizlistPage:'homePage',materiPage:'homePage',materiContentPage:'materiPage',
-  statistikPage:'homePage',simulasiPage:'homePage',petunjukPage:'homePage',
+  statistikPage:'homePage',tryoutPage:'homePage',petunjukPage:'homePage',
   tentangPage:'homePage',pencapaianPage:'homePage',quizCepatPage:'homePage',
   quizCepatSubPage:'quizCepatPage',quizCepatConfirmPage:'quizCepatPage',quizCepatResultPage:'quizCepatPage',quizCepatPlayPage:'quizCepatPage',
   akunPage:'homePage',peringkatPage:'homePage',resultPage:'quizlistPage',
@@ -6723,7 +6635,7 @@ function updateNavHighlight(pageId){
 }
 
 // ========== PAGE SYSTEM ==========
-const PAGES=['homePage','quizlistPage','materiPage','materiContentPage','statistikPage','simulasiPage',
+const PAGES=['homePage','quizlistPage','materiPage','materiContentPage','statistikPage','tryoutPage',
   'petunjukPage','tentangPage','quizPage','resultPage','evaluasiListPage','pencapaianPage',
   'quizCepatPage','quizCepatSubPage','quizCepatConfirmPage','quizCepatPlayPage','quizCepatResultPage','akunPage','loginPage','reviewPage','pengaturanPage','backupPage','peringkatPage'];
 const PAGES_WITH_SIDEBAR=['quizPage'];
@@ -6783,7 +6695,7 @@ const INITIAL_HASH_=location.hash;
 let _navReplace=false;
 const ROUTE_STATIC_={
   homePage:'',quizlistPage:'latihan',materiPage:'materi',statistikPage:'statistik',
-  simulasiPage:'simulasi',petunjukPage:'petunjuk',tentangPage:'tentang',pencapaianPage:'pencapaian',
+  tryoutPage:'tryout',petunjukPage:'petunjuk',tentangPage:'tentang',pencapaianPage:'pencapaian',
   peringkatPage:'peringkat',quizCepatPage:'quiz-cepat',akunPage:'akun',pengaturanPage:'akun/pengaturan',
   backupPage:'akun/backup',resultPage:'latihan/hasil',evaluasiListPage:'latihan/evaluasi',
   quizCepatConfirmPage:'quiz-cepat/konfirmasi',quizCepatPlayPage:'quiz-cepat/main',quizCepatResultPage:'quiz-cepat/hasil'
@@ -6797,7 +6709,7 @@ function pageHash_(pageId){
     r=k?'materi/'+k:'materi';
   }
   else if(pageId==='quizCepatSubPage') r=(typeof qcSubCat!=='undefined'&&qcSubCat)?'quiz-cepat/'+qcSubCat:'quiz-cepat';
-  else if(pageId==='quizPage') r=(typeof quizSource!=='undefined'&&quizSource==='simulasi')?'simulasi/soal':'latihan/soal';
+  else if(pageId==='quizPage') r=(typeof quizSource!=='undefined'&&quizSource==='tryout')?'tryout/soal':'latihan/soal';
   else r=ROUTE_STATIC_[pageId];
   return r?'#'+r:'';
 }
@@ -6828,7 +6740,7 @@ function applyRoute_(hash,replace){
     if(ROUTE_CATS_.includes(b)) fn=()=>openQCSub(b);
     else fn=()=>goTo('quizCepatPage');
   }
-  else if(a==='simulasi') fn=()=>goTo('simulasiPage');
+  else if(a==='simulasi'||a==='tryout') fn=()=>goTo('tryoutPage');
   else if(a==='akun'){
     fn=()=>goTo(b==='pengaturan'?'pengaturanPage':b==='backup'?'backupPage':'akunPage');
   }
@@ -6851,6 +6763,7 @@ function goTo(pageId){
   // Stop timer quiz jika meninggalkan quiz page
   if(currentPage==='quizPage'&&pageId!=='quizPage'){
     if(timerInterval){clearInterval(timerInterval);timerInterval=null;}
+    if(tryoutNo){toProgSave_();tryoutNo=0;toDeadline=0;simulasiMode=false;}   // keluar dari Try Out di tengah jalan: jawaban tersimpan, waktu tetap berjalan di server
   }
   if(currentPage==='quizCepatPlayPage'&&pageId!=='quizCepatPlayPage'){
     if(qcState&&qcState.interval){clearInterval(qcState.interval);qcState.interval=null;}
@@ -6859,7 +6772,7 @@ function goTo(pageId){
   saveActivePage(pageId);
 
   const menuMap={quizlistPage:'latihan',materiPage:'materi',statistikPage:'statistik',
-    simulasiPage:'simulasi',petunjukPage:'petunjuk',tentangPage:'tentang',
+    tryoutPage:'simulasi',petunjukPage:'petunjuk',tentangPage:'tentang',
     pencapaianPage:'pencapaian',quizCepatPage:'quizcepat',akunPage:'akun'};
   if(menuMap[pageId]){markMenuVisited(menuMap[pageId]);checkNewAchievements();}
 
@@ -6870,6 +6783,7 @@ function goTo(pageId){
   if(pageId==='pencapaianPage')refreshPencapaian();
   if(pageId==='peringkatPage')refreshPeringkat();
   if(pageId==='quizCepatPage')renderQuizCepatGrid();
+  if(pageId==='tryoutPage')toMuat_();
   if(pageId==='akunPage')refreshAkunPage();
   if(pageId==='pengaturanPage'){syncSoundToggle();syncKatTimeInputs();}
   if(pageId==='backupPage')refreshBackupInfo();
@@ -6890,17 +6804,22 @@ function navigateBack_(){
   if(mc)return 'handled';
   if(currentPage==='loginPage'||currentPage==='homePage')return 'root';
   playSound('back');
-  const parent=currentPage==='quizPage'
-  ? (quizSource==='simulasi'?'simulasiPage':'quizlistPage')
+  const parent=currentPage==='evaluasiListPage'
+  ? evalBackPage
+  : (currentPage==='resultPage'&&resultFromTO)
+  ? 'tryoutPage'
+  : currentPage==='quizPage'
+  ? (quizSource==='tryout'?'tryoutPage':'quizlistPage')
   : (currentPage==='quizCepatPlayPage'||currentPage==='quizCepatConfirmPage'||currentPage==='quizCepatResultPage')
   ? ((qcState&&qcState.sub&&qcSubCat)?'quizCepatSubPage':'quizCepatPage')
   : (PAGE_PARENT[currentPage]||'homePage');
-  if(currentPage==='quizPage'){if(timerInterval){clearInterval(timerInterval);timerInterval=null;}}
+  if(currentPage==='quizPage'){if(timerInterval){clearInterval(timerInterval);timerInterval=null;}if(tryoutNo){toProgSave_();tryoutNo=0;toDeadline=0;simulasiMode=false;}}
   if(currentPage==='quizCepatPlayPage'){if(qcState&&qcState.interval){clearInterval(qcState.interval);qcState.interval=null;}}
   _showPage(parent);saveActivePage(parent);
   if(parent==='homePage'){refreshHomeStats();setRandomQuote();}
   if(parent==='quizlistPage')refreshQuizList();
   if(parent==='quizCepatPage')renderQuizCepatGrid();
+  if(parent==='tryoutPage')toMuat_();
   if(parent==='quizCepatSubPage'&&qcSubCat)renderQCSubList(qcSubCat);
   if(parent==='akunPage')refreshAkunPage();
   if(parent==='pengaturanPage'){syncSoundToggle();syncKatTimeInputs();}
@@ -7234,16 +7153,18 @@ window.addEventListener('online',function(){try{if(getLoggedInUser())rkFlush_();
 setTimeout(function(){try{if(getLoggedInUser())rkFlush_();}catch(e){}},4000);
 
 // ---- Halaman Peringkat ----
-const rkState={jenis:'paket',paket:1,kat:'total',qcCat:'twk',qcSub:'',qcMenit:5};
+const rkState={jenis:'paket',paket:1,kat:'total',tryout:1,qcCat:'twk',qcSub:'',qcMenit:5};
 function rkKeyDariState_(){
   const s=rkState;
   if(s.jenis==='paket')return rkKeyPaket_(s.paket,s.kat==='total'?'':s.kat);
+  if(s.jenis==='tryout')return 'tryout:'+s.tryout;
   return rkKeyQC_(s.qcCat,s.qcMenit,s.qcSub||null);
 }
 function rkSubBySlug_(cat,slug){try{const f=getQCSubs(cat).find(x=>rkSlug_(x.sub)===slug);return f?f.sub:null;}catch(e){return null;}}
 function rkLabelKey_(key){
   const p=String(key).split(':');
   if(p[0]==='paket')return p[2]?`${p[2].toUpperCase()} · Paket ${p[1]}`:`Paket ${p[1]} (Total)`;
+  if(p[0]==='tryout')return `Try Out ${parseInt(p[1])||1}`;
   if(p[0]==='qc'){
     const cat=String(p[1]).toUpperCase();
     if(p.length===3)return `Latihan Cepat ${cat} · ${parseInt(p[2])} menit`;
@@ -7255,6 +7176,7 @@ function rkLabelKey_(key){
 function rkStateDariKey_(key){
   const p=String(key).split(':');
   if(p[0]==='paket'){rkState.jenis='paket';rkState.paket=parseInt(p[1])||1;rkState.kat=p[2]||'total';}
+  else if(p[0]==='tryout'){rkState.jenis='tryout';rkState.tryout=parseInt(p[1])||1;}
   else if(p[0]==='qc'){
     rkState.jenis='qc';rkState.qcCat=p[1]||'twk';
     if(p.length===3){rkState.qcSub='';rkState.qcMenit=parseInt(p[2])||5;}
@@ -7265,7 +7187,7 @@ function rkBukaDari_(key){playSound('menu');rkStateDariKey_(key);goTo('peringkat
 function rkPilihKey_(key){playSound('select');rkStateDariKey_(key);rkRenderControls_();rkMuatPapan_();window.scrollTo({top:0,behavior:'smooth'});}
 function rkSet_(k,v){
   playSound('select');
-  if(k==='paket'||k==='qcMenit')v=parseInt(v)||1;
+  if(k==='paket'||k==='qcMenit'||k==='tryout')v=parseInt(v)||1;
   rkState[k]=v;
   if(k==='qcCat')rkState.qcSub='';
   rkRenderControls_();rkMuatPapan_();
@@ -7273,10 +7195,14 @@ function rkSet_(k,v){
 function rkChips_(arr,aktif,k){return arr.map(([v,t])=>`<button type="button" class="rk-chip${String(aktif)===String(v)?' on':''}" onclick="rkSet_('${k}','${v}')">${t}</button>`).join('');}
 function rkRenderControls_(){
   const s=rkState;
-  document.getElementById('rkJenis').innerHTML=rkChips_([['paket','📝 Paket Latihan'],['qc','⚡ Latihan Cepat']],s.jenis,'jenis');
+  document.getElementById('rkJenis').innerHTML=rkChips_([['paket','📝 Paket Latihan'],['tryout','🖥️ Try Out'],['qc','⚡ Latihan Cepat']],s.jenis,'jenis');
   document.getElementById('rkPaketOpts').style.display=s.jenis==='paket'?'':'none';
   document.getElementById('rkQcOpts').style.display=s.jenis==='qc'?'':'none';
-  if(s.jenis==='paket'){
+  document.getElementById('rkToOpts').style.display=s.jenis==='tryout'?'':'none';
+  if(s.jenis==='tryout'){
+    const nTo=Math.max(toJumlah_(),1);let o='';for(let i=1;i<=nTo;i++)o+=`<option value="${i}"${s.tryout===i?' selected':''}>Try Out ${i}</option>`;
+    document.getElementById('rkToSel').innerHTML=o;
+  }else if(s.jenis==='paket'){
     let o='';for(let i=1;i<=JUMLAH_PAKET;i++)o+=`<option value="${i}"${s.paket===i?' selected':''}>Paket ${i}</option>`;
     document.getElementById('rkPaketSel').innerHTML=o;
     document.getElementById('rkKatChips').innerHTML=rkChips_([['total','Total'],['twk','TWK'],['tiu','TIU'],['tkp','TKP']],s.kat,'kat');
@@ -7340,9 +7266,9 @@ async function rkMuatPapan_(force){
 function rkRenderSaya_(r){
   const mine=document.getElementById('rkMine');
   if(r.dikecualikan){mine.innerHTML='<div class="rk-empty">Akun ini tidak ikut papan peringkat.</div>';return;}
-  const urut=k=>{const p=k.split(':');return (p[0]==='paket'?0:1)+'|'+String(p[1]).padStart(3,'0')+'|'+(p[2]||'')+'|'+(p[3]||'');};
+  const urut=k=>{const p=k.split(':');return (p[0]==='paket'?0:p[0]==='tryout'?1:2)+'|'+String(p[1]).padStart(3,'0')+'|'+(p[2]||'')+'|'+(p[3]||'');};
   const hasil=(r.hasil||[]).slice().sort((a,b)=>urut(a.key)<urut(b.key)?-1:1);
-  if(!hasil.length){mine.innerHTML='<div class="rk-empty">Belum ada skor. Kerjakan paket atau Latihan Cepat untuk mulai masuk peringkat.</div>';return;}
+  if(!hasil.length){mine.innerHTML='<div class="rk-empty">Belum ada skor. Kerjakan paket, Try Out, atau Latihan Cepat untuk mulai masuk peringkat.</div>';return;}
   mine.innerHTML=hasil.map(x=>{
     const qc=x.key.indexOf('qc:')===0;
     return `<div class="rk-mine-item" onclick="rkPilihKey_('${x.key}')"><div class="rk-mine-lbl">${rkEsc_(rkLabelKey_(x.key))}<div style="font-size:11px;color:var(--gray);font-weight:600;">Skor terbaik ${x.skor}${qc?' benar':''}</div></div><div class="rk-mine-rk">#${x.rank} <span style="color:var(--gray);font-weight:700;">/ ${x.total}</span></div></div>`;
@@ -7961,7 +7887,7 @@ function mwSyncChrome(k,m,tabNama){
 (function initPageBanners(){
   var cfg={
     quizCepatPage:['Adu Cepat','Latihan Cepat','Jawab soal sebanyak mungkin dalam waktu terbatas'],
-    simulasiPage:['Mode Ujian','Simulasi Ujian SKD','Rasakan suasana ujian SKD yang sesungguhnya'],
+    tryoutPage:['Mode Ujian','Try Out SKD','Ujian sekali kerja dan masuk papan peringkat'],
     statistikPage:['Ringkasan','Statistik Belajar','Pantau perkembangan dan kekuatan belajarmu'],
     pencapaianPage:['Koleksi','Pencapaian','Kumpulkan badge dengan terus berlatih'],
     petunjukPage:['Bantuan','Petunjuk','Panduan singkat memakai aplikasi dan tips belajar efektif'],
@@ -8081,7 +8007,9 @@ function showMateri(k){
 let activeSet=1,questions=[],originals=[],curQ=0,quizSource='quizlist';
 let userAnswers=[],userScores=[];
 let timerInterval=null,timeLeft=6000;
-let simulasiMode=false;
+let simulasiMode=false;   // true = mode ujian (Try Out): tanpa bookmark/resume latihan
+let tryoutNo=0,toDeadline=0,toMulaiTs=0;   // Try Out yang sedang dikerjakan
+let evalBackPage='quizlistPage',resultFromTO=false;
 let reviewMode=null;      // null | 'wrong' | 'bookmark' — sesi latihan ulang yang sedang berjalan
 let katMode=null;   // null | {id,kat} — sesi latihan perkategori (mis. TWK - Paket 1)
 let lastReviewMode=null,lastReviewKat=null;  // dipakai tombol "Ulangi" di halaman hasil
@@ -8634,11 +8562,11 @@ const BADGE_TIERS=[
   ]},
   {tier:3,label:'Tier 3 — Menengah',badges:[
     {id:'qc_all',icon:'🎓',name:'Serba Bisa',desc:'Main QC semua kategori TWK, TIU, TKP',check:s=>s.qcSesiTWK>=1&&s.qcSesiTIU>=1&&s.qcSesiTKP>=1},
-    {id:'simulasi_1',icon:'⏰',name:'Petarung Ujian',desc:'Selesaikan 1 simulasi ujian',check:s=>s.simulasiDone>=1},
+    {id:'simulasi_1',icon:'⏰',name:'Petarung Ujian',desc:'Selesaikan 1 Try Out',check:s=>s.simulasiDone>=1},
     {id:'score_400',icon:'💪',name:'Pejuang SKD',desc:'Raih total skor 400+',check:s=>s.bestScore>=400},
     {id:'akurasi90',icon:'🎯',name:'Akurasi Tinggi',desc:'Akurasi 90%+ dalam satu sesi QC',check:s=>s.qcAkurasi90},
     {id:'marathon',icon:'🏃',name:'Maraton Quiz',desc:'Main Latihan Cepat total 10 sesi',check:s=>s.qcTotalSesi>=10},
-    {id:'simulasi_3',icon:'🏁',name:'Veteran Simulasi',desc:'Selesaikan 3 simulasi ujian',check:s=>s.simulasiDone>=3},
+    {id:'simulasi_3',icon:'🏁',name:'Veteran Try Out',desc:'Selesaikan 3 Try Out',check:s=>s.simulasiDone>=3},
   ]},
   {tier:4,label:'Tier 4 — Mahir',badges:[
     {id:'all_done',icon:'🏆',name:'Penguasa SKD',desc:'Selesaikan semua '+JUMLAH_PAKET+' paket',check:s=>s.totalDone>=JUMLAH_PAKET},
@@ -8650,7 +8578,7 @@ const BADGE_TIERS=[
   ]},
   {tier:5,label:'Tier 5 — Ahli',badges:[
     {id:'all_pass',icon:'🌟',name:'Juara Sejati',desc:'Lulus PG semua '+JUMLAH_PAKET+' paket',check:s=>s.totalLulus>=JUMLAH_PAKET},
-    {id:'sim_pass',icon:'⚡',name:'Simulasi Lulus',desc:'Lulus PG di simulasi ujian',check:s=>s.simulasiLulus},
+    {id:'sim_pass',icon:'⚡',name:'Try Out Lulus',desc:'Lulus PG di Try Out',check:s=>s.simulasiLulus},
     {id:'qc_10m',icon:'👑',name:'Raja 10 Menit',desc:'30+ soal benar dalam QC 10 menit',check:s=>s.qcBest10m>=30},
     {id:'triple',icon:'🥇',name:'Triple Lulus',desc:'Lulus ketiga kategori sekaligus',check:s=>s.totalLulus>=1},
     {id:'setia50',icon:'🏃',name:'Pemain Setia',desc:'Total 50 sesi Latihan Cepat',check:s=>s.qcTotalSesi>=50},
@@ -8664,7 +8592,7 @@ const BADGE_TIERS=[
   ]},
   {tier:7,label:'Tier 7 — Legendaris',badges:[
     {id:'score_550',icon:'💯',name:'Nilai Maksimal',desc:'Skor sempurna 550 dalam 1 paket',check:s=>s.bestScore>=550},
-    {id:'sim_5x',icon:'🔁',name:'Pantang Berhenti',desc:'Lulus simulasi 5 kali berturut-turut',check:s=>s.simulasiLulusBerturut>=5},
+    {id:'sim_5x',icon:'🔁',name:'Pantang Berhenti',desc:'Lulus Try Out 5 kali berturut-turut',check:s=>s.simulasiLulusBerturut>=5},
   ]}
 ];
 function getBadgeStats(){
@@ -8726,7 +8654,7 @@ function refreshPencapaian(){
 // ========== QUIZ LIST ==========
 const quizMeta=[
   {id:1,name:'Paket 1',icon:'icon_menu_latihan'},{id:2,name:'Paket 2',icon:'icon_menu_latihan'},
-  {id:3,name:'Paket 3',icon:'icon_menu_latihan'},{id:4,name:'Paket 4',icon:'icon_menu_latihan'},{id:5,name:'Paket 5',icon:'icon_menu_latihan'},{id:6,name:'Paket 6',icon:'icon_menu_latihan',tag:'TIU Terbaru'},{id:7,name:'Paket 7',icon:'icon_menu_latihan',tag:'TIU Terbaru'},{id:8,name:'Paket 8',icon:'icon_menu_latihan',tag:'TIU Terbaru'}
+  {id:3,name:'Paket 3',icon:'icon_menu_latihan'},{id:4,name:'Paket 4',icon:'icon_menu_latihan'},{id:5,name:'Paket 5',icon:'icon_menu_latihan'},{id:6,name:'Paket 6',icon:'icon_menu_latihan',tag:'TIU Terbaru'},{id:7,name:'Paket 7',icon:'icon_menu_latihan',tag:'TIU Terbaru'}
 ];
 function getLatihanView(){try{return localStorage.getItem('latihanView')==='kategori'?'kategori':'paket';}catch(e){return 'paket';}}
 function setLatihanView(v){playSound('menu');try{localStorage.setItem('latihanView',v);}catch(e){}refreshQuizList();}
@@ -8901,10 +8829,12 @@ function toggleBookmarkEval(btn){
   refreshReviewCounts();
   if(typeof updateBookmarkBtn==='function')updateBookmarkBtn();
 }
-function showEvaluasiFromList(setId,kat){
-  const bank=getSoalBank(setId);
+function showEvaluasiFromList(setId,kat,ovr){
+  evalBackPage=(ovr&&ovr.back)||'quizlistPage';
+  const bank=ovr?{twk:[],tiu:[],tkp:[]}:getSoalBank(setId);
   let savedAnswers=[],savedScores=[],savedQuestions=[];
-  try{const d=localStorage.getItem(kat?`evalData_kat_${kat}_${setId}`:`evalData_latihan${setId}`);if(d){const p=JSON.parse(d);savedAnswers=p.answers||[];savedScores=p.scores||[];savedQuestions=p.questions||[];}}catch(e){}
+  if(ovr){savedAnswers=ovr.answers;savedScores=ovr.scores;savedQuestions=ovr.eq;}
+  else try{const d=localStorage.getItem(kat?`evalData_kat_${kat}_${setId}`:`evalData_latihan${setId}`);if(d){const p=JSON.parse(d);savedAnswers=p.answers||[];savedScores=p.scores||[];savedQuestions=p.questions||[];}}catch(e){}
   let eq=savedQuestions.length>0?savedQuestions:[];
   if(eq.length===0){
     bank.twk.forEach(d=>eq.push({question:d.q,options:[...d.opt],answer:d.a,isTKP:false,optionScores:null,pembahasan:d.pembahasan||'',sub:d.sub||'',kategori:'TWK'}));
@@ -8912,6 +8842,10 @@ function showEvaluasiFromList(setId,kat){
     bank.tkp.forEach(d=>eq.push({question:d.q,options:[...d.opts],answer:null,isTKP:true,optionScores:[...d.scores],pembahasan:d.pembahasan||'',sub:d.sub||'',kategori:'TKP'}));
   }
   if(kat)eq=eq.filter(q=>q.kategori===kat);
+  if(ovr){
+    document.getElementById('evalListTitle').textContent=ovr.title;
+    document.getElementById('evalListScoreSummary').innerHTML=ovr.summary;
+  }else{
   const sTWK=kat?(kat==='TWK'?parseInt(localStorage.getItem(`skorKat_TWK_latihan${setId}`))||0:0):parseInt(localStorage.getItem(`skorTWK_latihan${setId}`))||0;
   const sTIU=kat?(kat==='TIU'?parseInt(localStorage.getItem(`skorKat_TIU_latihan${setId}`))||0:0):parseInt(localStorage.getItem(`skorTIU_latihan${setId}`))||0;
   const sTKP=kat?(kat==='TKP'?parseInt(localStorage.getItem(`skorKat_TKP_latihan${setId}`))||0:0):parseInt(localStorage.getItem(`skorTKP_latihan${setId}`))||0;
@@ -8921,6 +8855,7 @@ function showEvaluasiFromList(setId,kat){
   if(kat){const kl=kat.toLowerCase(),sv=kat==='TWK'?sTWK:kat==='TIU'?sTIU:sTKP,mv=kat==='TWK'?mTWK:kat==='TIU'?mTIU:mTKP;
     document.getElementById('evalListScoreSummary').innerHTML=`<div class="score-summary-row"><span class="score-pill ${kl}"><span class="ic-inline">${IMAGES['icon_'+kl+'m']}</span> ${sv}/${mv}</span></div>`;}
   else document.getElementById('evalListScoreSummary').innerHTML=`<div class="score-summary-row"><span class="score-pill twk"><span class="ic-inline">${IMAGES.icon_twkm}</span> ${sTWK}/${mTWK}</span><span class="score-pill tiu"><span class="ic-inline">${IMAGES.icon_tium}</span> ${sTIU}/${mTIU}</span><span class="score-pill tkp"><span class="ic-inline">${IMAGES.icon_tkpm}</span> ${sTKP}/${mTKP}</span><span class="score-pill total">✅ Total ${sTot}/${mTot}</span></div>`;
+  }
   let html='<h3 style="color:var(--blue);margin-bottom:12px;font-size:15px;">📝 Evaluasi Jawaban & Pembahasan</h3>';
   const cnt={benar:0,salah:0,belum:0};
   evalGridData=[];
@@ -9172,37 +9107,237 @@ function refreshStatistik(){
   document.getElementById('statsQCHistory').innerHTML=qcHtml;
 }
 
-// ========== SIMULASI ==========
-function mulaiSimulasi(){
-  // Struktur simulasi sama dengan paket: nomor soal ke-N diambil dari soal nomor ke-N
-  // milik SALAH SATU paket (1-8) yang dipilih acak, per nomor secara terpisah.
-  const bankAll=[];for(let i=1;i<=JUMLAH_PAKET;i++)bankAll.push(getSoalBank(i));
-  const pickPerPosisi=(kat)=>{
-    const panjang=Math.max(0,...bankAll.map(b=>(b[kat]||[]).length));
-    const hasil=[];
-    for(let pos=0;pos<panjang;pos++){
-      const kandidat=bankAll.map(b=>(b[kat]||[])[pos]).filter(Boolean);
-      if(kandidat.length)hasil.push(kandidat[Math.floor(Math.random()*kandidat.length)]);
+// ========== TRY OUT ==========
+// Soal Try Out ada di file TryOut1.js, TryOut2.js, ... (variabel tryout1, tryout2, ...), terpisah dari paket latihan.
+// - Semua Try Out DEFAULT TERKUNCI untuk semua peserta; hanya admin yang bisa membuka/mengunci (disimpan di server).
+// - Tiap peserta hanya bisa mengerjakan SEKALI. Waktu mulai dicatat server, jadi ditutup/dibuka ulang aplikasi
+//   tidak memberi waktu tambahan: selama 100 menit pertama boleh dilanjutkan, lewat itu otomatis diselesaikan.
+// - Setelah selesai: skor masuk Peringkat (key "tryout:N") dan evaluasi tetap bisa dibuka (jawaban disimpan di server + lokal).
+const TO_DURASI=6000;   // detik (100 menit)
+const TO_QUEUE_KEY='skd_to_queue';
+let toStatus=null,toOffset=0,toGagal=false,toMemuat=false,_toFlushing=false;
+function toJumlah_(){let n=0;while(typeof window['tryout'+(n+1)]!=='undefined')n++;return n;}
+function toBank_(no){const v=window['tryout'+no];return v||{twk:[],tiu:[],tkp:[]};}
+function toBuildOriginals_(no){
+  const bank=toBank_(no),orig=[];
+  bank.twk.forEach(d=>orig.push({question:d.q,options:[...d.opt],answer:d.a,isTKP:false,optionScores:null,pembahasan:d.pembahasan||'',sub:d.sub||'',kategori:'TWK'}));
+  bank.tiu.forEach(d=>orig.push({question:d.q,options:[...d.opt],answer:d.a,isTKP:false,optionScores:null,pembahasan:d.pembahasan||'',sub:d.sub||'',kategori:'TIU'}));
+  bank.tkp.forEach(d=>orig.push({question:d.q,options:[...d.opts],answer:null,isTKP:true,optionScores:[...d.scores],pembahasan:d.pembahasan||'',sub:d.sub||'',kategori:'TKP'}));
+  return orig;
+}
+function toLsGet_(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}}
+function toLsSet_(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function toKey_(jenis,no){return 'skd_to_'+jenis+'_'+getLoggedInId()+(no?'_'+no:'');}
+function toHasilLokal_(no){return toLsGet_(toKey_('hasil',no));}
+function toSelesaiLokal_(no){try{return localStorage.getItem(toKey_('selesai',no))==='1';}catch(e){return false;}}
+// ---- progres jawaban selama ujian (supaya bisa dilanjutkan) ----
+function toProgGet_(no){return toLsGet_(toKey_('prog',no));}
+function toProgSave_(){
+  if(!tryoutNo||!questions.length)return;
+  toLsSet_(toKey_('prog',tryoutNo),{mulai:toMulaiTs,n:questions.length,ans:userAnswers,sc:userScores,cur:curQ});
+}
+// ---- status dari server ----
+async function toMuat_(){
+  if(!getLoggedInId())return;
+  if(!toStatus)toStatus=toLsGet_(toKey_('status'));
+  toMemuat=true;toRender_();
+  if(navigator.onLine===false){toGagal=true;toMemuat=false;toRender_();return;}
+  try{
+    const r=await rkPost_({aksi:'tryoutstatus',id:getLoggedInId()},20000);
+    if(r&&r.ok){toStatus=r;toOffset=(Number(r.now)||Date.now())-Date.now();toGagal=false;toLsSet_(toKey_('status'),r);}
+    else toGagal=true;
+  }catch(e){toGagal=true;}
+  toMemuat=false;toRender_();
+  toFlush_();
+}
+function toSisaDetik_(me){return Math.floor((me.mulai+TO_DURASI*1000-(Date.now()+toOffset))/1000);}
+function toCardHtml_(no){
+  const st=toStatus,buka=!!(st&&st.kunci&&st.kunci[no]),me=st&&st.saya&&st.saya[no],adm=!!(st&&st.admin);
+  const bank=toBank_(no),jml=bank.twk.length+bank.tiu.length+bank.tkp.length;
+  const dataSelesai=(me&&me.selesai)?me:(toSelesaiLokal_(no)?toHasilLokal_(no):null);
+  let pill='',sub='',skor='',btns='';
+  if(dataSelesai){
+    pill='<span class="to-st done">✅ Sudah dikerjakan</span>';
+    sub='Tidak bisa dikerjakan lagi, evaluasi tetap tersedia';
+    skor=`<div class="to-skor"><span class="twk">TWK <b>${dataSelesai.twk}</b></span><span class="tiu">TIU <b>${dataSelesai.tiu}</b></span><span class="tkp">TKP <b>${dataSelesai.tkp}</b></span><span class="tot">Total <b>${dataSelesai.skor}</b>/${dataSelesai.max}</span></div>`;
+    btns=`<button class="to-btn light" onclick="playSound('menu');toEvaluasi_(${no})">📖 Evaluasi</button><button class="to-btn light" onclick="rkBukaDari_('tryout:${no}')">🏅 Peringkat</button>`;
+  }else if(me&&me.mulai){
+    const sisa=toSisaDetik_(me);
+    if(sisa>0){
+      pill='<span class="to-st prog">⏳ Sedang berjalan</span>';
+      sub=`Sisa waktu sekitar ${Math.max(1,Math.ceil(sisa/60))} menit`;
+      btns=`<button class="to-btn pri" onclick="toMulai_(${no})">▶ Lanjutkan Try Out</button>`;
+    }else{
+      pill='<span class="to-st prog">⌛ Waktu habis</span>';
+      sub='Waktu pengerjaan sudah habis, selesaikan untuk melihat hasil';
+      btns=`<button class="to-btn pri" onclick="toMulai_(${no})">✅ Selesaikan &amp; Lihat Hasil</button>`;
     }
-    return hasil;
-  };
-  const sTWK=pickPerPosisi('twk'),sTIU=pickPerPosisi('tiu'),sTKP=pickPerPosisi('tkp');
-  if(sTWK.length+sTIU.length+sTKP.length===0){appAlert('Tidak ada soal yang tersedia untuk simulasi.',{tone:'warn',title:'Soal Belum Tersedia'});return;}
+  }else if(!st){
+    pill='<span class="to-st load">…</span>';
+    sub=toMemuat?'Memuat status…':'Status belum termuat';
+    btns='<button class="to-btn pri" disabled>Menunggu status</button>';
+  }else if(buka){
+    pill='<span class="to-st open">🔓 Dibuka</span>';
+    sub='Siap dikerjakan · sekali kerja';
+    btns=`<button class="to-btn pri" onclick="toMulai_(${no})">▶ Mulai Try Out</button>`;
+  }else{
+    pill='<span class="to-st lock">🔒 Terkunci</span>';
+    sub='Menunggu dibuka oleh admin';
+    btns='<button class="to-btn pri" disabled>🔒 Belum dibuka</button>';
+  }
+  if(adm)btns+=`<button class="to-btn adm" onclick="toToggleKunci_(${no})">${buka?'🔒 Kunci Try Out':'🔓 Buka Try Out'}</button>`;
+  return `<div class="to-card"><div class="to-top"><div class="to-no">${no}</div><div class="to-ttl"><b>Try Out ${no}</b><small>${jml} soal · 100 menit · ${sub}</small></div>${pill}</div>${skor}<div class="to-act">${btns}</div></div>`;
+}
+function toRender_(){
+  const box=document.getElementById('toList');if(!box)return;
+  const n=toJumlah_();
+  if(!n){box.innerHTML='<div class="to-empty">Belum ada Try Out.</div>';return;}
+  let h='';
+  if(!toStatus)h+=toMemuat?'':'<div class="to-note">Status Try Out belum bisa dimuat. Periksa koneksi internet, lalu <a onclick="toMuat_()">muat ulang</a>.</div>';
+  else if(toGagal)h+='<div class="to-note">Tidak bisa terhubung ke server, yang tampil adalah status terakhir yang tersimpan. <a onclick="toMuat_()">Coba lagi</a>.</div>';
+  for(let no=n;no>=1;no--)h+=toCardHtml_(no);
+  box.innerHTML=h;
+}
+// ---- admin: buka / kunci ----
+async function toToggleKunci_(no){
+  const st=toStatus;if(!st||!st.admin)return;
+  const buka=!!(st.kunci&&st.kunci[no]);
+  const ok=await appConfirm(buka?`Kunci Try Out ${no}?\n\nPeserta yang belum memulai tidak bisa mengerjakannya. Peserta yang sudah memulai tetap bisa menyelesaikan.`:`Buka Try Out ${no} untuk SEMUA peserta?`,{tone:'question',title:buka?'Kunci Try Out?':'Buka Try Out?',ok:buka?'Ya, Kunci':'Ya, Buka',cancel:'Batal',esc:true});
+  if(!ok)return;
+  let r=null;
+  try{r=await rkPost_({aksi:'tryoutkunci',id:getLoggedInId(),no:no,terbuka:!buka},20000);}catch(e){}
+  if(r&&r.ok){st.kunci=st.kunci||{};st.kunci[no]=!!r.terbuka;toLsSet_(toKey_('status'),st);playSound('select');toRender_();}
+  else appAlert(r&&r.error==='HANYA_ADMIN'?'Hanya admin yang bisa membuka atau mengunci Try Out.':'Gagal menyimpan status Try Out. Periksa koneksi lalu coba lagi.',{tone:'warn',title:'Gagal'});
+}
+// ---- mulai / lanjutkan ----
+async function toMulai_(no){
+  if(tryoutNo)return;
+  const bank=toBank_(no);
+  if(bank.twk.length+bank.tiu.length+bank.tkp.length===0){appAlert('Soal Try Out ini belum tersedia.',{tone:'warn',title:'Soal Belum Tersedia'});return;}
+  const me=toStatus&&toStatus.saya&&toStatus.saya[no];
+  const lanjut=!!(me&&me.mulai&&!me.selesai);
+  if(!lanjut){
+    const ok=await appConfirm(`Try Out ${no} hanya bisa dikerjakan SATU KALI.\n\nWaktu 100 menit tidak bisa dijeda dan tetap berjalan walau aplikasi ditutup. Mulai sekarang?`,{tone:'warn',title:`Mulai Try Out ${no}?`,ok:'Ya, Mulai',cancel:'Batal',esc:true});
+    if(!ok)return;
+  }
+  if(navigator.onLine===false){appAlert('Perlu koneksi internet untuk memulai Try Out.',{tone:'warn',title:'Tidak Ada Internet'});return;}
+  playSound('start');
+  let r=null;
+  try{r=await rkPost_({aksi:'tryoutmulai',id:getLoggedInId(),no:no},20000);}catch(e){}
+  if(!r){appAlert('Server tidak merespons. Coba lagi sebentar.',{tone:'warn',title:'Gagal Memulai'});return;}
+  if(!r.ok){
+    if(r.error==='TERKUNCI')appAlert('Try Out ini masih terkunci. Tunggu sampai dibuka oleh admin.',{tone:'warn',title:'Try Out Terkunci'});
+    else if(r.error==='SUDAH_SELESAI')appAlert('Kamu sudah mengerjakan Try Out ini. Try Out hanya bisa dikerjakan satu kali.',{tone:'warn',title:'Sudah Dikerjakan'});
+    else appAlert('Gagal memulai Try Out: '+(r.error||'kesalahan tidak diketahui'),{tone:'warn',title:'Gagal Memulai'});
+    toMuat_();return;
+  }
+  toOffset=(Number(r.now)||Date.now())-Date.now();
+  toMulaiQuiz_(no,Number(r.mulai));
+}
+function toMulaiQuiz_(no,mulai){
+  const sisa=Math.floor((mulai+TO_DURASI*1000-(Date.now()+toOffset))/1000);
   if(timerInterval){clearInterval(timerInterval);timerInterval=null;}
-  originals=[];
-  sTWK.forEach(d=>originals.push({question:d.q,options:[...d.opt],answer:d.a,isTKP:false,optionScores:null,pembahasan:d.pembahasan||'',sub:d.sub||'',kategori:'TWK'}));
-  sTIU.forEach(d=>originals.push({question:d.q,options:[...d.opt],answer:d.a,isTKP:false,optionScores:null,pembahasan:d.pembahasan||'',sub:d.sub||'',kategori:'TIU'}));
-  sTKP.forEach(d=>originals.push({question:d.q,options:[...d.opts],answer:null,isTKP:true,optionScores:[...d.scores],pembahasan:d.pembahasan||'',sub:d.sub||'',kategori:'TKP'}));
-  questions=originals.map(q=>shuffleOpts(q));
+  originals=toBuildOriginals_(no);
+  questions=originals.map(q=>({question:q.question,options:[...q.options],answer:q.answer,isTKP:q.isTKP,optionScores:q.optionScores?[...q.optionScores]:null,pembahasan:q.pembahasan,sub:q.sub,kategori:q.kategori}));
   curQ=0;userAnswers=Array(questions.length).fill(null);userScores=Array(questions.length).fill(null);
-  timeLeft=6000;simulasiMode=true;activeSet=0;quizSource='simulasi';katMode=null;reviewMode=null;lastReviewMode=null;lastReviewKat=null;
+  const p=toProgGet_(no);
+  if(p&&p.mulai===mulai&&p.n===questions.length&&Array.isArray(p.ans)&&Array.isArray(p.sc)){
+    userAnswers=questions.map((_,i)=>p.ans[i]===undefined?null:p.ans[i]);
+    userScores=questions.map((_,i)=>p.sc[i]===undefined?null:p.sc[i]);
+    curQ=Math.min(Math.max(parseInt(p.cur)||0,0),questions.length-1);
+  }
+  tryoutNo=no;toMulaiTs=mulai;toDeadline=Date.now()+Math.max(0,sisa)*1000;
+  timeLeft=Math.max(0,sisa);simulasiMode=true;activeSet=0;quizSource='tryout';katMode=null;reviewMode=null;lastReviewMode=null;lastReviewKat=null;
   document.getElementById('evaluasiPanel').style.display='none';document.getElementById('btnCloseEval').style.display='none';
-  document.getElementById('quizTitle').textContent='⏰ Simulasi Ujian SKD';
+  document.getElementById('quizTitle').textContent=`⏰ Try Out ${no}`;
   goTo('quizPage');loadQuestion();updateGrid();
   const td=document.getElementById('timerDisplay'),tb=document.getElementById('timerBadge');
   td.style.display='';tb.style.display='none';
-  td.textContent='100:00';td.classList.remove('timer-warning','timer-danger','timer-blink');
-  tb.textContent='⏱️ Simulasi';tb.className='timer-badge on';startTimer();
+  td.textContent=fmtTime(Math.max(0,sisa));td.classList.remove('timer-warning','timer-danger','timer-blink');
+  tb.textContent='⏱️ Try Out';tb.className='timer-badge on';
+  if(sisa<=0){finishQuiz();return;}   // waktu sudah habis saat dibuka lagi -> langsung selesaikan dengan jawaban tersimpan
+  startTimer();
+}
+// ---- selesai: simpan lokal, kirim ke server (antre bila offline) ----
+function toJawabArr_(){
+  return questions.map((q,i)=>{
+    if(q.isTKP){const v=userScores[i];if(v===null||v===undefined)return null;const k=q.optionScores.indexOf(v);return k>=0?k:null;}
+    const v=userAnswers[i];return (v===null||v===undefined||v<0)?null:v;
+  });
+}
+function toSelesai_(no,s){
+  const waktu=Math.min(TO_DURASI,Math.max(0,Math.round((Date.now()+toOffset-toMulaiTs)/1000)));
+  const h={no:no,skor:s.total,max:s.mTot,twk:s.twk,tiu:s.tiu,tkp:s.tkp,jawab:toJawabArr_(),waktu:waktu,t:Date.now()};
+  toLsSet_(toKey_('hasil',no),h);
+  try{localStorage.setItem(toKey_('selesai',no),'1');localStorage.removeItem(toKey_('prog',no));}catch(e){}
+  const q=(toLsGet_(TO_QUEUE_KEY)||[]).filter(x=>!(x.id===getLoggedInId()&&x.no===no));
+  q.push(Object.assign({id:getLoggedInId()},h));
+  toLsSet_(TO_QUEUE_KEY,q.slice(-20));
+  return h;
+}
+async function toKirimItem_(it){
+  if(navigator.onLine===false)return null;
+  try{return await rkPost_({aksi:'tryoutselesai',id:it.id,no:it.no,skor:it.skor,max:it.max,twk:it.twk,tiu:it.tiu,tkp:it.tkp,jawab:it.jawab},25000);}catch(e){return null;}
+}
+function toQueueDel_(it){toLsSet_(TO_QUEUE_KEY,(toLsGet_(TO_QUEUE_KEY)||[]).filter(x=>!(x.id===it.id&&x.no===it.no)));}
+function toTandaiSelesai_(it){
+  if(!toStatus||it.id!==getLoggedInId())return;
+  toStatus.saya=toStatus.saya||{};
+  const lama=toStatus.saya[it.no]||{};
+  toStatus.saya[it.no]=Object.assign({},lama,{mulai:lama.mulai||toMulaiTs||1,selesai:true,skor:it.skor,max:it.max,twk:it.twk,tiu:it.tiu,tkp:it.tkp,waktu:it.waktu,jawab:it.jawab});
+  toLsSet_(toKey_('status'),toStatus);
+}
+async function toFlush_(){
+  if(_toFlushing)return;_toFlushing=true;
+  try{
+    for(const it of (toLsGet_(TO_QUEUE_KEY)||[])){
+      if(it.id!==getLoggedInId())continue;
+      const r=await toKirimItem_(it);
+      if(r&&r.ok){toQueueDel_(it);toTandaiSelesai_(it);rkCacheClear_();}
+      else if(r&&r.error==='BELUM_MULAI'){toQueueDel_(it);}
+      else break;   // offline / server sibuk: coba lagi nanti
+    }
+  }finally{_toFlushing=false;}
+  try{if(currentPage==='tryoutPage')toRender_();}catch(e){}
+}
+function toTampilHasil_(boxId,h){
+  const box=document.getElementById(boxId);if(!box)return;
+  box.className='rk-res';box.style.display='';
+  box.innerHTML=emo('🏅')+' Mengirim hasil ke server…';
+  toKirimItem_(Object.assign({id:getLoggedInId()},h)).then(r=>{
+    if(r&&r.ok){
+      toQueueDel_({id:getLoggedInId(),no:h.no});toTandaiSelesai_(Object.assign({id:getLoggedInId()},h));rkCacheClear_();
+      if(r.dikecualikan){box.className='rk-res off';box.textContent='ℹ️ Akun ini tidak ikut papan peringkat.';return;}
+      if(r.rank){
+        const ic=emo(r.rank===1?'🥇':r.rank===2?'🥈':r.rank===3?'🥉':'🏅');
+        box.className='rk-res';
+        box.innerHTML=`${ic} Peringkat kamu <b>#${r.rank}</b> dari <b>${r.total}</b> peserta<br><span style="font-weight:600;">Skor Try Out ${h.no}: ${h.skor}</span> · <a onclick="rkBukaDari_('tryout:${h.no}')">Lihat papan peringkat</a>`;
+      }else box.textContent='✅ Hasil tersimpan.';
+    }else{
+      box.className='rk-res off';
+      box.textContent='📡 Hasil belum terkirim ke server. Akan dikirim otomatis saat kamu online lagi, jangan hapus data aplikasi dulu.';
+    }
+  });
+}
+window.addEventListener('online',function(){try{if(getLoggedInUser())toFlush_();}catch(e){}});
+setTimeout(function(){try{if(getLoggedInUser())toFlush_();}catch(e){}},5000);
+// ---- evaluasi (dari jawaban tersimpan di server / lokal) ----
+function toEvaluasi_(no){
+  const me=toStatus&&toStatus.saya&&toStatus.saya[no];
+  const lok=toHasilLokal_(no);
+  const src=(me&&me.selesai)?me:lok;
+  if(!src){appAlert('Data evaluasi belum tersedia. Coba muat ulang halaman Try Out dengan koneksi internet.',{tone:'warn',title:'Evaluasi Belum Ada'});return;}
+  const jawab=(Array.isArray(src.jawab)&&src.jawab.length)?src.jawab:((lok&&lok.jawab)||[]);
+  const eq=toBuildOriginals_(no),answers=[],scores=[];
+  eq.forEach((q,i)=>{
+    const j=jawab[i];
+    if(j===null||j===undefined||j<0||j>=q.options.length){answers.push(null);scores.push(null);}
+    else if(q.isTKP){answers.push(null);scores.push(q.optionScores[j]);}
+    else{answers.push(j);scores.push(null);}
+  });
+  const bank=toBank_(no);
+  const summary=`<div class="score-summary-row"><span class="score-pill twk"><span class="ic-inline">${IMAGES.icon_twkm}</span> ${src.twk}/${bank.twk.length*5}</span><span class="score-pill tiu"><span class="ic-inline">${IMAGES.icon_tium}</span> ${src.tiu}/${bank.tiu.length*5}</span><span class="score-pill tkp"><span class="ic-inline">${IMAGES.icon_tkpm}</span> ${src.tkp}/${src.max-bank.twk.length*5-bank.tiu.length*5}</span><span class="score-pill total">✅ Total ${src.skor}/${src.max}</span></div>`;
+  showEvaluasiFromList(no,null,{eq:eq,answers:answers,scores:scores,title:`📖 Evaluasi Try Out ${no}`,summary:summary,back:'tryoutPage'});
 }
 
 function fmtTime(t){return `${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`;}
@@ -9229,11 +9364,12 @@ function resetKatTimes(){['TWK','TIU','TKP'].forEach(k=>localStorage.removeItem(
 // ========== LANJUTKAN LATIHAN: simpan progres di tengah latihan ==========
 // Satu slot progres (latihan paket penuh atau per kategori) disimpan di localStorage setiap kali
 // jawaban berubah. Urutan acak pilihan jawaban disimpan sebagai permutasi supaya soal yang sama persis
-// bisa dipulihkan. Simulasi CAT dan latihan ulang (bank soal salah / bookmark) tidak disimpan.
+// bisa dipulihkan. Try Out dan latihan ulang (bank soal salah / bookmark) tidak disimpan di sini (Try Out punya penyimpanan sendiri).
 function quizPermOf_(o,q){const used={};return q.options.map(function(t){for(let k=0;k<o.options.length;k++){if(!used[k]&&o.options[k]===t){used[k]=1;return k;}}return -1;});}
 function quizAnsweredCount_(){let n=0;for(let i=0;i<questions.length;i++){if(questions[i].isTKP?userScores[i]!==null:userAnswers[i]!==null)n++;}return n;}
 function saveQuizProgress_(){
   try{
+    if(tryoutNo){toProgSave_();return;}
     if(simulasiMode||reviewMode||quizSource!=='quizlist'||!(activeSet>0))return;
     if(currentPage!=='quizPage'||!questions.length||originals.length!==questions.length)return;
     const done=quizAnsweredCount_();
@@ -9492,6 +9628,7 @@ function startTimer(){
   if(timerInterval)clearInterval(timerInterval);
   timerInterval=setInterval(()=>{
     if(timeLeft<=0){clearInterval(timerInterval);playSound('timeout');finishQuiz();return;}
+    if(tryoutNo&&toDeadline)timeLeft=Math.max(0,Math.round((toDeadline-Date.now())/1000))+1;   // Try Out: waktu mengikuti jam, bukan hitungan tick
     timeLeft--;
     if(timeLeft%10===0)saveQuizProgress_();
     const m=Math.floor(timeLeft/60),s=timeLeft%60;
@@ -9546,14 +9683,18 @@ async function konfirmSelesaiQuiz(){
   const sel=document.querySelector('input[name="ans"]:checked');
   if(sel&&questions[curQ]){const v=questions[curQ].isTKP?userScores[curQ]:userAnswers[curQ];if(v===undefined||v===null||v===-1)kosong--;}
   if(kosong<0)kosong=0;
-  const msg=kosong>0?`Masih ada ${kosong} soal yang belum dijawab.\n\nYakin ingin menyelesaikan latihan?`:'Selesaikan latihan dan lihat hasil?';
-  if(!await appConfirm(msg,{tone:kosong>0?'warn':'question',title:'Selesaikan Latihan?',ok:'Ya, Selesai',cancel:'Kembali',esc:true}))return;
+  const isTO=!!(simulasiMode&&tryoutNo);
+  const msg=kosong>0?`Masih ada ${kosong} soal yang belum dijawab.\n\nYakin ingin menyelesaikan ${isTO?'Try Out? Try Out tidak bisa diulang':'latihan'}?`:(isTO?'Selesaikan Try Out dan lihat hasil? Try Out tidak bisa diulang.':'Selesaikan latihan dan lihat hasil?');
+  if(!await appConfirm(msg,{tone:kosong>0?'warn':'question',title:isTO?'Selesaikan Try Out?':'Selesaikan Latihan?',ok:'Ya, Selesai',cancel:'Kembali',esc:true}))return;
   finishQuiz();
 }
 function finishQuiz(){
   if(timerInterval){clearInterval(timerInterval);timerInterval=null;}
   saveAnswer();
   const wasSimulasi=simulasiMode;
+  const toNo=(wasSimulasi&&tryoutNo)?tryoutNo:0;
+  let hasilTO=null;
+  resultFromTO=!!toNo;
   const isReview=!!reviewMode;
   const isKat=!!katMode&&!wasSimulasi&&!isReview;
   const curKat=katMode;
@@ -9582,6 +9723,7 @@ function finishQuiz(){
     if(simuLulus){const b=(parseInt(localStorage.getItem('simulasiLulusBerturut')||'0'))+1;localStorage.setItem('simulasiLulusBerturut',b);}
     else{localStorage.setItem('simulasiLulusBerturut','0');}
     simulasiMode=false;
+    if(toNo){hasilTO=toSelesai_(toNo,s);tryoutNo=0;toDeadline=0;}
   } else if(isKat){
     const kl=curKat.kat.toLowerCase();
     localStorage.setItem(`skorKat_${curKat.kat}_latihan${curKat.id}`,s[kl]);
@@ -9597,7 +9739,7 @@ function finishQuiz(){
   }
   scheduleProgressSync();
   const mTWK=s.mTWK||150,mTIU=s.mTIU||175,mTKP=s.mTKP||225,mTot=s.mTot||(mTWK+mTIU+mTKP);
-  document.getElementById('resultSubtitle').textContent=isReview?(curReviewMode==='wrong'?'🔁 Latihan Ulang - Soal Salah':'🔖 Latihan Ulang - Bookmark'):(wasSimulasi?'⏰ Hasil Simulasi SKD':(isKat?`📝 ${curKat.kat} - Paket ${curKat.id}`:`📝 Latihan SKD Paket ${activeSet}`));
+  document.getElementById('resultSubtitle').textContent=isReview?(curReviewMode==='wrong'?'🔁 Latihan Ulang - Soal Salah':'🔖 Latihan Ulang - Bookmark'):(wasSimulasi?(toNo?`⏰ Hasil Try Out ${toNo}`:'⏰ Hasil Try Out'):(isKat?`📝 ${curKat.kat} - Paket ${curKat.id}`:`📝 Latihan SKD Paket ${activeSet}`));
   document.getElementById('resTotalScore').textContent=s.total;
   document.getElementById('resPct').textContent=`dari ${mTot} poin (${s.persen}%)`;
   document.getElementById('scoreDetail').innerHTML=isKat?`<h3>📊 Detail Skor</h3><table class="result-table"><tr><td><span class="ic-inline">${IMAGES['icon_'+curKat.kat.toLowerCase()+'m']}${curKat.kat}</span></td><td><strong>${s[curKat.kat.toLowerCase()]}</strong> / ${s['m'+curKat.kat]}</td></tr></table>`:`<h3>📊 Detail Skor</h3><table class="result-table"><tr><td><span class="ic-inline">${IMAGES.icon_twkm}TWK</span></td><td><strong>${s.twk}</strong> / ${mTWK}</td></tr><tr><td><span class="ic-inline">${IMAGES.icon_tium}TIU</span></td><td><strong>${s.tiu}</strong> / ${mTIU}</td></tr><tr><td><span class="ic-inline">${IMAGES.icon_tkpm}TKP</span></td><td><strong>${s.tkp}</strong> / ${mTKP}</td></tr><tr><td><strong>✅ TOTAL</strong></td><td><strong>${s.total}</strong> / ${mTot}</td></tr></table>`;
@@ -9629,8 +9771,10 @@ function finishQuiz(){
     const rb=document.getElementById('rkResBox');if(rb)rb.style.display='none';
     const tOn=getTimerEnabled();
     if(isKat){const kl=curKat.kat.toLowerCase();const tot=getKatMinutes(curKat.kat)*60;rkTampilHasil_('rkResBox',{key:rkKeyPaket_(curKat.id,kl),skor:s[kl],max:s['m'+curKat.kat],waktu:tOn?Math.max(0,tot-timeLeft):999999,tb:0});}
+    else if(toNo&&hasilTO){toTampilHasil_('rkResBox',hasilTO);}
     else if(!isReview&&!wasSimulasi){rkTampilHasil_('rkResBox',{key:rkKeyPaket_(activeSet),skor:s.total,max:s.mTot,twk:s.twk,tiu:s.tiu,tkp:s.tkp,waktu:tOn?Math.max(0,6000-timeLeft):999999,tb:0});}
   }catch(e){}
+  try{const bu=document.querySelector('#resultPage .btn-r-ulangi');if(bu)bu.style.display=toNo?'none':'';}catch(e){}
   goTo('resultPage');
   // Tambah setelah: goTo('resultPage');
 if(isReview){
@@ -9642,13 +9786,13 @@ if(isReview){
   addNotif('📝', `Paket ${activeSet} Selesai`,
     `Skor: ${s.total}/${s.mTot} · TWK:${s.twk} TIU:${s.tiu} TKP:${s.tkp}`);
 } else {
-  addNotif('⏰', 'Simulasi Selesai',
+  addNotif('⏰', toNo?`Try Out ${toNo} Selesai`:'Try Out Selesai',
     `Skor: ${s.total} · ${pass.all?'✅ Lulus PG':'❌ Belum lulus PG'}`);
 }
   checkNewAchievements();
 }
 function restartQuiz(){if(lastReviewMode)startReviewQuiz(lastReviewMode,lastReviewKat);else if(katMode)startQuizKategori(katMode.id,katMode.kat);else if(activeSet>0)startQuiz(activeSet);else goTo('homePage');}
-function backToHome(){if(timerInterval){clearInterval(timerInterval);timerInterval=null;}simulasiMode=false;goTo('homePage');refreshHomeStats();}
+function backToHome(){if(timerInterval){clearInterval(timerInterval);timerInterval=null;}simulasiMode=false;tryoutNo=0;toDeadline=0;goTo('homePage');refreshHomeStats();}
 function renderEvalOptions(q,userIdx){
   if(q.isTKP){
     const mS=Math.max(...q.optionScores);
