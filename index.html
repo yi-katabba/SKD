@@ -2680,6 +2680,24 @@ html.dark #quizCepatPage .qc-cat-card,html.dark #quizCepatSubPage .qcs-row,html.
 #peringkatPage .rk-mine-item:last-child{border-bottom:1px solid color-mix(in srgb,#4C8DFF 25%,#fff);margin-bottom:0;}
 #peringkatPage .rk-mine-rk{padding:5px 11px;border-radius:12px;background:color-mix(in srgb,#4C8DFF 14%,#fff);color:#1D4ED8;}
 html.dark #peringkatPage .rk-card,html.dark #peringkatPage .rk-row,html.dark #peringkatPage .rk-mine-item{background:#1E2338;border-color:rgba(255,255,255,.06);}
+
+/* ---- Peringkat: tampilan PC = 3 kolom (Filter | Papan peringkat | Peringkat saya) ---- */
+@media (min-width:900px) and (hover:hover) and (pointer:fine){
+  #peringkatPage .rk-wrap{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);
+    column-gap:18px;align-items:start;grid-template-rows:auto 1fr;
+  }
+  #peringkatPage .rk-wrap > .rk-card{margin-bottom:0;}
+  /* kolom 1: filter, lalu kotak "peringkat kamu" di bawahnya */
+  #peringkatPage .rk-wrap > .rk-c-filter{grid-column:1;grid-row:1;}
+  #peringkatPage #rkMeBox{grid-column:1;grid-row:2;margin-top:12px;}
+  #peringkatPage #rkMeBox:empty{display:none;}
+  #peringkatPage #rkMeBox .rk-me,#peringkatPage #rkMeBox .rk-card{margin-bottom:0;}
+  /* kolom 2: papan peringkat (paling lebar) */
+  #peringkatPage .rk-wrap > .rk-c-papan{grid-column:2;grid-row:1 / span 2;}
+  /* kolom 3: peringkat saya di semua latihan & Try Out */
+  #peringkatPage .rk-wrap > .rk-c-mine{grid-column:3;grid-row:1 / span 2;}
+}
 /* ---- Kartu unduh APK (hanya tampil di versi web) ---- */
 .apk-card{display:none;background:linear-gradient(135deg,#0D47A1 0%,#1976D2 60%,#26A69A 100%);color:#fff;border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 8px 22px rgba(13,71,161,.28);position:relative;overflow:hidden;}
 .apk-card.show{display:block;}
@@ -4836,7 +4854,7 @@ html.dark .to-note{background:#3A2F14;color:#FFE0B2;}
     </div>
     <div style="height:54px;"></div>
     <div class="rk-wrap">
-      <div class="rk-card">
+      <div class="rk-card rk-c-filter">
         <div class="rk-title">Lihat peringkat</div>
         <div class="rk-chips" id="rkJenis"></div>
         <div id="rkPaketOpts"><select class="rk-select" id="rkPaketSel" onchange="rkSet_('paket',this.value)"></select><div class="rk-chips" id="rkKatChips" style="margin-bottom:0;"></div></div>
@@ -4844,8 +4862,8 @@ html.dark .to-note{background:#3A2F14;color:#FFE0B2;}
         <div id="rkQcOpts" style="display:none;"><div class="rk-chips" id="rkQcCatChips"></div><select class="rk-select" id="rkQcSubSel" onchange="rkSet_('qcSub',this.value)"></select><div class="rk-chips" id="rkQcMenitChips" style="margin-bottom:0;"></div></div>
       </div>
       <div id="rkMeBox"></div>
-      <div class="rk-card"><div class="rk-title" id="rkListTitle">Papan peringkat</div><div id="rkList"></div></div>
-      <div class="rk-card"><div class="rk-title">Peringkat saya di semua latihan &amp; Try Out</div><div id="rkMine"></div></div>
+      <div class="rk-card rk-c-papan"><div class="rk-title" id="rkListTitle">Papan peringkat</div><div id="rkList"></div></div>
+      <div class="rk-card rk-c-mine"><div class="rk-title">Peringkat saya di semua latihan &amp; Try Out</div><div id="rkMine"></div></div>
     </div>
   </div>
 </div>
@@ -9127,6 +9145,38 @@ function toProgSave_(){
   if(!tryoutNo||!questions.length)return;
   toLsSet_(toKey_('prog',tryoutNo),{mulai:toMulaiTs,n:questions.length,ans:userAnswers,sc:userScores,cur:curQ});
 }
+// ---- selaraskan data lokal dengan server (sheet "TryOutPeserta" = sumber kebenaran) ----
+// Kalau baris peserta dihapus di sheet, penanda "selesai", hasil, dan progres di perangkat ikut dibersihkan,
+// sehingga Try Out kembali tampil seperti belum dikerjakan.
+function toLokalReset_(no,hanyaSelesai){
+  try{
+    localStorage.removeItem(toKey_('selesai',no));localStorage.removeItem(toKey_('hasil',no));
+    if(!hanyaSelesai)localStorage.removeItem(toKey_('prog',no));
+  }catch(e){}
+}
+function toSelaraskan_(r){
+  if(!r||!r.ok)return false;
+  const id=getLoggedInId();if(!id)return false;
+  const saya=r.saya||{},antre=toLsGet_(TO_QUEUE_KEY)||[];
+  const awalan=['selesai','hasil','prog'].map(j=>'skd_to_'+j+'_'+id+'_');
+  const daftar=new Set();
+  try{
+    for(let i=0;i<localStorage.length;i++){
+      const k=localStorage.key(i)||'';
+      for(const a of awalan){if(k.startsWith(a)){const n=Number(k.slice(a.length));if(n>0)daftar.add(n);}}
+    }
+  }catch(e){}
+  let berubah=false;
+  daftar.forEach(no=>{
+    if(tryoutNo===no)return;                                   // sedang mengerjakan: jangan disentuh
+    if(antre.some(x=>x.id===id&&x.no===no))return;             // hasil belum terkirim: biarkan toFlush_ yang memutuskan
+    const me=saya[no];
+    if(!me){toLokalReset_(no,false);berubah=true;}             // baris dihapus di sheet -> reset total
+    else if(!me.selesai&&toSelesaiLokal_(no)){toLokalReset_(no,true);berubah=true;}   // kolom selesai dikosongkan di sheet
+  });
+  if(berubah){try{rkCacheClear_();}catch(e){}}
+  return berubah;
+}
 // ---- status dari server ----
 async function toMuat_(){
   if(!getLoggedInId())return;
@@ -9135,7 +9185,7 @@ async function toMuat_(){
   if(navigator.onLine===false){toGagal=true;toMemuat=false;toRender_();return;}
   try{
     const r=await rkPost_({aksi:'tryoutstatus',id:getLoggedInId()},20000);
-    if(r&&r.ok){toStatus=r;toOffset=(Number(r.now)||Date.now())-Date.now();toGagal=false;toLsSet_(toKey_('status'),r);}
+    if(r&&r.ok){toStatus=r;toOffset=(Number(r.now)||Date.now())-Date.now();toGagal=false;toLsSet_(toKey_('status'),r);toSelaraskan_(r);}
     else toGagal=true;
   }catch(e){toGagal=true;}
   toMemuat=false;toRender_();
@@ -9189,6 +9239,13 @@ function toRender_(){
   for(let no=n;no>=1;no--)h+=toCardHtml_(no);
   box.innerHTML=h;
 }
+// Kembali ke aplikasi/tab saat sedang di halaman Try Out: ambil status terbaru (maks. sekali per 15 detik).
+let _toLastSync=0;
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden||currentPage!=='tryoutPage'||tryoutNo||toMemuat)return;
+  if(Date.now()-_toLastSync<15000)return;
+  _toLastSync=Date.now();toMuat_();
+});
 // ---- admin: buka / kunci ----
 async function toToggleKunci_(no){
   const st=toStatus;if(!st||!st.admin)return;
@@ -9285,7 +9342,7 @@ async function toFlush_(){
       if(it.id!==getLoggedInId())continue;
       const r=await toKirimItem_(it);
       if(r&&r.ok){toQueueDel_(it);toTandaiSelesai_(it);rkCacheClear_();}
-      else if(r&&r.error==='BELUM_MULAI'){toQueueDel_(it);}
+      else if(r&&r.error==='BELUM_MULAI'){toQueueDel_(it);toLokalReset_(it.no,false);try{rkCacheClear_();}catch(e){}}   // baris Try Out ini sudah tidak ada di server (dihapus di sheet)
       else break;   // offline / server sibuk: coba lagi nanti
     }
   }finally{_toFlushing=false;}
