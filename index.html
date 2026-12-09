@@ -5950,11 +5950,18 @@ function _skyPlaneSchedule(){
 function _skyEx(k,px,pos,op,anim){return `<div style="position:absolute;${pos}opacity:${op};"><div style="animation:${anim};">${_skyIc(k,px)}</div></div>`;}
 
 function updateHeaderAnim(){
-  if(_skyRaf) cancelAnimationFrame(_skyRaf);
+  if(_skyRaf){cancelAnimationFrame(_skyRaf);_skyRaf=null;}
   _buildSkyDOM();
   _skyInitVisibility();
-  _skyPaused = false;
-  _skyRaf = requestAnimationFrame(_skyLoop);
+  // Home sedang ditampilkan: header pasti terlihat. Lepas class 'sky-paused' (animasi CSS awan, burung,
+  // pesawat dll) -- sebelumnya hanya flag _skyPaused yang di-reset sehingga animasi CSS tetap beku.
+  _skyInView = true;
+  const wrap=document.getElementById('headerAnim');
+  if(wrap) wrap.classList.remove('sky-paused');
+  _skyPaused = !!document.hidden;
+  if(wrap && _skyPaused) wrap.classList.add('sky-paused');
+  _skyLastSlow = 0; _skyCW = 0; _skyCH = 0;
+  if(!_skyPaused) _skyRaf = requestAnimationFrame(_skyLoop);
 }
 
 function _buildSkyDOM(){
@@ -7062,22 +7069,6 @@ setTimeout(updAuto_, 3000);
 // -> getBadgeStats() memakainya saat aplikasi dibuka ulang (kalau tidak: ReferenceError/TDZ).
 const PASSING={TWK:65,TIU:80,TKP:166};
 
-// ========== INIT ==========
-(function initApp(){
-  const user = getLoggedInUser();
-  if(user){
-    // Mulai dari Home; halaman tujuan (kalau ada hash di URL) dibuka di akhir script lewat applyRoute_()
-    _showPage('homePage');
-    refreshHomeStats();
-    setRandomQuote();
-    updateHeaderAnim();
-    loadProgressFromServer();
-    history.replaceState({page:'homePage'},'',location.pathname+location.search);
-  } else {
-    _showPage('loginPage');
-    history.replaceState({page:'loginPage'},'','');
-  }
-})();
 
 // ========== PROGRES: LOCAL-ONLY (tidak disinkron ke server) ==========
 // Progres (skor, achievement, riwayat quiz) disimpan di localStorage device/
@@ -10095,6 +10086,26 @@ function clearAllNotif(){
 
 // Inisialisasi dot saat load
 updateNotifDot();
+
+// ========== INIT ==========
+// Dipindah ke sini (akhir script): initApp memanggil refreshHomeStats()/updateHeaderAnim() yang memakai const/let
+// yang dideklarasikan di bawah (PF_AVATARS, BADGE_TIERS, dst). Dipanggil lebih awal -> ReferenceError (TDZ)
+// yang menghentikan sisa script (header animasi jadi gradasi biru, latihan/materi tidak termuat).
+(function initApp(){
+  const user = getLoggedInUser();
+  if(user){
+    // Mulai dari Home; halaman tujuan (kalau ada hash di URL) dibuka di akhir script lewat applyRoute_()
+    _showPage('homePage');
+    refreshHomeStats();
+    setRandomQuote();
+    updateHeaderAnim();
+    loadProgressFromServer();
+    history.replaceState({page:'homePage'},'',location.pathname+location.search);
+  } else {
+    _showPage('loginPage');
+    history.replaceState({page:'loginPage'},'','');
+  }
+})();
 
 // ========== BUKA HALAMAN DARI URL SAAT LOAD ==========
 // Dijalankan paling akhir supaya semua fungsi/variabel (showMateri, openReviewPage, qcSubCat, dst.) sudah siap.
