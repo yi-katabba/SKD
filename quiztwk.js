@@ -126,55 +126,55 @@ var quizTWK= [
     pembahasan: ""
   },
   { // No 22
-    sub: "Pilar Negara", q: "Pancasila memiliki kedudukan sebagai dasar negara yang memiliki arti ...",
+    sub: "Empat Konsensus Kebangsaan", q: "Pancasila memiliki kedudukan sebagai dasar negara yang memiliki arti ...",
     opt: ["Pancasila sebagai lambang pemersatu masyarakat","Pancasila sebagai lambang persatuan dan kesatuan bangsa","Pancasila digunakan sebagai sumber informasi dan pengetahuan masyarakat.","Pancasila digunakan sebagai sumber tata kelakuan dan ketertiban masyarakat","Pancasila digunakan sebagai landasan untuk mengatur pemerintah dan penyelenggaraan negara"],
     a: 4,
     pembahasan: ""
   },
   { // No 23
-    sub: "Pilar Negara", q: "Tokoh yang kali pertama mengemukakan rumusan dasar Negara Indonesia adalah ...",
+    sub: "Empat Konsensus Kebangsaan", q: "Tokoh yang kali pertama mengemukakan rumusan dasar Negara Indonesia adalah ...",
     opt: ["Mr. Dr. Muh Yamin","Prof. Dr. Mr. Soepото","Ir. Soekarno","Drs. Moh. Hatta","Mr. Achmad Soebardjo"],
     a: 0,
     pembahasan: ""
   },
   { // No 24
-    sub: "Pilar Negara", q: "Usulan dasar Negara Indonesia yang dikemukakan oleh Prof. Dr. Soepomo berisi tentang....",
+    sub: "Empat Konsensus Kebangsaan", q: "Usulan dasar Negara Indonesia yang dikemukakan oleh Prof. Dr. Soepomo berisi tentang....",
     opt: ["perikebangsaan, musyawarah, persatuan, kekeluargaan, dan keadilan sosial","perikemanusiaan, kebangsaan, ketuhanan, keseimbangan dan per kerakyatan","persatuan, kekeluargaan, keseimbangan lahir dan batin, musyawarah, dan keadilan sosial","kesejahteraan rakyat, persatuan, kekeluargaan, keseimbangan, dan musyawarah","ketuhanan, kesejahteraan rakyat, persatuan, kekeluargaan, dan keseimbangan"],
     a: 2,
     pembahasan: ""
   },
   { // No 25
-    sub: "Pilar Negara", q: "Lima dasar negara yang diusulkan oleh Ir. Soekarno secara berurutan adalah ...",
+    sub: "Empat Konsensus Kebangsaan", q: "Lima dasar negara yang diusulkan oleh Ir. Soekarno secara berurutan adalah ...",
     opt: ["Ketuhanan Yang Maha Esa, kesejahteraan sosial, mufakat atau demokrasi, internasionalisme atau perikemanusiaan, kebangsaan Indonesia","Ketuhanan Yang Maha Esa, kebangsaan Indonesia, kesejahteraan sosial, internasionalisme atau perikemanusiaan mufakat, atau demokrasi","Ketuhanan Yang Maha Esa, kebangsaan Indonesia, kesejahteraan sosial, mufakat atau demokrasi, internasionalisme atau perikemanusiaan","kebangsaan Indonesia, internasionalisme atau perikemanusiaan, mufakat atau demokrasi, kesejahteraan sosial, dan Ketuhanan Yang Maha Esa","kebangsaan Indonesia, internasionalisme atau perikemanusiaan, Ketuhanan Yang Maha Esa, kesejahteraan sosial, mufakat atau demokrasi"],
     a: 3,
     pembahasan: ""
   },
   { // No 26
-    sub: "Pilar Negara", q: "Berikut beberapa nama tokoh yang termasuk dalam Panitia Sembilan, kecuali ...",
+    sub: "Empat Konsensus Kebangsaan", q: "Berikut beberapa nama tokoh yang termasuk dalam Panitia Sembilan, kecuali ...",
     opt: ["Ir. Soekarno, Drs. Moh. Hatta, Abikusno Tjokrosujoso","K.H. Wachid Hasyim, Mr. Muh. Yamin, Mr. A.A. Maramis","Ki Bagus Hadikusumo, Oto Iskandar Dinata, Sutardjo Kartohadikusumo","H. Agus Salim, Ir. Soekarno, Drs. Moh. Hatta","Ki Bagus Hadikusumo, H. Agus Salim, Mr. Muh Yasmin"],
     a: 2,
     pembahasan: ""
   },
   { // No 27
-    sub: "Pilar Negara", q: "Pancasila ditetapkan menjadi dasar falsafah atau ideologi Republik Indonesia pada ...",
+    sub: "Empat Konsensus Kebangsaan", q: "Pancasila ditetapkan menjadi dasar falsafah atau ideologi Republik Indonesia pada ...",
     opt: ["14 Juli 1945","18 Agustus 1945","10 Juli 1945","31 Mei 1945","29 Mei 1945"],
     a: 1,
     pembahasan: ""
   },
   { // No 28
-    sub: "Pilar Negara", q: "Rumusan Pancasila yang resmi terdapat dalam ...",
+    sub: "Empat Konsensus Kebangsaan", q: "Rumusan Pancasila yang resmi terdapat dalam ...",
     opt: ["Piagam Jakarta","teks Proklamasi","pidato Ir. Soekarno","sidang BPUPKI","Pembukaan UUD 1945"],
     a: 4,
     pembahasan: ""
   },
   { // No 29
-    sub: "Pilar Negara", q: "Makna Pancasila ditinjau dari dimensi teologis adalah ...",
+    sub: "Empat Konsensus Kebangsaan", q: "Makna Pancasila ditinjau dari dimensi teologis adalah ...",
     opt: ["dimensi Pancasila yang menunjukkan bahwa pembangunan mempunyai cita-cita Proklamasi 1945","dimensi yang menunjukkan bahwa dalam Pancasila manusia dan martabat manusia mempunyai kedudukan yang sentral","dimensi yang menempatkan manusia tidak secara individualis","dimensi yang berisi nilai-nilai luhur","dimensi yang berisi cita-cita atau pandangan hidup"],
     a: 0,
     pembahasan: ""
   },
   { // No 30
-    sub: "Pilar Negara", q: "Secara terminologi Pancasila memiliki arti ...",
+    sub: "Empat Konsensus Kebangsaan", q: "Secara terminologi Pancasila memiliki arti ...",
     opt: ["lima asas dasar","dasar yang memiliki lima sandi","lima tata laku","lima yang utama","tingkah laku baik"],
     a: 0,
     pembahasan: ""
