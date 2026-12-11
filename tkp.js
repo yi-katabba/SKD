@@ -1,32 +1,16 @@
-// Materi TKP — bersumber dari Materi_TKP.docx (6 tema/kategori).
-// Tiap objek di "kategori" = 1 tab di halaman Materi. Untuk mengubah isi, edit HTML di dalam `konten`.
+// Materi TKP — 6 tab sesuai sublabel soal Paket 6 dan 7 dan kisi-kisi SKD 2026:
+// Pelayanan Publik, Jejaring Kerja, Sosial Budaya, Adaptasi TIK, Profesionalisme, Anti Radikalisme.
 var materiTKP = {
   judul: "TKP — Tes Karakteristik Pribadi",
   konten: "",
   kategori: [
     {
-      id: "tema2",
-      nama: "Profesionalisme",
-      konten: `
-<p>Menurut Kamus Besar Bahasa Indonesia (KBBI), arti kata profesionalisme adalah mutu, kualitas, dan tindak tanduk seseorang yang merupakan ciri khusus suatu profesi atau orang yang profesional. Profesionalisme sendiri diambil dari kata dasar "profesional" di mana seseorang atau karyawan tentu saja harus bertindak dan berperilaku sesuai pekerjaan dan profesi mereka di dalam lingkup kerja. Profesionalisme yang di maksud adalah bagaimana seorang karyawan bisa menempatkan dirinya selama berada dalam lingkup kerja maupun luar lingkup kerja. Bagaimana seorang karyawan bisa menyelesaikan pekerjaan dengan penuh tanggung jawab, tepat waktu dan memiliki nilai integritas. Integritas sendiri dapat berkaitan dengan sifat dan karakter dari seseorang. Salah satu hal yang harus diperhatikan oleh karyawan juga bagaimana dia bisa memanajemen emosi serta pikirannya atau membedakan hal pribadi dengan pekerjaan.</p>
-<p>Beberapa poin penting pelayanan publik yang perlu diperhatikan sebagai berikut:</p>
-<h3>1. Integritas</h3>
-<p>Menurut Kamus Besar Bahasa Indonesia (KBBI), integritas diartikan sebagai mutu, sifat, atau keadaan yg menunjukkan kesatuan yang utuh sehingga memiliki potensi dan kemampuan yg memancarkan kewibawaan dan kejujuran. Seorang karyawan harus memiliki sifat inegritas yang tercermin dari kepatuhan terhadap peraturan perusahaan, bertanggung jawab terhadap pekerjaan, serta semangat untuk terus belajar.</p>
-<h3>2. Keuletan</h3>
-<p>Seorang yang profesional tidak boleh mudah berputus asa dalam menyelesaikan tanggung jawab. Keuletas seseorang dalam pekerjaan akan menambah kualitas personal seseorang serta bagus bagi tercapainya tujuan dan cita-cita perusahaan.</p>
-<h3>3. Komitmen Terhadap Organisasi</h3>
-<p>Komitmen dalam organisasi adalah rasa terikat dan tunduk terhadap kepentingan organisasi atau perusahaan. Agar organisasi dapat berjalan sesuai harapan, diperlukan komitmen dari masing-masing individu yang terlibat. Tanpa adanya komitmen, jalannya organisasi akan timpang.</p>
-<h3>4. Semangat Berprestasi</h3>
-<p>Prestasi adalah aspek penting dalam sisi profesionalisme. Seseorang karyawan memiliki semangat berprestasi akan tercermin dari kinerja yang baik serta keinginan untuk terus mengembangkan diri dan belajar.</p>
-<h3>5. Etos Kerja Unggul</h3>
-<p>Etos kerja adalah sebuah nilai yang didasarkan pada kerja keras dan ketekunan. Seseorang yang memiliki etos kerja unggul akan selalu bekerja keras terhadap beban kerja yang diberikan serta tekun dalam proses penyelesaian tugas dan mengutamakan kualitas.</p>
-<div class="info-box"><p><strong>🔑 Kata Kunci Mengerjakan Soal Profesionalisme</strong></p><p>integritas, semangat berprestasi, mampu menyusun rencana kerja, mampu meningkatkan kinerja, keuletan, dan semangat belajar.</p></div>
-`
-    },
-    {
       id: "tema1",
       nama: "Pelayanan Publik",
       konten: `
+<blockquote class="kisi">
+<p><strong>Kisi-kisi SKD 2026 – Pelayanan Publik:</strong> Mampu menampilkan kemampuan dalam memberikan pelayanan terbaik kepada publik sesuai dengan tugasnya melalui sikap yang ramah, respons yang cekatan, pelayanan tanpa pamrih, serta upaya untuk memperbaiki kualitas pelayanan secara berkesinambungan.</p>
+</blockquote>
 <p>Menurut UU No 25 Tahun 2009, Pelayanan publik adalah kegiatan atau rangkaian kegiatan dalam rangka pemenuhan kebutuhan pelayanan sesuai dengan peraturan perundang-undangan bagi setiap warga negara dan penduduk atas barang, jasa, dan/atau pelayanan administratif yang disediakan oleh penyelenggara pelayanan publik. Ruang lingkup pelayanan publik menurut Undang-Undang Pelayanan Publik meliputi pelayanan barang publik dan jasa publik serta pelayanan administratif yang diatur dalam peraturan perundang-undangan. Dalam ruang lingkup tersebut, termasuk pendidikan, pengajaran, pekerjaan dan usaha, tempat tinggal, komunikasi dan informasi, lingkungan hidup, kesehatan, jaminan sosial, energi, perbankan, perhubungan, sumber daya alam, pariwisata, dan sektor strategis lainnya.</p>
 <p>Beberapa poin penting pelayanan publik yang perlu diperhatikan sebagai berikut:</p>
 <h3>1. Berorientasi Pada Pelayanan</h3>
@@ -43,9 +27,12 @@ var materiTKP = {
 `
     },
     {
-      id: "tema3",
+      id: "tema2",
       nama: "Jejaring Kerja",
       konten: `
+<blockquote class="kisi">
+<p><strong>Kisi-kisi SKD 2026 – Jejaring Kerja:</strong> Mampu membangun dan memelihara kolaborasi internal dan eksternal yang mendorong peran aktif berbagai pihak dalam rangka mencapai tujuan organisasi.</p>
+</blockquote>
 <p>Jejaring kerja adalah suatu sistem yang digunakan oleh individu atau organisasi untuk berkomunikasi, berkolaborasi, dan berbagi informasi dalam lingkup kerja. Dalam dunia kerja seorang karyawan pasti memiliki interaksi dengan rekan kerja baik secara horizontal maupun vertikal, untuk itu penting bagi tiap organisasi dan tiap karyawan harus memperhatikan jejaring yang dimiliki agar terjalin interaksi yang harmonis dan sinergis.</p>
 <p>Beberapa poin penting pelayanan publik yang perlu diperhatikan sebagai berikut:</p>
 <h3>1. Kerjasama</h3>
@@ -62,9 +49,12 @@ var materiTKP = {
 `
     },
     {
-      id: "tema5",
+      id: "tema3",
       nama: "Sosial Budaya",
       konten: `
+<blockquote class="kisi">
+<p><strong>Kisi-kisi SKD 2026 – Sosial Budaya:</strong> Mampu membangun hubungan sosial yang positif dengan orang lain, didasari penghargaan terhadap keragaman latar belakang sosial budaya untuk mewujudkan komunitas sosial yang harmonis dan terintegrasi.</p>
+</blockquote>
 <p>Manusia adalah makhluk sosial, yang artinya tidak bisa hidup sendiri dan harus selalu berdampingan dengan orang lain untuk memenuhi kebutuhan hidupnya. Dalam poses menjalankan kehidupannya, manusia menghasilkan kebudayaan, yang mana kebudayaan tersebut menjadi ciri khas manusia atau kelompok manusia tertentu. Sosial budaya merupakan suatu hal kompleks yang mencakup pengetahuan, kepercayaan, kesenian, moral hukum, adat istiadat, dan kemampuan serta kebiasaan-kebiasaan yang didapatkan manusia sebagai anggota masyarakat. Kebudayaan dapat berbeda antar satu masyarakat dan masyarakat yang lain, maka tiap anggota masyarakat harus saling menghargai dan menghormati seluruh kebudayaan yang ada.</p>
 <p>Beberapa poin penting sosial budaya yang perlu diperhatikan sebagai berikut:</p>
 <h3>1. Tanggap Terhadap Perbedaan Budaya</h3>
@@ -78,8 +68,11 @@ var materiTKP = {
     },
     {
       id: "tema4",
-      nama: "Teknologi Informasi dan Komunikasi",
+      nama: "Adaptasi TIK",
       konten: `
+<blockquote class="kisi">
+<p><strong>Kisi-kisi SKD 2026 – Adaptasi TIK:</strong> Mampu menyesuaikan diri terhadap perkembangan dan perubahan teknologi informasi dan komunikasi melalui penerimaan serta pemanfaatan TIK secara bijak guna mempermudah penyelesaian tugas dengan tetap mematuhi prinsip-prinsip etis yang relevan.</p>
+</blockquote>
 <p>Teknologi informasi dan komunikasi (TIK) adalah istilah yang digunakan untuk menggambarkan berbagai teknologi yang digunakan untuk mengumpulkan, menyimpan, mengirim, dan memproses informasi secara elektronik. TIK mencakup berbagai alat dan sistem yang digunakan dalam komunikasi dan pertukaran informasi, termasuk komputer, telekomunikasi, internet, perangkat seluler, perangkat lunak, dan infrastruktur jaringan. Teknologi informasi dan komunikasi memiliki peranan yang sangat penting dalam masyarakat modern dan memiliki dampak yang signifikan dalam berbagai aspek kehidupan, termasuk komunikasi, pendidikan, bisnis, pemerintahan, kesehatan, dan hiburan. Pengaplikasian teknologi informasi pada dunia kerja akan memudahkan dan mempercepat proses penyelesaian pekerjaan.</p>
 <p>Beberapa poin penting terkait teknologi informasi dan komunikasi sebagai berikut:</p>
 <h3>1. Pencarian Informasi</h3>
@@ -89,12 +82,47 @@ var materiTKP = {
 <h3>3. Aktif Mempelajari Teknologi Terbaru</h3>
 <p>Mempelajari teknologi terbaru menjadi keharusan di era digital yang terus berkembang pesat. Ada beberapa alasan pentingnya keharusan mempelajari teknologi terbaru seperti meningkatkan produktivitas, meningkatkan daya saing di pasar kerja, serta sebagai bentuk inovasi dan kreativitas dalam dunia kerja.</p>
 <div class="info-box"><p><strong>🔑 Kata Kunci Mengerjakan Soal Teknologi Informasi dan Komunikasi</strong></p><p>kemampuan menyaring informasi dan penggunaan media sosial secara positif dan bijak, kemampuan penggunaan teknologi, dan kemauan mempelajari teknologi terbaru.</p></div>
+
+<h3>4. PRINSIP ETIS PEMANFAATAN TIK</h3>
+<p>Adaptasi terhadap TIK tidak hanya menerima dan memanfaatkan teknologi, tetapi juga menggunakannya secara bijak dan sesuai prinsip etis.</p>
+<blockquote>
+<p>1. Menjaga kerahasiaan data pribadi dan data instansi, tidak membagikan kata sandi.</p>
+<p>2. Memverifikasi informasi sebelum membagikannya dan tidak menyebarkan hoaks.</p>
+<p>3. Menghormati hak cipta dan tidak membajak karya orang lain.</p>
+<p>4. Menggunakan media sosial dan aplikasi kerja secara santun dan sesuai ketentuan.</p>
+<p>5. Memanfaatkan teknologi baru (aplikasi, kecerdasan buatan) untuk mempermudah tugas dengan tetap bertanggung jawab atas hasil kerja.</p>
+</blockquote>
+`
+    },
+    {
+      id: "tema5",
+      nama: "Profesionalisme",
+      konten: `
+<blockquote class="kisi">
+<p><strong>Kisi-kisi SKD 2026 – Profesionalisme:</strong> Mampu menampilkan keahlian dalam bidangnya, mengedepankan akuntabilitas dan integritas, serta menunjukkan komitmen dalam bekerja dan berkontribusi dalam organisasi.</p>
+</blockquote>
+<p>Menurut Kamus Besar Bahasa Indonesia (KBBI), arti kata profesionalisme adalah mutu, kualitas, dan tindak tanduk seseorang yang merupakan ciri khusus suatu profesi atau orang yang profesional. Profesionalisme sendiri diambil dari kata dasar "profesional" di mana seseorang atau karyawan tentu saja harus bertindak dan berperilaku sesuai pekerjaan dan profesi mereka di dalam lingkup kerja. Profesionalisme yang di maksud adalah bagaimana seorang karyawan bisa menempatkan dirinya selama berada dalam lingkup kerja maupun luar lingkup kerja. Bagaimana seorang karyawan bisa menyelesaikan pekerjaan dengan penuh tanggung jawab, tepat waktu dan memiliki nilai integritas. Integritas sendiri dapat berkaitan dengan sifat dan karakter dari seseorang. Salah satu hal yang harus diperhatikan oleh karyawan juga bagaimana dia bisa memanajemen emosi serta pikirannya atau membedakan hal pribadi dengan pekerjaan.</p>
+<p>Beberapa poin penting pelayanan publik yang perlu diperhatikan sebagai berikut:</p>
+<h3>1. Integritas</h3>
+<p>Menurut Kamus Besar Bahasa Indonesia (KBBI), integritas diartikan sebagai mutu, sifat, atau keadaan yg menunjukkan kesatuan yang utuh sehingga memiliki potensi dan kemampuan yg memancarkan kewibawaan dan kejujuran. Seorang karyawan harus memiliki sifat inegritas yang tercermin dari kepatuhan terhadap peraturan perusahaan, bertanggung jawab terhadap pekerjaan, serta semangat untuk terus belajar.</p>
+<h3>2. Keuletan</h3>
+<p>Seorang yang profesional tidak boleh mudah berputus asa dalam menyelesaikan tanggung jawab. Keuletas seseorang dalam pekerjaan akan menambah kualitas personal seseorang serta bagus bagi tercapainya tujuan dan cita-cita perusahaan.</p>
+<h3>3. Komitmen Terhadap Organisasi</h3>
+<p>Komitmen dalam organisasi adalah rasa terikat dan tunduk terhadap kepentingan organisasi atau perusahaan. Agar organisasi dapat berjalan sesuai harapan, diperlukan komitmen dari masing-masing individu yang terlibat. Tanpa adanya komitmen, jalannya organisasi akan timpang.</p>
+<h3>4. Semangat Berprestasi</h3>
+<p>Prestasi adalah aspek penting dalam sisi profesionalisme. Seseorang karyawan memiliki semangat berprestasi akan tercermin dari kinerja yang baik serta keinginan untuk terus mengembangkan diri dan belajar.</p>
+<h3>5. Etos Kerja Unggul</h3>
+<p>Etos kerja adalah sebuah nilai yang didasarkan pada kerja keras dan ketekunan. Seseorang yang memiliki etos kerja unggul akan selalu bekerja keras terhadap beban kerja yang diberikan serta tekun dalam proses penyelesaian tugas dan mengutamakan kualitas.</p>
+<div class="info-box"><p><strong>🔑 Kata Kunci Mengerjakan Soal Profesionalisme</strong></p><p>integritas, semangat berprestasi, mampu menyusun rencana kerja, mampu meningkatkan kinerja, keuletan, dan semangat belajar.</p></div>
 `
     },
     {
       id: "tema6",
       nama: "Anti Radikalisme",
       konten: `
+<blockquote class="kisi">
+<p><strong>Kisi-kisi SKD 2026 – Antiradikalisme:</strong> Dapat berpikir dan bertindak secara bijak, menolak segala bentuk perilaku kekerasan dan/atau pemaksaan kehendak atas keyakinan pribadi (agama, politik, aliran), serta menerima perbedaan ideologi yang tidak bertentangan dengan ideologi bangsa.</p>
+</blockquote>
 <p>Radikalisme adalah pandangan atau sikap yang ditandai dengan pendekatan atau tindakan ekstrem dalam mencapai tujuan politik, sosial, agama, atau ideologi tertentu. Radikalisme sering kali melibatkan penolakan terhadap sistem atau norma yang ada, serta kecenderungan untuk mengadopsi solusi-solusi yang drastis dan mengubah tatanan sosial yang ada.</p>
 <p>Sikap anti radikalisme adalah pandangan atau sikap yang menentang dan menolak pendekatan atau tindakan ekstrem dalam mencapai tujuan politik, sosial, agama, atau ideologi tertentu. Sikap ini mengedepankan prinsip-prinsip toleransi, dialog, pemahaman, dan perdamaian dalam menyelesaikan perbedaan dan konflik.</p>
 <p>Untuk mengatasi radikalisme yang berpotensi berbahaya, diperlukan pendekatan yang holistik yang mencakup pendidikan, dialog antaragama, penegakan hukum yang adil, serta penyelesaian masalah sosial dan politik yang mendasarinya. Upaya pencegahan dan deradikalisasi juga penting untuk mengurangi pengaruh radikalisme ekstrem dan mempromosikan perdamaian serta keselamatan masyarakat secara keseluruhan.</p>

@@ -1,13 +1,419 @@
-// Materi TWK — bersumber dari Materi_TWK.docx (7 tema sesuai kisi-kisi KEPMENPAN-RB No. 321 Th. 2024).
-// Tiap objek di "kategori" = 1 tab di halaman Materi. Untuk mengubah isi, edit HTML di dalam `konten`.
+// Materi TWK — disesuaikan dengan kategori & sublabel soal Paket 6 dan 7 (kisi-kisi SKD 2026).
+// 5 tab = 5 sublabel: Nasionalisme, Integritas, Bela Negara, Empat Konsensus Kebangsaan, Bahasa Indonesia.
+// Di dalam tab: <h2> = sub-sublabel, <h3>/<h4> = topik. Untuk mengubah isi, edit HTML di dalam `konten`.
 var materiTWK = {
   judul: "TWK — Tes Wawasan Kebangsaan",
   konten: "",
   kategori: [
     {
       id: "tema1",
-      nama: "Implementasi Pancasila",
+      nama: "Nasionalisme",
       konten: `
+<blockquote class="kisi">
+<p><strong>Kisi-kisi SKD 2026 – Nasionalisme:</strong> Mengukur kemampuan memahami, menghayati, dan mengaktualisasikan nilai-nilai nasionalisme yang diwujudkan melalui sikap cinta tanah air, kesadaran berbangsa dan bernegara, penghargaan terhadap keberagaman, serta komitmen menjaga persatuan dan kesatuan bangsa dalam rangka mewujudkan cita-cita dan tujuan nasional dengan tetap mempertahankan identitas nasional.</p>
+</blockquote>
+<h3>1. PENGERTIAN NASIONALISME</h3>
+<blockquote>
+<p>a. Nasionalisme adalah suatu sikap politik dari masyarakat suatu bangsa yang mempunyai kesamaan kebudayaan, dan wilayah serta kesamaan cita-cita dan tujuan, dengan itu masyarakat suatu bangsa akan merasakan adanya kesetiaan yang mendalam kepada bangsa itu sendiri.</p>
+<p>b. Menurut Kamus Besar Bahasa Indonesia (KBBI), nasionalisme adalah paham (ajaran) untuk mencintai bangsa dan negara sendiri.</p>
+<p>c. Nasionalisme merupakan suatu sikap politik atau pemahaman dari masyarakat suatu bangsa yang memiliki keselarasan kebudayaan dan wilayah. Juga memiliki kesamaan cita-cita dan tujuan sehingga timbul rasa ingin mempertahankan negaranya, baik dari internal maupun eksternal.</p>
+<p>d. Kesadaran keanggotaan dalam suatu bangsa yang secara potensial atau aktual bersama-sama mencapai, mempertahankan, dan mengabadikan identitas, integritas, kemakmuran, dan kekuatan bangsa itu; semangat kebangsaan</p>
+</blockquote>
+<p><strong>Kata kunci = KESETIAAN karena ada kesamaan dan mempertahankan IDENTITAS.</strong></p>
+<h3>2. SEJARAH KONGRES PEMUDA I</h3>
+<p>Kongres Pemuda I dilaksanakan pada tanggal 30 April hingga 2 Mei tahun 1926. Kongres ini juga disebut sebagai Het Eerste Indonesisch Jeugd Congres atau Kerapatan Besar Pada Pemuda Indonesia. Kongres ini didorong oleh pemuda dari Perhimpunan Pelajar-Pelajar Indonesia (PPPI).</p>
+<p>Pembukaan Kongres Pemuda I dilaksanakan di gedung Bappenas, Jakarta. Dalam kongres ini terdapat tiga pertemuan yang dilaksanakan.</p>
+<p>Pada pertemuan pertama kongres dipimpin oleh Mohammad Tabrani yang membukanya dengan pidato. Pertemuan pertama ini berlangsung pada 30 April 1926. Beliau memberi pidato sebagai penyemangat pemuda bangsa untuk melepaskan diri dari kolonialisme.</p>
+<p>Pertemuan kedua pada 1 Mei 1926 dilaksanakan kembali dengan membahas topik berkaitan dengan kedudukan perempuan yang dihadiri oleh banyak pembicara perempuan.</p>
+<p>Kemudian keesokan harinya, dilaksanakan pertemuan ketiga yang membahas mengenai penggunaan Bahasa Melayu yang dipimpin oleh Moh. Yamin.</p>
+<p>Para pemuda diberi tugas untuk mengembangkan bahasa daerahnya masing-masing. Dalam kongres itu juga membicarakan tentang kewajiban agama dalam pergerakan kebangsaan yang antara lain berisi anjuran akan bersikap toleran terhadap agama lain yang berbeda.</p>
+<h4>Tujuan Kongres Pemuda I</h4>
+<p>Terdapat beberapa tujuan dari diadakannya Kongres Pemuda I ini, antara lain:</p>
+<blockquote>
+<p>a. Mencari jalan membina perkumpulan pemuda yang tunggal</p>
+<p>b. Memajukan persatuan dan kesatuan bangsa Indonesia</p>
+<p>c. Menguatkan hubungan antara sesama perkumpulan pemuda kebangsaan</p>
+<p>d. Membentuk badan pusat bagi seluruh organisasi kedaerahan</p>
+<p>e. Membangkitkan semangat kerja antar pemuda Indonesia</p>
+<p>f. Membentuk dasar kemerdekaan Indonesia</p>
+</blockquote>
+<h4>Hasil Kongres Pemuda I</h4>
+<p>Dari rangkaian rapat yang telah dilaksanakan Kongres Pemuda I, dihasilkan beberapa keputusan penting bagi bangsa Indonesia. Beberapa hasil tersebut, antara lain:</p>
+<blockquote>
+<p>a. Kemerdekaan Indonesia menjadi hal yang ideal bagi seluruh pemuda Indonesia</p>
+<p>b. Segala perserikatan pemuda harus berupaya menuju mempersatukan diri dalam satu perkumpulan</p>
+<p>c. Cita-cita Indonesia merdeka menjadi cita-cita bagi seluruh pemuda Indonesia</p>
+<p>d. Organisasi pemuda digunakan sebagai wadah untuk mengakui dan menerima cita-cita persatuan bangsa Indonesia.</p>
+</blockquote>
+<h3>3. ALASAN KONGRES PEMUDA I GAGAL</h3>
+<p>Sayangnya, Kongres Pemuda I tidak membuahkan hasil usai Ketua Kongres, Muhammad Tabrani, tidak bersepakat dengan Mohammad Yamin. Adapun masalah yang tidak disepakati terkait penerapan bahasa Melayu sebagai bahasa persatuan.</p>
+<p>Anggapannya, tanah air dan bangsa Indonesia harus menggunakan bahasa yang juga disebut dengan bahasa Indonesia. Selain itu, alasan lain mengapa Kongres Pemuda I belum berhasil yakni karena masing-masing organisasi daerah masih memiliki keraguan satu sama lain, sehingga persatuan masih terhambat.</p>
+<p>Walaupun demikian, Kongres Pemuda I telah mencoba menerapkan ide satu nusa, satu bangsa, dan satu bahasa. Adapun hasil dari Kongres Pemuda I adalah Cita-cita Indonesia merdeka menjadi cita-cita seluruh pemuda Indonesia. Selain itu, seluruh pemuda berupaya menggalang persatuan organisasi pemuda dalam satu wadah</p>
+<h3>4. SUMPAH PEMUDA</h3>
+<p>Keputusan Kongres Pemuda Kedua yang diselenggarakan pada tanggal 27-28 Oktober 1928 di Batavia (sekarang Jakarta) menghasilkan sumpah pemuda dengan menegaskan cita-cita akan "tanah air Indonesia", "bangsa Indonesia", dan "bahasa Indonesia". Keputusan tersebut menjadi dasar bagi setiap perkumpulan kebangsaan di Indonesia dan dipublikasikan melalui berbagai media surat kabar serta dibacakan dalam rapat-rapat perkumpulan.</p>
+<h4>Isi Sumpah Pemuda</h4>
+<p>Isi dari Kongres Sumpah Pemuda II pada tanggal 28 Oktober 1928 menggunakan ejaan Van Ophuijsen adalah sebagai berikut:</p>
+<ul>
+<li><p>Pertama: Kami poetra dan poetri Indonesia, mengakoe bertoempah darah jang satoe, tanah Indonesia.</p></li>
+<li><p>Kedoea: Kami poetra dan poetri Indonesia, mengakoe berbangsa jang satoe, bangsa Indonesia.</p></li>
+<li><p>Ketiga: Kami poetra dan poetri Indonesia mendjoendjoeng bahasa persatoean, bahasa Indonesia.</p></li>
+</ul>
+<h4>Makna Sumpah Pemuda</h4>
+<p>Makna dari Sumpah Pemuda sangatlah penting bagi bangsa Indonesia. Ikrar tersebut menggambarkan semangat kebersamaan, persatuan, dan cinta tanah air yang mendalam. Sumpah Pemuda memperlihatkan tekad kuat para pemuda Indonesia untuk memperjuangkan kemerdekaan dan merdeka dari penjajahan yang dilakukan oleh bangsa asing.</p>
+<h3>5. CIRI – CIRI NASIONALISME</h3>
+<blockquote>
+<p>a. Sudah ada persatuan dan kesatuan bangsa.</p>
+<p>b. Sifat perjuangan bersifat nasional.</p>
+<p>c. Tujuannya untuk mencapai kemerdekaan yang nantinya ingin mendirikan suatu negara merdeka yang kekuasaannya ditangani rakyat.</p>
+<p>d. Sudah ada organisasi modern dan bersifat nasional.</p>
+<p>e. Mengandalkan kekuatan otak (pikiran), dimana pendidikan sangat berperan untuk mencerdaskan kehidupan bangsa. (Drs. Sudiyo, 2002: 4)</p>
+</blockquote>
+<p>Semangat kebangsaan (nasionalisme) ditampung dalam Pancasila sila ke-3, yakni "Persatuan Indonesia" yang mempunyai ciri-ciri:</p>
+<blockquote>
+<p>a. Mencintai bangsa dan tanah air Indonesia.</p>
+<p>b. Rela berkorban demi bangsa dan negara.</p>
+<p>c. Bangga berbangsa dan bertanah air Indonesia.</p>
+<p>d. Menempatkan kepentingan bangsa dan negara diatas kepentingan pribadi dan golongan.</p>
+</blockquote>
+<h3>6. TUJUAN NASIONALISME</h3>
+<p>Pada dasarnya nasionalisme yang muncul di berbagai negara mempunyai tujuan sebagai berikut:</p>
+<blockquote>
+<p>a. Menjamin kemauan dan kekuatan mempertahankan masyarakat nasional melawan musuh dari luar sehingga melahirkan semangat rela berkorban.</p>
+<p>b. Menghilangkan Ekstremisme (tuntutan berlebihan) dari warga negara (individu dan kelompok).</p>
+<p>c. Menumbuhkan rasa cinta terhadap tanah air</p>
+<p>d. Menciptakan hubungan yang rukun dan harmonis, dan mempererat tali persaudaraan yang utuh.</p>
+</blockquote>
+<h3>7. CONTOH PRILAKU NASIONALISME</h3>
+<p>Contoh perilaku atau sikap nasionalisme dalam kehidupan sehari-hari:</p>
+<blockquote>
+<p>a. Memilih memakai produk dalam negeri: Ini adalah bentuk dukungan terhadap ekonomi nasional dan memperkuat identitas bangsa melalui kebanggaan terhadap produk lokal, seperti batik.</p>
+<p>b. Bangga sebagai warga negara Indonesia: Rasa bangga terhadap bangsa adalah bagian inti dari nasionalisme yang mendorong warga negara untuk berkontribusi positif.</p>
+<p>c. Menjaga nama baik negara dan persatuan: Menjaga reputasi dan keharmonisan bangsa baik di dalam maupun di luar negeri merupakan cerminan dari rasa cinta dan tanggung jawab terhadap negara.</p>
+<p>d. Memberikan pendidikan nasionalisme kepada anak-anak: Orang tua yang menanamkan nilai-nilai cinta kepada anak-anaknya berperan penting dalam melanjutkan semangat nasionalisme ke generasi berikutnya.</p>
+<p>e. Menghormati tanah air tanpa merendahkan bangsa lain: Sikap cinta tanah air seharusnya tidak diiringi dengan sikap meremehkan bangsa lain, sesuai dengan semangat nasionalisme yang inklusif.</p>
+<p>f. Mengawasi lingkungan dan interaksi anak: Orang tua yang peduli terhadap lingkungan sosial anaknya membantu menciptakan generasi yang menghargai perbedaan dan cinta tanah air.</p>
+<p>g. Menanamkan penghargaan terhadap jasa pahlawan: Sebagai pengajar mengajarkan anak-anak untuk menghormati para pahlawan dan mencintai tanah air adalah bentuk implementasi nasionalisme di bidang pendidikan.</p>
+<p>h. Mengadakan upacara bendera: Upacara bendera setiap hari Senin di sekolah atau instansi pemerintah adalah simbol penghormatan terhadap negara dan lambang nasional.</p>
+<p>i. Toleransi terhadap perbedaan: Nasionalisme yang sehat mencakup sikap menghargai perbedaan, baik itu dalam hal agama, suku, atau budaya.</p>
+<p>j. Melestarikan budaya Indonesia di kancah internasional: Mengenalkan dan melestarikan budaya Indonesia di dunia internasional adalah wujud nyata dari kebanggaan terhadap identitas bangsa.</p>
+</blockquote>
+<h3>8. PENGERTIAN PATRIOTISME</h3>
+<p>Patriotisme adalah semangat/jiwa cinta tanah air yang berupa sikap rela berkorban untuk kejayaan dan kemakmuran bangsanya.</p>
+<p>Menurut Kamus Besar Bahasa Indonesia (KBBI), patriotisme adalah sikap seseorang yang bersedia mengorbankan segala-galanya untuk kejayaan dan kemakmuran tanah airnya.</p>
+<p>Sementara menurut buku "Jiwa Patriotisme" oleh Sri Kartini (2020), patriotisme berasal dari kata patriot dan isme, artinya sifat kepahlawanan atau jiwa pahlawan. Adapun yang dimaksud dengan patriotisme dijelaskan menjadi beberapa pengertian.</p>
+<blockquote>
+<p>1) Patriotisme merupakan sikap seseorang yang bersedia mengorbankan segala-galanya untuk kejayaan dan kemakmuran tanah airnya, semangat cinta tanah air.</p>
+<p>2) Patriotisme adalah sikap yang berani, pantang menyerah, dan rela berkorban demi bangsa dan negara.</p>
+<p>3) Patriotisme adalah sikap dan perilaku seseorang yang dilakukan dengan penuh semangat, rela berkorban untuk kemerdekaan, kemajuan, kejayaan, dan kemakmuran bangsa.</p>
+</blockquote>
+<p><strong>Kata kunci = RELA BERKORBAN</strong></p>
+<h3>9. CIRI-CIRI PATRIOTISME</h3>
+<blockquote>
+<p>a. Cinta pada tanah air, bangsa, dan negara: Ini adalah ciri utama dari patriotisme. Rasa cinta terhadap tanah air menjadi dasar dari segala tindakan patriotik.</p>
+<p>b. Rela berkorban untuk kepentingan bangsa dan negara: Pengorbanan baik dalam bentuk waktu, tenaga, atau bahkan nyawa, adalah salah satu ciri esensial dari patriotisme. Ini menekankan dedikasi total untuk kejayaan negara.</p>
+<p>c. Menempatkan persatuan, kesatuan, dan keselamatan bangsa di atas kepentingan pribadi dan golongan: Patriotisme menekankan pada kepentingan bersama dan menempatkan bangsa dan negara di atas kepentingan pribadi. Ini mencerminkan sikap mendahulukan kepentingan nasional di atas segala hal lainnya.</p>
+<p>d. Berjiwa pembaharu: Patriotisme tidak hanya berarti mempertahankan kondisi yang ada tetapi juga membawa perubahan yang positif demi kemajuan bangsa. Sikap ini relevan dengan semangat membangun dan memajukan negara.</p>
+<p>e. Tidak mudah menyerah: Pantang menyerah dalam menghadapi tantangan demi kebaikan negara adalah salah satu ciri penting patriotisme. Ini menunjukkan kekuatan dan keberanian dalam memperjuangkan kepentingan nasional, meskipun dalam kondisi sulit.</p>
+</blockquote>
+<h3>10. TUJUAN PATRIOTISME</h3>
+<blockquote>
+<p>1. Mempertahankan kedaulatan dan integrasi negara.</p>
+<p>2. Membangun rasa persatuan dan kesatuan antara warga negara.</p>
+<p>3. Mendorong kemakmuran dan kesejahteraan bangsa.</p>
+<p>4. Menciptakan lingkungan yang aman dan damai bagi semua</p>
+</blockquote>
+<h3>11. CONTOH SIKAP PATRIOTISME</h3>
+<blockquote>
+<p>a. Rela berkorban untuk kepentingan bangsa dan negara: Contohnya, menjadi relawan dalam kegiatan bakti sosial, membantu korban bencana alam, atau bahkan bersedia mengikuti wajib militer jika negara memerlukan.</p>
+<p>b. Menjaga keamanan dan ketertiban lingkungan: Terlibat aktif dalam menjaga keamanan lingkungan sekitar dengan berpartisipasi dalam kegiatan ronda malam atau kegiatan warga lainnya.</p>
+<p>c. Membantu orang lain tanpa memandang suku, agama, atau golongan: Saling membantu antarwarga dalam berbagai situasi menunjukkan sikap peduli terhadap sesama warga negara yang mencerminkan cinta terhadap tanah air.</p>
+<p>d. Menggunakan produk lokal untuk mendukung ekonomi bangsa: Memilih membeli produk dalam negeri untuk mendukung perekonomian nasional dan meningkatkan kesejahteraan rakyat Indonesia.</p>
+<p>e. Mentaati peraturan lalu lintas dan hukum yang berlaku: Mematuhi undang-undang negara seperti peraturan lalu lintas dan aturan hukum lainnya, merupakan wujud dari rasa cinta tanah air dan tanggung jawab sebagai warga negara.</p>
+<p>f. Menghormati dan menghargai para pahlawan nasional: Menjaga dan merawat situs-situs bersejarah, serta mengajarkan nilai-nilai perjuangan kepada generasi muda merupakan bentuk penghargaan terhadap para pahlawan.</p>
+<p>g. Berperan aktif dalam pemilu: Menggunakan hak pilih dalam pemilu untuk memilih pemimpin yang dapat memperjuangkan kepentingan bangsa adalah salah satu bentuk patriotisme dalam berdemokrasi.</p>
+<p>h. Menggalakkan semangat gotong royong: Berpartisipasi dalam kegiatan kerja bakti untuk kepentingan umum, seperti membersihkan lingkungan atau membangun fasilitas umum, mencerminkan rasa tanggung jawab dan solidaritas nasional.</p>
+</blockquote>
+<h3>12. PENGERTIAN CINTA TANAH AIR</h3>
+<p>Cinta adalah perasaan kuat yang melibatkan kasih sayang, ketertarikan, atau kepedulian yang mendalam terhadap seseorang, sesuatu, atau suatu hal. Cinta bisa muncul dalam berbagai bentuk, seperti cinta romantis antara dua orang, cinta kepada keluarga, cinta kepada teman, cinta terhadap tanah air, atau bahkan cinta terhadap hobi atau pekerjaan.</p>
+<p>Menurut Kamus Besar Bahasa Indonesia (KBBI) cinta adalah rasa sangat suka (kepada), sayang, atau kasih terhadap sesuatu atau seseorang.</p>
+<p>Beberapa bentuk cinta:</p>
+<blockquote>
+<p>a. Cinta Romantis: Perasaan kasih sayang yang mendalam dan ketertarikan emosional dan fisik kepada seseorang dalam hubungan romantis.</p>
+<p>b. Cinta Keluarga: Kasih sayang dan ikatan yang erat antara anggota keluarga.</p>
+<p>c. Cinta Persahabatan: Perasaan setia dan sayang yang muncul dari ikatan pertemanan yang kuat.</p>
+<p>d. Cinta Tanah Air: Rasa bangga dan cinta terhadap negara dan tanah kelahiran yang mendorong seseorang untuk mengabdi atau menjaga kedaulatan negara.</p>
+<p>e. Cinta Diri Sendiri: Menghargai dan menerima diri sendiri dengan segala kekurangan dan kelebihan.</p>
+</blockquote>
+<p>Cinta tanah air adalah mencintai bangsa sendiri, yakni munculnya kecintaan oleh warga negara untuk negaranya dengan sedia mengabdi, berkorban, memelihara persatuan dan kesatuan, melindungi tanah airnya dari segala ancaman, gangguan dan tantangan yang dihadapi oleh negaranya, ancaman yang bersumber dari bangsa mana pun</p>
+<p>Menurut Kamus Besar Bahasa Indonesia (KBBI), cinta tanah air merupakan perasaan yang timbul dan muncul dari hati seorang warga negara untuk mengabdi, membela, memelihara, dan melindungi tanah air dari berbagai ancaman dan gangguan.</p>
+<p><strong>Hubungan dengan Patriotisme, Bela Negara, dan Nasionalisme:</strong></p>
+<p>Patriotisme, nasionalisme, dan bela negara adalah bentuk konkret dari cinta tanah air. Patriotisme menekankan pada pengorbanan, nasionalisme pada identitas kebangsaan, dan bela negara pada tugas formal mempertahankan negara.</p>
+<h3>13. CONTOH SIKAP CINTA TANAH AIR</h3>
+<blockquote>
+<p>a. Mempelajari sejarah perjuangan para pahlawan pejuang kemerdekaan kita serta menghargai jasa para pahlawan kemerdekaan.</p>
+<p>b. Menghormati upacara bendera sebawai perwujudan rasa cinta tanah air dan bangsa Indonesia.</p>
+<p>c. Menghormati simbol-simbol negara seperti lambang burung garuda, bendera merah putih, lagu kebangsaan Indonesia Raya, dan lain sebagainya.</p>
+<p>d. Mencintai dan menggunakan produk dalam negeri agar pengusaha lokal bisa maju sejajar dengan pengusaha asing.</p>
+<p>e. Ikut membela mempertahankan kedaulatan dan kemerdekaan bangsa dan negara Indonesia dengan segenap tumpah darah secara tulus dan ikhlas.</p>
+<p>f. Menggunakan bahasa indonesia yang baik dan benar pada acara-acara resmi dalam negeri.</p>
+</blockquote>
+<h3>14. PERBEDAAN UTAMA</h3>
+<blockquote>
+<p>a. Nasionalisme lebih berkaitan dengan identitas bangsa dan menjaga persatuan di antara warga negara yang memiliki kesamaan dalam budaya, bahasa, dan sejarah. Ini adalah konsep yang bersifat lebih politik dan intelektual.</p>
+<p>b. Patriotisme adalah bentuk cinta yang diwujudkan dalam pengorbanan dan tindakan nyata untuk membela negara. Ini lebih fokus pada aksi dan tindakan nyata, seperti rela berjuang atau mengabdi demi kepentingan bangsa.</p>
+<p>c. Cinta Tanah Air adalah perasaan dasar yang tidak selalu memerlukan tindakan, tetapi lebih pada perasaan cinta dan bangga terhadap negara. Bisa berupa hal sederhana seperti menghargai budaya lokal atau menjaga lingkungan.</p>
+</blockquote>
+<h3>15. ORGANISASI PERGERAKAN NASIONAL INDONESIA</h3>
+<p>Memasuki awal abad kedua puluh, perjuangan kemerdekaan Indonesia ditandai oleh era kebangkitan nasional. Kebangkitan nasional, yaitu masa kesadaran bangsa Indonesia untuk berjuang bersama-sama dalam mengusir penjajahan. Terdapat beberapa perbedaan perjuangan bangsa Indonesia sebelum abad kedua puluh dengan perjuangan setelah abad kedua puluh sebagai berikut.</p>
+<div class="mt-table-wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th><strong>Perjuangan Indonesia Sebelum Tahun 1900</strong></th>
+<th><strong>Perjuangan Setelah Tahun 1900</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bersifat lokal/kedaerahan</td>
+<td>Bersifat nasional, untuk kepentingan Indonesia</td>
+</tr>
+<tr>
+<td>Lebih mengandalkan kekuatan senjata</td>
+<td>Mengandalkan senjata dan diplomasi</td>
+</tr>
+<tr>
+<td>Bergantung pada pimpinan</td>
+<td>Pimpinan wafat, tampil pimpinan berikutnya</td>
+</tr>
+<tr>
+<td>Taktik menggunakan senjata tradisional</td>
+<td>Menggunakan senjata modern dan taktik modern (diplomasi)</td>
+</tr>
+<tr>
+<td>Belum terorganisasi secara nasional dan modern</td>
+<td>Telah terorganisasi secara nasional dan modern</td>
+</tr>
+</tbody>
+</table></div>
+<h3>16. BUDI UTOMO</h3>
+<p>Budi Utomo (Boedi Oetomo) adalah organisasi yang dibentuk oleh beberapa mahasiswa STOVIA (School tot Opleiding van Indische Artsen). Tokoh pendiri organisasi Budi Utomo, antara lain Dr. Soetomo, Soeradji Tirtonegoro, dan Goenawan Mangoenkoesoemo. Organisasi ini lahir pada 20 Mei 1908 di Jakarta. Pendirian Budi Utomo tidak terlepas dari peran dr. Wahidin Soedirohusodo yang sering berkeliling ke kota-kota besar di Jawa untuk mengampanyekan gagasan tentang beasiswa dana bagi pelajar pribumi berprestasi yang tidak mampu sekolah. Berdirinya Budi Utomo menjadi awal pergerakan yang bertujuan mencapai kemerdekaan Indonesia, meski pada awalnya organisasi ini hanya ditujukan bagi golongan berpendidikan Jawa. Saat ini, tanggal berdirinya Budi Utomo diperingati sebagai Hari Kebangkitan Nasional.</p>
+<p>Pada awalnya, Boedi Oetomo bukanlah organisasi politik. Tujuan utama Boedi Oetomo adalah memajukan pendidikan, sosial, dan budaya masyarakat Jawa dan Madura. Para tokohnya kebanyakan adalah para bangsawan, seperti bupati dan pangreh praja. Namun, Boedi Oetomo kemudian menjadi organisasi kebangsaan dan bersifat nasional. Boedi Oetomo mengusahakan beasiswa para mahasiswa yang tidak mampu menyelesaikan studi. Keanggotaan Boedi Oetomo baru meluas ke semua golongan pada 1930.</p>
+<h3>17. INDISCHE PARTIJ</h3>
+<p>Indische Partij atau Partai Hindia adalah partai politik pertama di Hindia Belanda yang berdiri di Bandung pada 25 Desember 1912. Partai ini didirikan oleh tiga tokoh bersejarah yang disebut sebagai Tiga Serangkai, yaitu E.F.E Douwes Dekker, Tjipto Mangoenkoesoemo, dan Suwardi Suryaningrat.</p>
+<h4>Latar Belakang</h4>
+<p>Terbentuknya Indische Partij merupakan gagasan utama dari E.F.E Douwes Dekker. Douwes Dekker yang bernama asli Danudirja Setiabudi merupakan pejuang kemerdekaan dan Pahlawan Nasional Indonesia. Meskipun keturunan Belanda, ia adalah seorang pelopor munculnya nasionalisme di Indonesia pada awal abad ke-20. Douwes Dekker ia pun beberapa kali mengalami diskriminasi dari orang Belanda murni. Salah satunya yaitu orang Indo (Hindia Belanda) tidak dapat menduduki posisi kunci pemerintah karena tingkat pendidikannya. Sedangkan di posisi yang sama, orang Belanda mendapatkan gaji yang lebih tinggi daripada pribumi. Dari kejadian tersebut, Douwes Dekker memiliki ide untuk mencetus indische bond, sebuah organisasi yang dipimpin oleh orang-orang asli Hindia Belanda. Namun, organisasi tersebut tidak dapat berjalan dengan baik, karena tidak mendapatkan dukungan yang cukup dari masyarakat. Selanjutnya pada 1912, Douwes Dekker mengajak Cipto Mangunkusumo dan Suwardi Suryaningrat mendirikan partai sendiri bernama Indische Partij. Cipto dan Suwardi sendiri merupakan dua tokoh yang berasal asli dari Indonesia atau pribumi. Tujuan dari didirikannya Indische Partij sendiri adalah agar terciptanya kerjasama antara orang Indo dengan bumiputera.</p>
+<h3>18. SAREKAT DAGANG ISLAM (SDI)</h3>
+<p>Sarekat Dagang Islam (SDI) adalah sebuah organisasi pedagang Islam yang didirikan pada tahun 1907 di Batavia (sekarang Jakarta), Hindia Belanda. Organisasi ini merupakan salah satu organisasi awal yang terlibat dalam gerakan nasionalisme Indonesia dan memainkan peran penting dalam memperjuangkan hak-hak ekonomi dan politik bagi masyarakat pribumi.</p>
+<h3>19. SEJARAH TERBENTUKNYA SDI</h3>
+<p>Sarekat Dagang Islam (SDI) didirikan oleh sekelompok pedagang dan pengusaha pribumi yang merasa terpinggirkan dalam perdagangan di Hindia Belanda yang didominasi oleh pedagang asing, terutama pedagang Tiongkok. Beberapa tokoh kunci dalam pendirian SDI termasuk Haji Agus Salim dan Oemar Said Tjokroaminoto.</p>
+<h4>Tujuan Dibentuknya:</h4>
+<p><strong>Mempertahankan Kepentingan Pedagang Pribumi:</strong> Salah satu tujuan utama pendirian SDI adalah untuk melindungi dan memperjuangkan kepentingan para pedagang dan pengusaha pribumi. Mereka merasa bahwa pedagang asing, terutama pedagang Tiongkok, telah mendominasi sektor perdagangan dan merugikan para pedagang pribumi.</p>
+<p><strong>Melawan Eksploitasi:</strong> SDI bertujuan untuk melawan eksploitasi ekonomi yang dilakukan oleh pedagang asing dan pemerintah kolonial Belanda terhadap masyarakat pribumi. Mereka ingin menciptakan kondisi perdagangan yang lebih adil dan merata bagi semua pihak.</p>
+<p><strong>Pendidikan dan Kesadaran Politik:</strong> Organisasi ini juga memiliki tujuan untuk meningkatkan pendidikan dan kesadaran politik di kalangan masyarakat pribumi. Mereka menyadari bahwa pendidikan dan kesadaran politik merupakan kunci untuk memperjuangkan hak-hak mereka secara lebih efektif.</p>
+<p><strong>Penguatan Ekonomi dan Koperasi:</strong> SDI juga bertujuan untuk mengembangkan usaha ekonomi bersama dan koperasi di kalangan pedagang dan pengusaha pribumi. Mereka percaya bahwa dengan bersatu dan bekerja sama, mereka dapat meningkatkan daya saing ekonomi mereka.</p>
+<p>Dengan tujuan-tujuan ini, Sarekat Dagang Islam (SDI) menjadi salah satu organisasi awal yang terlibat dalam perjuangan untuk meningkatkan kesejahteraan dan hak-hak masyarakat pribumi di Hindia Belanda, serta memainkan peran penting dalam gerakan nasionalisme Indonesia. Meskipun kemudian berpisah menjadi dua faksi yang berbeda, yakni SDI yang bersifat komersial dan Sarekat Islam yang lebih bersifat politik, warisan dan peran SDI tetaplah signifikan dalam sejarah pergerakan nasional Indonesia.</p>
+`
+    },
+    {
+      id: "tema2",
+      nama: "Integritas",
+      konten: `
+<blockquote class="kisi">
+<p><strong>Kisi-kisi SKD 2026 – Integritas:</strong> Mengukur kemampuan memahami dan menerapkan nilai-nilai integritas yang tercermin dalam keselarasan antara pikiran, perkataan, sikap, dan tindakan berdasarkan prinsip kejujuran, tanggung jawab, konsistensi, keteguhan moral, serta komitmen terhadap kepentingan bangsa dan negara.</p>
+</blockquote>
+<h3>1. INTEGRITAS</h3>
+<p>Integritas mencerminkan tindakan yang konsisten sesuai dengan nilai-nilai, norma, dan etika organisasi serta dedikasi dalam berinteraksi dengan manajemen, rekan kerja, bawahan langsung dan pihak-pihak terkait lainnya. Ini membentuk budaya etika yang kuat dan tanggung jawab terhadap tindakan, keputusan serta risiko yang mungkin terjadi.</p>
+<blockquote>
+<p>A. Berperilaku konsisten dengan nilai, norma, dan etika organisasi dalam kapasitas pribadi meliputi selalu mengamalkan perkataan sesuai fakta, mematuhi peraturan dan kode etik organisasi secara konsisten di lingkungan kerja, serta tidak menjanjikan atau memberikan sesuatu yang bertentangan dengan aturan organisasi.</p>
+<p>B. Mengingatkan dan mengajak rekan kerja agar bertindak sesuai nilai, norma, dan etika organisasi berarti mengajak mereka untuk selalu berperilaku etis sesuai kode etik, menjunjung tinggi norma-norma di setiap situasi, dan memberikan informasi yang dapat dipercaya sesuai etika organisasi.</p>
+<p>C. Memastikan dan menanamkan keyakinan bersama agar anggota yang dipimpin bertindak sesuai nilai, norma, dan etika organisasi dalam lingkup formal mencakup menjamin perilaku anggota yang dipimpin sesuai dengan nilai dan etika organisasi, memberikan apresiasi atau teguran sesuai perilaku, dan melakukan monitoring serta evaluasi penerapan integritas di unit kerja.</p>
+<p>D. Menciptakan situasi kerja yang mendorong kepatuhan pada nilai, norma, dan etika organisasi berarti menciptakan lingkungan yang mendorong pematuhan nilai dan etika dalam berbagai situasi, mendukung prinsip moral dan standar etika tinggi, serta siap bertindak atas penyimpangan kode etik.</p>
+<p>E. Menjadi role model dalam penerapan standar keadilan dan etika di tingkat nasional mencakup mempertahankan tingkat keadilan dan etika tinggi dalam perkataan dan tindakan sehari-hari, menjadi contoh bagi pemangku kepentingan dalam instansi yang dipimpin, serta merancang konsep kebijakan dan strategi integritas yang sesuai dengan nilai organisasi dalam pelaksanaan tugas dan norma yang berlaku.</p>
+</blockquote>
+<h3>2. 9 NILAI INTEGRITAS</h3>
+<h4>A. JUJUR</h4>
+<ul>
+<li><p>Menurut KBBI, Jujur adalah sikap lurus hati, tidak berbohong, tidak curang dan tulus-ikhlas. Seseorang dengan nilai kejujuran di hatinya tidak akan pernah korupsi, karena tahu tindakan tersebut adalah bentuk kebohongan dan kejahatan.</p></li>
+<li><p>Seseorang yang menghargai kejujuran juga diharapkan untuk menolak segala bentuk ketidakjujuran. Ia harus memiliki keberanian untuk menegur atau melaporkan tindakan tidak jujur, seperti korupsi atau perilaku sejenisnya. Tindakan melaporkan dari masyarakat ini dianggap sebagai salah satu alat efektif dalam upaya memberantas korupsi. Oleh karena itu, masyarakat yang memiliki integritas akan berkontribusi dalam menciptakan lingkungan yang bebas dari praktik korupsi.</p></li>
+</ul>
+<h4>B. TANGGUNG JAWAB</h4>
+<ul>
+<li><p>Menurut KBBI, tanggung jawab dimaknai sebagai keadaan wajib menanggung segala sesuatunya (kalau terjadi apa-apa boleh dituntut, dipersalahkan, diperkarakan, dan sebagainya).</p></li>
+<li><p>Seseorang yang bertanggung jawab berani mengakui kesalahan yang dilakukan, mereka juga amanah dan dapat diandalkan. Tanggung jawab akan membuat seseorang memenuhi tuntutan pekerjaan yang dibebankan kepadanya. Orang yang bertanggung jawab tidak akan korupsi, karena yakin segala tindakan buruknya akan dibayar dengan setimpal pula.</p></li>
+<li><p>Tanggung jawab tidak muncul begitu saja, tetapi melalui suatu proses yang dimulai dari tindakan-tindakan kecil. Sebagai contoh, mengembalikan sesuatu pada tempatnya ketika diambil, atau memenuhi janji yang diberikan. Praktik ini dilakukan secara konsisten hingga menjadi kebiasaan. Dengan latihan berulang, seseorang dapat membentuk kebiasaan bertanggung jawab, karena mereka telah terbiasa menghadapi tanggung jawab dalam berbagai situasi.</p></li>
+</ul>
+<h4>C. DISIPLIN</h4>
+<ul>
+<li><p>Menurut KBBI arti kata disiplin adalah tata tertib (di sekolah, kemiliteran, dan sebagainya). Arti lainnya dari disiplin adalah ketaatan (kepada Tuhan) kepada peraturan (tata tertib dan sebagainya).</p></li>
+<li><p>Disiplin adalah sikap mental untuk melakukan hal-hal yang seharusnya pada saat yang tepat dan benar-benar menghargai waktu. Sikap mental tersebut perlu dilatih agar segalaperbuatannya tepat sesuai aturan yang ada.</p></li>
+<li><p>Komitmen adalah salah satu kunci terbentuknya disiplin. Komitmen adalah sikap mentalpada diri seseorang untuk melakukan segala sesuatu yang telah ditetapkan. Hal itu terbentuk dengan pembiasaan. Seseorang yang komitmen tinggi akan selalu melakukansegala sesuatu sesuai yang telah ditetapkannya.</p></li>
+</ul>
+<h4>D. MANDIRI</h4>
+<ul>
+<li><p>Menurut KBBI, kata mandiri dimaknai dalam keadaan dapat berdiri sendiri; tidak bergantung pada orang lain. Adapun kemandirian merupakan hal atau keadaan dapat berdiri sendiri tanpa bergantung pada orang lain. Pribadi yang mandiri tentunya berani menata diri dan menjaga diri. Ia terusberlatih untuk menjadi berkepribadian yang terpuji.</p></li>
+<li><p>Seseorang yang memiliki kemandirian akan dengan berani merancang visi hidup yang diinginkan. Mereka memiliki keberanian untuk mengarahkan aktivitas mereka menuju pencapaian tujuan yang sudah ditentukan sebelumnya. Individu tersebut menetapkan langkah-langkah, kegiatan, atau perilaku yang efektif untuk mewujudkan gambaran kehidupan idealnya. Sebagai contoh, seseorang yang bercita-cita menjadi seorang ekonom akan mulai belajar dengan tekun tentang masalah ekonomi sekarang, tanpa menyia-nyiakan waktu.</p></li>
+</ul>
+<h4>E. KERJA KERAS</h4>
+<ul>
+<li><p>Menurut KBBI kerja keras adalah perjuangan. Arti lainnya dari kerja keras adalah peperangan.</p></li>
+<li><p>Kerja keras adalah upaya yang dilakukan dengan tekun, gigih, dan penuh dedikasi untuk mencapai tujuan atau hasil yang diinginkan. Hal ini melibatkan pengorbanan waktu, tenaga, dan kadang-kadang juga menghadapi tantangan atau kesulitan dalam prosesnya.</p></li>
+<li><p>Keuletan artinya tangguh, kuat, dan tidak mudah putus asa. Dalam KBBI keuletan artinya tidak mudah putus asa yang disertai kemauan keras dalam mencapai tujuan dan cita-cita.</p></li>
+<li><p>Etos kerja adalah sebuah kewajiban dan bentuk tanggung jawab seseorang dalam pekerjaannya.</p></li>
+<li><p>Seseorang yang bekerja keras tidak bersifat malas dan mengeluh terhadap suatu pekerjaan karena akan mempengaruhi etos kerja yang sudah dibangun. Dia juga tidak suka menunda-nunda pekerjaan yang dapat dilakukan dengan cepat dan tepat.</p></li>
+</ul>
+<h4>F. SEDERHANA</h4>
+<ul>
+<li><p>Menurut KBBI, sederhana memiliki pengertian bersahaja; tidak berlebih-lebihan atau dapat dinyatakan sedang, dalam arti pertengahan, tidak tinggi, tidak rendah, dan sebagainya. Berbeda dengan kemiskinan, kesederhanaan adalah sebuah pilihan, keputusan untuk menjalani hidup yang berfokus pada apa yang benar-benar berarti. Seseorang yang sederhana membebaskan dirinya dari segala ikatan yang tidak diperlukan.</p></li>
+<li><p>Kesederhanaan juga mencakup gaya hidup yang sederhana. Ini berarti seseorang mampu mengelola kekayaannya sesuai dengan kebutuhan, tanpa membuang-buang uang untuk hal-hal yang tidak esensial. Korupsi dapat dipicu oleh gaya hidup mewah yang berlebihan dan tidak sesuai dengan penghasilan yang diterima. Dengan mengadopsi prinsip kesederhanaan, seseorang dapat menjauhi perilaku korupsi.</p></li>
+</ul>
+<h4>G. BERANI</h4>
+<ul>
+<li><p>Menurut KBBI berani adalah mempunyai hati yang mantap dan rasa percaya diri yang besar dalam menghadapi bahaya, kesulitan, dan sebagainya.</p></li>
+<li><p>Berani adalah tidak takut menghadapi bahaya atau kesulitan. Orang yang berani memiliki hati yang mantap dan rasa percaya diri yang besar, pantang mundur dan tidak gentar. Keberanian diperlukan untukmencegah korupsi dan melaporkan tindak pidana korupsi ke aparat.</p></li>
+<li><p>Keberanian harus didasari oleh kebenaran. Berani karena tindakan yang benar. Seseorang yang melaporkan kasus korupsi berdasarkan keyakinan bahwa itu adalah langkah yang benar dan bahwa korupsi adalah tindakan kriminal. Masyarakat perlu memiliki nilai keberanian ini untuk mencegah timbulnya korupsi.</p></li>
+</ul>
+<h4>H. ADIL</h4>
+<ul>
+<li><p>Adil berasal dari bahasa Arab yang berarti berada di tengah-tengah, jujur, lurus, dan tulus. Menurut KBBI, adil memiliki arti sama berat, tidak berat sebelah, tidak memihak. Adil juga bisa diartikan berpihak kepada yang benar, berpegang pada kebenaran. Secara terminologis adil bermakna suatu sikap yang bebas dari diskriminasi dan ketidakadjujuran.</p></li>
+<li><p>Seseorang yang adil selalu bersikap imparsial, tidak memihak kecuali kepada kebenaran. Bukan berpihak karena pertemanan, persamaan suku, bangsa maupun agama. Sehingga penilaian, kesaksian dan keputusan hukum hendaknya berdasar pada kebenaran walaupun kepada diri sendiri. Sikap ini pada akhirnya akan mencegah konflik kepentingan yang menjadi salah satu cikal bakal korupsi.</p></li>
+</ul>
+<h4>I. PEDULI</h4>
+<ul>
+<li><p>Makna peduli menurut KBBI adalah mengindahkan, memperhatikan, dan menghiraukan. Jadi kepedulian berarti sikap memperhatikan kondisi sekitar dan orang lain. Pendapat lain menyebut, peduli adalah sikap keberpihakan kita untuk melibatkan diri dalam persoalan, keadaan, atau kondisi di sekitar kita.</p></li>
+<li><p>Orang yang peduli adalah mereka yang terpanggil melakukan sesuatu dalam rangka memberi inspirasi, perubahan, dan kebaikan. Peduli berarti kita mengasihi dan memperlakukan orang lain sebagaimana kita ingin dikasihi atau diperlakukan. Dengan kepedulian, kita menjadikan dunia ini sebagai tempat tinggal yang nyaman dan damai bagi semua makhluk.</p></li>
+<li><p>Menurut Kamus Besar Bahasa Indonesia (KBBI) simpati adalah kasih sayang, rasa suka, setuju, dan keikutsertaan merasakan perasaan orang lain.</p></li>
+<li><p>Menurut Kamus Besar Bahasa Indonesia (KBBI), arti kata empati adalah keadaan mental yang membuat seseorang merasa atau mengidentifikasi dirinya dalam keadaan perasaan atau pikiran yang sama dengan orang atau kelompok lain.</p></li>
+</ul>
+<h3>3. HUBUNGAN NILAI INTEGRITAS DENGAN PANCASILA</h3>
+<h4>A. KETUHANAN YANG MAHA ESA</h4>
+<p>Integritas terkait erat dengan nilai-nilai kejujuran, ketaatan, dan ketulusan dalam menjalankan norma-norma agama.</p>
+<p>Seseorang yang memiliki integritas tinggi akan menjadikan nilai-nilai agama sebagai landasan utama dalam bertindak. Kejujuran sebagai salah satu nilai integritas adalah bagian dari ajaran agama yang mengutamakan keadilan dan kebenaran.</p>
+<p><strong>Contoh:</strong></p>
+<p>Tidak memanipulasi data atau laporan, tidak berbohong meskipun ada risiko kerugian pribadi, serta senantiasa bersyukur dan bekerja dengan penuh tanggung jawab karena keyakinan bahwa segala tindakan akan dipertanggungjawabkan kepada Tuhan.</p>
+<h4>B. KEMANUSIAAN YANG ADIL DAN BERADAB</h4>
+<p>Nilai ini menekankan kepedulian terhadap sesama serta sikap adil dalam memperlakukan orang lain.</p>
+<p>Orang yang memiliki integritas peduli pada hak-hak manusia dan memperlakukan semua orang dengan adil, tanpa diskriminasi. Kemanusiaan yang beradab berarti menjaga empati dan memperhatikan kesejahteraan orang lain.</p>
+<p><strong>Contoh:</strong></p>
+<p>Seorang pemimpin yang adil dalam membagi tugas tanpa memihak atau mendiskriminasi, membantu rekan kerja yang membutuhkan tanpa mengharapkan imbalan, serta menghormati perbedaan pandangan dengan tetap menjaga etika.</p>
+<h4>C. PERSATUAN INDONESIA</h4>
+<p>Integritas membantu membangun solidaritas dan tanggung jawab bersama dalam memelihara persatuan bangsa.</p>
+<p>Persatuan tidak akan terwujud tanpa adanya tanggung jawab dan kepercayaan antarindividu dalam masyarakat. Orang yang berintegritas menjunjung tinggi kesatuan dan rela mengorbankan kepentingan pribadi demi kepentingan bersama.</p>
+<p><strong>Contoh:</strong></p>
+<p>Seorang ASN yang tidak memihak pada kepentingan golongan tertentu dan mengutamakan pelayanan publik untuk seluruh lapisan masyarakat. Di tingkat organisasi, integritas mendorong kerja sama tim yang harmonis.</p>
+<h4>D. KERAKYATAN YANG DIPIMPIN OLEH HIKMAT KEBIJAKSANAAN DALAM PERMUSYAWARATAN /PERWAKILAN</h4>
+<p>Integritas dalam sila ini tercermin melalui sikap adil, bijaksana, dan transparan dalam pengambilan keputusan.</p>
+<p>Proses musyawarah hanya bisa berjalan dengan baik jika semua peserta memiliki integritas. Mereka harus jujur dalam menyampaikan pendapat, bersikap terbuka, serta mengutamakan kepentingan bersama.</p>
+<p><strong>Contoh:</strong></p>
+<p>Seorang pemimpin rapat yang tidak memanipulasi hasil keputusan demi keuntungan pribadi, anggota tim yang menerima kritik atau saran dengan terbuka, serta keberanian mengoreksi keputusan yang tidak sesuai etika.</p>
+<h4>E. KEADILAN SOSIAL BAGI SELURUH RAKYAT INDONESIA</h4>
+<p>Integritas berperan dalam mengedepankan keadilan, kesederhanaan, dan kerja keras untuk menciptakan masyarakat yang sejahtera.</p>
+<p>Orang yang berintegritas akan menjunjung tinggi keadilan tanpa membeda-bedakan latar belakang sosial, ekonomi, atau budaya. Mereka juga hidup sederhana dan berusaha keras agar tidak bergantung pada pihak lain.</p>
+<p><strong>Contoh:</strong></p>
+<ul>
+<li><p>Seorang pejabat yang memastikan anggaran digunakan secara transparan untuk kepentingan masyarakat luas, pengusaha yang menjalankan bisnisnya secara adil, tanpa eksploitasi terhadap karyawan atau sumber daya.</p></li>
+</ul>
+`
+    },
+    {
+      id: "tema3",
+      nama: "Bela Negara",
+      konten: `
+<blockquote class="kisi">
+<p><strong>Kisi-kisi SKD 2026 – Bela Negara:</strong> Mengukur kemampuan memahami dan mengaktualisasikan nilai-nilai dasar bela negara melalui kecintaan kepada tanah air, kesadaran berbangsa dan bernegara, kesetiaan kepada Pancasila sebagai ideologi negara, kerelaan berkorban untuk bangsa dan negara, serta kemampuan awal bela negara sesuai dengan peran, tanggung jawab, dan ketentuan peraturan perundang-undangan guna menjaga kedaulatan negara, keutuhan wilayah, dan keselamatan bangsa.</p>
+</blockquote>
+<h3>1. PENGERTIAN BELA NEGARA</h3>
+<p>Dikutip dari buku "Pengembangan Pendidikan Bela Negara di Madrasah/Sekolah" oleh Abdul Kadir Ahmad, Bela negara adalah istilah konstitusi yang terdapat dalam pasal 27 ayat (3) UUD 1945 yang berbunyi "Tiap-tiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara."</p>
+<p>Hal itu berarti secara konstitusional bela negara mengikat seluruh bangsa Indonesia sebagai hak dan kewajiban setiap warga negara.</p>
+<p>Bela negara terkait erat dengan terjaminnya eksistensi NKRI dan terwujudnya tujuan negara sebagaimana termuat dalam Pembukaan UUD RI tahun 1945 yakni: melindungi segenap bangsa Indonesia dan seluruh tumpah darah Indonesia, memajukan kesejahteraan umum, mencerdaskan kehidupan bangsa, serta ikut serta melaksanakan ketertiban dunia yang berdasarkan kemerdekaan, perdamaian abadi, dan keadilan sosial.</p>
+<p>Berdasarkan UU, bela negara pasal 9 ayat (1), UU No. 3 Tahun 2002 tentang Pertahanan Negara, bela negara didefinisikan sebagai sikap dan perilaku warga negara yang dijiwai oleh kecintaannya kepada NKRI yang berdasarkan Pancasila dan UUD 45 dalam menjamin kelangsungan hidup bangsa dan negara.</p>
+<p>Sesuai pasal 27 ayat 3 dan pasal 30 ayat 1.</p>
+<p><strong>KEWAJIBAN WARGA NEGARA MELAKUKAN BELA NEGARA.</strong></p>
+<p>Bela negara dapat dilakukan dengan dua cara, yaitu secara fisik dan non-fisik.</p>
+<ul>
+<li><p><strong>Bela negara secara fisik:</strong> Bela negara secara fisik dapat diartikan sebagai usaha pertahanan menghadapi serangan fisik atau agresi dari pihak yang mengancam keberadaan negara tersebut</p></li>
+<li><p><strong>Bela negara secara non-fisik:</strong> Konsep ini diartikan sebagai upaya untuk serta berperan aktif dalam memajukan bangsa dan negara, baik melalui pendidikan, moral, sosial maupun peningkatan kesejahteraan orang-orang yang menyusun bangsa tersebut.</p></li>
+</ul>
+<p><strong>Kata kunci = KESADARAN akan adanya kewajiban</strong></p>
+<h3>2. CIRI – CIRI BELA NEGARA</h3>
+<blockquote>
+<p>a. Bela negara biasanya terdapat implementasi fisik atau non fisik dari <strong>profesinya</strong></p>
+<p>b. Konsep yang disusun tentang kecintaan seseorang dalam tanah air atau kelompok untuk mempertahankan <strong>eksistensi</strong> negara</p>
+<p>c. Upaya untuk berperan aktif dalam memajukan bangsa dan negara</p>
+<p>d. Landasan bela negara adalah wajib militer (beberapa negara)</p>
+<p>e. Melestarikan Budaya</p>
+<p>f. Belajar dengan rajin bagi para pelajar</p>
+<p>g. Bekerja sesuai dengan <strong>profesi/kewajibannya</strong></p>
+<p>h. Taat akan hukum dan peraturan negara</p>
+</blockquote>
+<h3>3. TUJUAN BELA NEGARA</h3>
+<p>Masih dikutip dari buku Abdul Kadir Ahmad, tujuan bela negara adalah sebagai berikut.</p>
+<blockquote>
+<p>a. Mempertahankan kelangsungan hidup bangsa dan negara</p>
+<p>b. Melestarikan budaya</p>
+<p>c. Menjalankan nilai-nilai pancasila dan UUD 1945</p>
+<p>d. Berbuat yang terbaik bagi bangsa dan negara</p>
+<p>e. Menjaga identitas dan integritas bangsa dan negara.</p>
+</blockquote>
+<h3>4. CONTOH SIKAP BELA NEGARA</h3>
+<p>Contoh bela negara dalam kehidupan sehari-hari di berbagai lingkungan:</p>
+<blockquote>
+<p>a. Menciptakan suasana rukun, damai, dan harmonis dalam keluarga (lingkungan keluarga)</p>
+<p>b. Membentuk keluarga yang sadar hukum (lingkungan keluarga)</p>
+<p>c. Kesadaran untuk menaati tata tertib sekolah (lingkungan sekolah)</p>
+<p>d. Bekerja sesuai dengan profesinya</p>
+<p>e. Menjaga keamanan kampung secara bersama-sama (lingkungan masyarakat).</p>
+<p>f. Mematuhi peraturan hukum yang berlaku (lingkungan negara)</p>
+<p>g. Membayar pajak tepat pada waktunya (lingkungan negara)</p>
+</blockquote>
+<h3>5. MANFAAT BELA NEGARA</h3>
+<p>Dengan melaksanakan bela negara berarti seseorang atau sekelompok orang mendapatkan manfaat untuk diri sendiri selain memberi manfaat untuk bangsa dan negaranya. Manfaat yang dapat diambil dari seseorang yang terlibat aktif dalam bela negara, yaitu :</p>
+<ul>
+<li><p>Membentuk sikap disiplin dalam berbagai bidang kehidupan</p></li>
+<li><p>Membentuk jiwa solidaritas / setia kawan / kebersamaan antar sesama warga negara</p></li>
+<li><p>Membentuk mental dan fisik yang yang tangguh dalam menghadapi apapun</p></li>
+<li><p>Menanamkan rasa cinta tanah air Indonesia</p></li>
+<li><p>Menciptakan rasa patriotisme / rela berkorban untuk kepentingan negara</p></li>
+<li><p>Membentuk jiwa kepemimpinan terhadap diri sendiri maupun kelompok</p></li>
+<li><p>Meningkatkan iman dan takwa terhadap Tuhan Yang Maha Esa</p></li>
+<li><p>Menumbuhkan sikap berbakti terhadap orangtua, bangsa, dan negara</p></li>
+<li><p>Melatih kecepatan dan ketangkasan, dan kreativitas individu dalam setiap kegiatan</p></li>
+<li><p>Menghilangkan sifat-sifat negatif yang melekat pada diri, seperti malas, tidak peduli terhadap lingkungan, boros, dan mementingkan diri sendiri / egois</p></li>
+<li><p>Menumbuhkan perilaku jujur, tegas, dan adil terhadap diri sendiri dan sesama di segala bidang kehidupan</p></li>
+</ul>
+<h3>6. UNSUR - UNSUR BELA NEGARA</h3>
+<h4>1. Unsur Bela Negara : Cinta Tanah Air</h4>
+<p>Unsur bela negara yang pertama, yaitu cinta tanah air. Rasa cinta artinya kasih sayang. Berarti cinta tanah air mempunyai pengertian rasa bangga, rasa memiliki, menghargai, dan bangga dengan negara tempat dia dilahirkan dan dimana dia tinggal. Dalam hal ini tentu saja yang dimaksud adalah cinta tanah air Indonesia. Cinta tanah air ini merupakan perwujudan dari sila ketiga Pancasila, yaitu Persatuan Indonesia, yang akan selalu menjaga keutuhannya.</p>
+<h4>2. Unsur Bela Negara : Kesadaran Berbangsa dan Bernegara</h4>
+<p>Unsur bela negara yang kedua adalah kesadaran berbangsa dan bernegara. Dalam hal ini, setiap warga negara Indonesia diharapkan memahami bahwa negaranya terdiri dari berbagai keragaman, budaya, adat, bahasa, suku, ras, dan agama. Oleh karena itu kesadaran berbangsa dan bernegara merupakan unsur yang dapat menjaga negara secara non fisik.</p>
+<h4>3. Unsur Bela Negara : Meyakini Pancasila Sebagai Ideologi Negara</h4>
+<p>Pancasila dan sila-sila yang di dalamnya telah ditetapkan oelh para pendiri Bangsa Indonesia sebagai dasar negara. Oleh karena itu, sebagai warga negara harus meyakini ideologi tersebut yang menjadi ciri khas Bangsa Indonesia.</p>
+<h4>4. Unsur Bela Negara : Rela Berkorban Untuk Bangsa Negara</h4>
+<p>Unsur bela negara keempat adalah rela berkorban untuk bangsa dan negara. Setelah memahami dan melaksanakan tiga unsur bela negara sebelumnya, maka unsur keempat ini akan mudah dilaksanakan.</p>
+<h4>5. Unsur Bela Negara : Memiliki Kemampuan Bela Negara Secara Fisik dan Psikis</h4>
+<p>Unsur terakhir, adalah unsur bela negara yang tidak kalah pentingnya, yaitu kemampuan bela negara.</p>
+`
+    },
+    {
+      id: "tema4",
+      nama: "Empat Konsensus Kebangsaan",
+      konten: `
+<blockquote class="kisi">
+<p><strong>Kisi-kisi SKD 2026 – Empat Konsensus Kebangsaan:</strong> Mengukur kemampuan memahami, menganalisis, dan menerapkan nilai-nilai yang terkandung dalam empat konsensus kebangsaan, yaitu Pancasila sebagai dasar negara dan ideologi negara, UUD Negara Republik Indonesia Tahun 1945 sebagai hukum dasar tertulis, Negara Kesatuan Republik Indonesia sebagai bentuk negara, serta Bhinneka Tunggal Ika sebagai semboyan negara yang menegaskan persatuan dalam keberagaman.</p>
+</blockquote>
+
+<div class="mt-table-wrap"><table>
+<thead><tr><th><strong>Konsensus</strong></th><th><strong>Kedudukan</strong></th><th><strong>Kata kunci</strong></th></tr></thead>
+<tbody>
+<tr><td>A. Pancasila</td><td>Dasar negara dan ideologi negara</td><td>5 sila, Pembukaan UUD 1945 alinea IV, sumber segala sumber hukum</td></tr>
+<tr><td>B. UUD 1945</td><td>Hukum dasar tertulis</td><td>Pembukaan, batang tubuh, amandemen 1999–2002</td></tr>
+<tr><td>C. NKRI</td><td>Bentuk negara</td><td>Negara kesatuan berbentuk republik, otonomi daerah, wilayah</td></tr>
+<tr><td>D. Bhinneka Tunggal Ika</td><td>Semboyan negara</td><td>Berbeda-beda tetapi tetap satu, Pasal 36A</td></tr>
+</tbody></table></div>
+<h2>A. PANCASILA</h2>
 <h3>1. PANCASILA</h3>
 <p>Pancasila adalah dasar negara dan ideologi bangsa Indonesia yang berfungsi sebagai pedoman dalam kehidupan berbangsa dan bernegara. Kata "Pancasila" berasal dari bahasa Sanskerta yaitu Panca berarti lima dan Sila berarti asas atau prinsip. Secara etimologis, Pancasila bermakna "lima asas" atau "lima prinsip dasar," yang mencerminkan lima nilai fundamental yang menjadi landasan kehidupan berbangsa. Pancasila resmi tercantum dalam Pembukaan Undang-Undang Dasar 1945 alinea keempat.</p>
 <p>Sebagai ideologi, Pancasila memadukan nilai-nilai luhur bangsa Indonesia yang bersifat universal dan inklusif sehingga mampu menjadi dasar persatuan dalam keragaman. Pancasila juga dijadikan pandangan hidup bangsa untuk mengarahkan perilaku masyarakat dan penyelenggara negara.</p>
@@ -196,12 +602,7 @@ var materiTWK = {
 <li><p>Tidak menggunakan hak milik untuk hal-hal yang bersifat pemborosan dan gaya hidup mewah.</p></li>
 <li><p>Tidak menggunakan hak milik untuk bertentangan dengan atau merugikan kepentingan umum.</p></li>
 </ul>
-`
-    },
-    {
-      id: "tema2",
-      nama: "Implementasi UUD 1945",
-      konten: `
+<h2>B. UUD 1945</h2>
 <h3>1. MAKNA ALINEA PEMBUKAAN UUD 1945</h3>
 <p>Pembukaan Undang-Undang Dasar 1945 (UUD 1945) merupakan bagian awal dari konstitusi Indonesia yang memiliki makna dan nilai-nilai yang mendalam. Terdapat empat alinea dalam Pembukaan UUD 1945, masing-masing membawa pesan dan tujuan yang berbeda:</p>
 <h4>a. Alinea I</h4>
@@ -247,170 +648,81 @@ var materiTWK = {
 <p>4. Pokok Pikiran Keempat: Negara berdasarkan Ketuhanan Yang Maha Esa, dengan dasar kemanusiaan yang adil dan beradab. Oleh karena itu, undang-undang dasar harus mencerminkan penghormatan terhadap nilai-nilai kemanusiaan yang luhur dan menjunjung tinggi cita-cita moral yang mulia bagi rakyat. Konsep ini menegaskan pentingnya prinsip Ketuhanan Yang Maha Esa dan nilai-nilai kemanusiaan dalam negara, yang sesuai dengan falsafah negara Pancasila.</p>
 </blockquote>
 <p>Secara keseluruhan, keempat pokok pikiran ini mencerminkan dasar-dasar negara Indonesia yang mengedepankan persatuan, keadilan sosial, kedaulatan rakyat, dan nilai-nilai kemanusiaan yang luhur sesuai dengan Pancasila.</p>
-`
-    },
-    {
-      id: "tema3",
-      nama: "Nasionalisme",
-      konten: `
-<h3>1. PENGERTIAN NASIONALISME</h3>
+
+<h3>3. STRUKTUR UUD 1945</h3>
+<p>UUD 1945 adalah hukum dasar tertulis yang berkedudukan sebagai hukum tertinggi dalam hierarki peraturan perundang-undangan. Sebelum diamandemen, UUD 1945 terdiri atas Pembukaan, Batang Tubuh, dan Penjelasan. Setelah amandemen, Penjelasan ditiadakan dan hal-hal normatif di dalamnya dimasukkan ke dalam pasal-pasal.</p>
+<div class="mt-table-wrap"><table>
+<thead><tr><th><strong>Bagian</strong></th><th><strong>Isi</strong></th></tr></thead>
+<tbody>
+<tr><td>Pembukaan</td><td>4 alinea; memuat tujuan negara dan dasar negara (Pancasila)</td></tr>
+<tr><td>Batang Tubuh</td><td>21 bab, 73 pasal, 170 ayat (setelah amandemen)</td></tr>
+<tr><td>Aturan Peralihan</td><td>3 pasal</td></tr>
+<tr><td>Aturan Tambahan</td><td>2 pasal</td></tr>
+</tbody></table></div>
+<h3>4. AMANDEMEN UUD 1945</h3>
+<p>UUD 1945 diamandemen empat kali oleh MPR pada tahun 1999–2002.</p>
+<div class="mt-table-wrap"><table>
+<thead><tr><th><strong>Perubahan</strong></th><th><strong>Tahun</strong></th><th><strong>Pokok perubahan</strong></th></tr></thead>
+<tbody>
+<tr><td>Pertama</td><td>1999</td><td>Pembatasan kekuasaan presiden (masa jabatan dua periode), penguatan peran DPR</td></tr>
+<tr><td>Kedua</td><td>2000</td><td>Pemerintahan daerah, wilayah negara, hak asasi manusia, lambang negara dan lagu kebangsaan</td></tr>
+<tr><td>Ketiga</td><td>2001</td><td>Pemilihan presiden langsung, pembentukan MK, KY, dan DPD, pemilu, BPK</td></tr>
+<tr><td>Keempat</td><td>2002</td><td>Penghapusan DPA, pendidikan dan kebudayaan, perekonomian nasional, kesejahteraan sosial, tata cara perubahan UUD</td></tr>
+</tbody></table></div>
+<h3>5. LEMBAGA NEGARA MENURUT UUD 1945</h3>
+<div class="mt-table-wrap"><table>
+<thead><tr><th><strong>Lembaga</strong></th><th><strong>Peran pokok</strong></th></tr></thead>
+<tbody>
+<tr><td>MPR</td><td>Terdiri atas anggota DPR dan DPD; mengubah dan menetapkan UUD, melantik presiden dan wakil presiden</td></tr>
+<tr><td>DPR</td><td>Legislasi, anggaran, dan pengawasan</td></tr>
+<tr><td>DPD</td><td>Mengajukan dan membahas RUU yang berkaitan dengan otonomi daerah</td></tr>
+<tr><td>Presiden</td><td>Memegang kekuasaan pemerintahan; kepala negara sekaligus kepala pemerintahan</td></tr>
+<tr><td>MA</td><td>Kekuasaan kehakiman; menguji peraturan di bawah undang-undang</td></tr>
+<tr><td>MK</td><td>Menguji undang-undang terhadap UUD, memutus sengketa kewenangan lembaga negara, pembubaran partai politik, dan perselisihan hasil pemilu</td></tr>
+<tr><td>KY</td><td>Menjaga kehormatan, keluhuran martabat, dan perilaku hakim</td></tr>
+<tr><td>BPK</td><td>Memeriksa pengelolaan dan tanggung jawab keuangan negara</td></tr>
+</tbody></table></div>
+<h3>6. HIERARKI PERATURAN PERUNDANG-UNDANGAN</h3>
 <blockquote>
-<p>a. Nasionalisme adalah suatu sikap politik dari masyarakat suatu bangsa yang mempunyai kesamaan kebudayaan, dan wilayah serta kesamaan cita-cita dan tujuan, dengan itu masyarakat suatu bangsa akan merasakan adanya kesetiaan yang mendalam kepada bangsa itu sendiri.</p>
-<p>b. Menurut Kamus Besar Bahasa Indonesia (KBBI), nasionalisme adalah paham (ajaran) untuk mencintai bangsa dan negara sendiri.</p>
-<p>c. Nasionalisme merupakan suatu sikap politik atau pemahaman dari masyarakat suatu bangsa yang memiliki keselarasan kebudayaan dan wilayah. Juga memiliki kesamaan cita-cita dan tujuan sehingga timbul rasa ingin mempertahankan negaranya, baik dari internal maupun eksternal.</p>
-<p>d. Kesadaran keanggotaan dalam suatu bangsa yang secara potensial atau aktual bersama-sama mencapai, mempertahankan, dan mengabadikan identitas, integritas, kemakmuran, dan kekuatan bangsa itu; semangat kebangsaan</p>
+<p>1. UUD 1945</p>
+<p>2. Ketetapan MPR</p>
+<p>3. Undang-Undang / Peraturan Pemerintah Pengganti Undang-Undang (Perppu)</p>
+<p>4. Peraturan Pemerintah (PP)</p>
+<p>5. Peraturan Presiden (Perpres)</p>
+<p>6. Peraturan Daerah Provinsi</p>
+<p>7. Peraturan Daerah Kabupaten/Kota</p>
 </blockquote>
-<p><strong>Kata kunci = KESETIAAN karena ada kesamaan dan mempertahankan IDENTITAS.</strong></p>
-<h3>2. SEJARAH KONGRES PEMUDA I</h3>
-<p>Kongres Pemuda I dilaksanakan pada tanggal 30 April hingga 2 Mei tahun 1926. Kongres ini juga disebut sebagai Het Eerste Indonesisch Jeugd Congres atau Kerapatan Besar Pada Pemuda Indonesia. Kongres ini didorong oleh pemuda dari Perhimpunan Pelajar-Pelajar Indonesia (PPPI).</p>
-<p>Pembukaan Kongres Pemuda I dilaksanakan di gedung Bappenas, Jakarta. Dalam kongres ini terdapat tiga pertemuan yang dilaksanakan.</p>
-<p>Pada pertemuan pertama kongres dipimpin oleh Mohammad Tabrani yang membukanya dengan pidato. Pertemuan pertama ini berlangsung pada 30 April 1926. Beliau memberi pidato sebagai penyemangat pemuda bangsa untuk melepaskan diri dari kolonialisme.</p>
-<p>Pertemuan kedua pada 1 Mei 1926 dilaksanakan kembali dengan membahas topik berkaitan dengan kedudukan perempuan yang dihadiri oleh banyak pembicara perempuan.</p>
-<p>Kemudian keesokan harinya, dilaksanakan pertemuan ketiga yang membahas mengenai penggunaan Bahasa Melayu yang dipimpin oleh Moh. Yamin.</p>
-<p>Para pemuda diberi tugas untuk mengembangkan bahasa daerahnya masing-masing. Dalam kongres itu juga membicarakan tentang kewajiban agama dalam pergerakan kebangsaan yang antara lain berisi anjuran akan bersikap toleran terhadap agama lain yang berbeda.</p>
-<h4>Tujuan Kongres Pemuda I</h4>
-<p>Terdapat beberapa tujuan dari diadakannya Kongres Pemuda I ini, antara lain:</p>
+<h2>C. NKRI (NEGARA KESATUAN REPUBLIK INDONESIA)</h2>
+
+<h3>1. PENGERTIAN NKRI</h3>
+<p>Pasal 1 ayat (1) UUD 1945 menyatakan bahwa Negara Indonesia ialah Negara Kesatuan yang berbentuk Republik.</p>
 <blockquote>
-<p>a. Mencari jalan membina perkumpulan pemuda yang tunggal</p>
-<p>b. Memajukan persatuan dan kesatuan bangsa Indonesia</p>
-<p>c. Menguatkan hubungan antara sesama perkumpulan pemuda kebangsaan</p>
-<p>d. Membentuk badan pusat bagi seluruh organisasi kedaerahan</p>
-<p>e. Membangkitkan semangat kerja antar pemuda Indonesia</p>
-<p>f. Membentuk dasar kemerdekaan Indonesia</p>
+<p><strong>Negara kesatuan:</strong> kedaulatan hanya satu dan tidak terbagi. Pemerintah pusat memegang kekuasaan tertinggi, sedangkan daerah menjalankan otonomi berdasarkan penyerahan wewenang dari pusat (desentralisasi).</p>
+<p><strong>Republik:</strong> kepala negara dipilih (presiden), bukan diwariskan seperti pada monarki.</p>
 </blockquote>
-<h4>Hasil Kongres Pemuda I</h4>
-<p>Dari rangkaian rapat yang telah dilaksanakan Kongres Pemuda I, dihasilkan beberapa keputusan penting bagi bangsa Indonesia. Beberapa hasil tersebut, antara lain:</p>
+<div class="mt-table-wrap"><table>
+<thead><tr><th><strong>Negara kesatuan</strong></th><th><strong>Negara serikat (federasi)</strong></th></tr></thead>
+<tbody>
+<tr><td>Kedaulatan tunggal pada pemerintah pusat</td><td>Kedaulatan dibagi antara pusat dan negara bagian</td></tr>
+<tr><td>Daerah tidak memiliki kedaulatan sendiri</td><td>Negara bagian memiliki konstitusi dan pemerintahan sendiri</td></tr>
+<tr><td>Contoh: Indonesia, Jepang</td><td>Contoh: Amerika Serikat, Jerman</td></tr>
+</tbody></table></div>
+<p>Pasal 37 ayat (5) UUD 1945 menegaskan bahwa khusus mengenai bentuk Negara Kesatuan Republik Indonesia tidak dapat dilakukan perubahan.</p>
+<h3>2. OTONOMI DAERAH</h3>
+<p>Pasal 18 UUD 1945 membagi wilayah negara atas provinsi, kabupaten, dan kota. Pemerintah daerah menjalankan otonomi seluas-luasnya, kecuali urusan pemerintahan absolut yang tetap menjadi wewenang pusat, yaitu politik luar negeri, pertahanan, keamanan, yustisi, moneter dan fiskal nasional, serta agama.</p>
+<h3>3. WILAYAH NEGARA</h3>
 <blockquote>
-<p>a. Kemerdekaan Indonesia menjadi hal yang ideal bagi seluruh pemuda Indonesia</p>
-<p>b. Segala perserikatan pemuda harus berupaya menuju mempersatukan diri dalam satu perkumpulan</p>
-<p>c. Cita-cita Indonesia merdeka menjadi cita-cita bagi seluruh pemuda Indonesia</p>
-<p>d. Organisasi pemuda digunakan sebagai wadah untuk mengakui dan menerima cita-cita persatuan bangsa Indonesia.</p>
+<p>Pasal 25A UUD 1945: Indonesia adalah negara kepulauan yang berciri nusantara dengan wilayah yang batas-batas dan hak-haknya ditetapkan dengan undang-undang.</p>
+<p><strong>Deklarasi Djuanda (13 Desember 1957):</strong> laut di antara pulau-pulau Indonesia merupakan bagian dari wilayah negara. Tanggal ini diperingati sebagai Hari Nusantara.</p>
+<p><strong>UNCLOS 1982:</strong> diakui dunia internasional dan diratifikasi Indonesia dengan UU No. 17 Tahun 1985.</p>
+<p><strong>Laut teritorial:</strong> 12 mil laut dari garis pangkal. <strong>ZEE:</strong> 200 mil laut dari garis pangkal.</p>
 </blockquote>
-<h3>3. ALASAN KONGRES PEMUDA I GAGAL</h3>
-<p>Sayangnya, Kongres Pemuda I tidak membuahkan hasil usai Ketua Kongres, Muhammad Tabrani, tidak bersepakat dengan Mohammad Yamin. Adapun masalah yang tidak disepakati terkait penerapan bahasa Melayu sebagai bahasa persatuan.</p>
-<p>Anggapannya, tanah air dan bangsa Indonesia harus menggunakan bahasa yang juga disebut dengan bahasa Indonesia. Selain itu, alasan lain mengapa Kongres Pemuda I belum berhasil yakni karena masing-masing organisasi daerah masih memiliki keraguan satu sama lain, sehingga persatuan masih terhambat.</p>
-<p>Walaupun demikian, Kongres Pemuda I telah mencoba menerapkan ide satu nusa, satu bangsa, dan satu bahasa. Adapun hasil dari Kongres Pemuda I adalah Cita-cita Indonesia merdeka menjadi cita-cita seluruh pemuda Indonesia. Selain itu, seluruh pemuda berupaya menggalang persatuan organisasi pemuda dalam satu wadah</p>
-<h3>4. SUMPAH PEMUDA</h3>
-<p>Keputusan Kongres Pemuda Kedua yang diselenggarakan pada tanggal 27-28 Oktober 1928 di Batavia (sekarang Jakarta) menghasilkan sumpah pemuda dengan menegaskan cita-cita akan "tanah air Indonesia", "bangsa Indonesia", dan "bahasa Indonesia". Keputusan tersebut menjadi dasar bagi setiap perkumpulan kebangsaan di Indonesia dan dipublikasikan melalui berbagai media surat kabar serta dibacakan dalam rapat-rapat perkumpulan.</p>
-<h4>Isi Sumpah Pemuda</h4>
-<p>Isi dari Kongres Sumpah Pemuda II pada tanggal 28 Oktober 1928 menggunakan ejaan Van Ophuijsen adalah sebagai berikut:</p>
-<ul>
-<li><p>Pertama: Kami poetra dan poetri Indonesia, mengakoe bertoempah darah jang satoe, tanah Indonesia.</p></li>
-<li><p>Kedoea: Kami poetra dan poetri Indonesia, mengakoe berbangsa jang satoe, bangsa Indonesia.</p></li>
-<li><p>Ketiga: Kami poetra dan poetri Indonesia mendjoendjoeng bahasa persatoean, bahasa Indonesia.</p></li>
-</ul>
-<h4>Makna Sumpah Pemuda</h4>
-<p>Makna dari Sumpah Pemuda sangatlah penting bagi bangsa Indonesia. Ikrar tersebut menggambarkan semangat kebersamaan, persatuan, dan cinta tanah air yang mendalam. Sumpah Pemuda memperlihatkan tekad kuat para pemuda Indonesia untuk memperjuangkan kemerdekaan dan merdeka dari penjajahan yang dilakukan oleh bangsa asing.</p>
-<h3>5. CIRI – CIRI NASIONALISME</h3>
+<h3>4. RIS DAN KEMBALINYA KE NKRI</h3>
 <blockquote>
-<p>a. Sudah ada persatuan dan kesatuan bangsa.</p>
-<p>b. Sifat perjuangan bersifat nasional.</p>
-<p>c. Tujuannya untuk mencapai kemerdekaan yang nantinya ingin mendirikan suatu negara merdeka yang kekuasaannya ditangani rakyat.</p>
-<p>d. Sudah ada organisasi modern dan bersifat nasional.</p>
-<p>e. Mengandalkan kekuatan otak (pikiran), dimana pendidikan sangat berperan untuk mencerdaskan kehidupan bangsa. (Drs. Sudiyo, 2002: 4)</p>
+<p>Setelah Konferensi Meja Bundar, Indonesia berubah menjadi Republik Indonesia Serikat (RIS) pada 27 Desember 1949.</p>
+<p>Melalui Mosi Integral Mohammad Natsir (April 1950), negara-negara bagian bergabung kembali, dan pada 17 Agustus 1950 Indonesia resmi kembali ke bentuk negara kesatuan.</p>
 </blockquote>
-<p>Semangat kebangsaan (nasionalisme) ditampung dalam Pancasila sila ke-3, yakni "Persatuan Indonesia" yang mempunyai ciri-ciri:</p>
-<blockquote>
-<p>a. Mencintai bangsa dan tanah air Indonesia.</p>
-<p>b. Rela berkorban demi bangsa dan negara.</p>
-<p>c. Bangga berbangsa dan bertanah air Indonesia.</p>
-<p>d. Menempatkan kepentingan bangsa dan negara diatas kepentingan pribadi dan golongan.</p>
-</blockquote>
-<h3>6. TUJUAN NASIONALISME</h3>
-<p>Pada dasarnya nasionalisme yang muncul di berbagai negara mempunyai tujuan sebagai berikut:</p>
-<blockquote>
-<p>a. Menjamin kemauan dan kekuatan mempertahankan masyarakat nasional melawan musuh dari luar sehingga melahirkan semangat rela berkorban.</p>
-<p>b. Menghilangkan Ekstremisme (tuntutan berlebihan) dari warga negara (individu dan kelompok).</p>
-<p>c. Menumbuhkan rasa cinta terhadap tanah air</p>
-<p>d. Menciptakan hubungan yang rukun dan harmonis, dan mempererat tali persaudaraan yang utuh.</p>
-</blockquote>
-<h3>7. CONTOH PRILAKU NASIONALISME</h3>
-<p>Contoh perilaku atau sikap nasionalisme dalam kehidupan sehari-hari:</p>
-<blockquote>
-<p>a. Memilih memakai produk dalam negeri: Ini adalah bentuk dukungan terhadap ekonomi nasional dan memperkuat identitas bangsa melalui kebanggaan terhadap produk lokal, seperti batik.</p>
-<p>b. Bangga sebagai warga negara Indonesia: Rasa bangga terhadap bangsa adalah bagian inti dari nasionalisme yang mendorong warga negara untuk berkontribusi positif.</p>
-<p>c. Menjaga nama baik negara dan persatuan: Menjaga reputasi dan keharmonisan bangsa baik di dalam maupun di luar negeri merupakan cerminan dari rasa cinta dan tanggung jawab terhadap negara.</p>
-<p>d. Memberikan pendidikan nasionalisme kepada anak-anak: Orang tua yang menanamkan nilai-nilai cinta kepada anak-anaknya berperan penting dalam melanjutkan semangat nasionalisme ke generasi berikutnya.</p>
-<p>e. Menghormati tanah air tanpa merendahkan bangsa lain: Sikap cinta tanah air seharusnya tidak diiringi dengan sikap meremehkan bangsa lain, sesuai dengan semangat nasionalisme yang inklusif.</p>
-<p>f. Mengawasi lingkungan dan interaksi anak: Orang tua yang peduli terhadap lingkungan sosial anaknya membantu menciptakan generasi yang menghargai perbedaan dan cinta tanah air.</p>
-<p>g. Menanamkan penghargaan terhadap jasa pahlawan: Sebagai pengajar mengajarkan anak-anak untuk menghormati para pahlawan dan mencintai tanah air adalah bentuk implementasi nasionalisme di bidang pendidikan.</p>
-<p>h. Mengadakan upacara bendera: Upacara bendera setiap hari Senin di sekolah atau instansi pemerintah adalah simbol penghormatan terhadap negara dan lambang nasional.</p>
-<p>i. Toleransi terhadap perbedaan: Nasionalisme yang sehat mencakup sikap menghargai perbedaan, baik itu dalam hal agama, suku, atau budaya.</p>
-<p>j. Melestarikan budaya Indonesia di kancah internasional: Mengenalkan dan melestarikan budaya Indonesia di dunia internasional adalah wujud nyata dari kebanggaan terhadap identitas bangsa.</p>
-</blockquote>
-<h3>8. PENGERTIAN PATRIOTISME</h3>
-<p>Patriotisme adalah semangat/jiwa cinta tanah air yang berupa sikap rela berkorban untuk kejayaan dan kemakmuran bangsanya.</p>
-<p>Menurut Kamus Besar Bahasa Indonesia (KBBI), patriotisme adalah sikap seseorang yang bersedia mengorbankan segala-galanya untuk kejayaan dan kemakmuran tanah airnya.</p>
-<p>Sementara menurut buku "Jiwa Patriotisme" oleh Sri Kartini (2020), patriotisme berasal dari kata patriot dan isme, artinya sifat kepahlawanan atau jiwa pahlawan. Adapun yang dimaksud dengan patriotisme dijelaskan menjadi beberapa pengertian.</p>
-<blockquote>
-<p>1) Patriotisme merupakan sikap seseorang yang bersedia mengorbankan segala-galanya untuk kejayaan dan kemakmuran tanah airnya, semangat cinta tanah air.</p>
-<p>2) Patriotisme adalah sikap yang berani, pantang menyerah, dan rela berkorban demi bangsa dan negara.</p>
-<p>3) Patriotisme adalah sikap dan perilaku seseorang yang dilakukan dengan penuh semangat, rela berkorban untuk kemerdekaan, kemajuan, kejayaan, dan kemakmuran bangsa.</p>
-</blockquote>
-<p><strong>Kata kunci = RELA BERKORBAN</strong></p>
-<h3>9. CIRI-CIRI PATRIOTISME</h3>
-<blockquote>
-<p>a. Cinta pada tanah air, bangsa, dan negara: Ini adalah ciri utama dari patriotisme. Rasa cinta terhadap tanah air menjadi dasar dari segala tindakan patriotik.</p>
-<p>b. Rela berkorban untuk kepentingan bangsa dan negara: Pengorbanan baik dalam bentuk waktu, tenaga, atau bahkan nyawa, adalah salah satu ciri esensial dari patriotisme. Ini menekankan dedikasi total untuk kejayaan negara.</p>
-<p>c. Menempatkan persatuan, kesatuan, dan keselamatan bangsa di atas kepentingan pribadi dan golongan: Patriotisme menekankan pada kepentingan bersama dan menempatkan bangsa dan negara di atas kepentingan pribadi. Ini mencerminkan sikap mendahulukan kepentingan nasional di atas segala hal lainnya.</p>
-<p>d. Berjiwa pembaharu: Patriotisme tidak hanya berarti mempertahankan kondisi yang ada tetapi juga membawa perubahan yang positif demi kemajuan bangsa. Sikap ini relevan dengan semangat membangun dan memajukan negara.</p>
-<p>e. Tidak mudah menyerah: Pantang menyerah dalam menghadapi tantangan demi kebaikan negara adalah salah satu ciri penting patriotisme. Ini menunjukkan kekuatan dan keberanian dalam memperjuangkan kepentingan nasional, meskipun dalam kondisi sulit.</p>
-</blockquote>
-<h3>10. TUJUAN PATRIOTISME</h3>
-<blockquote>
-<p>1. Mempertahankan kedaulatan dan integrasi negara.</p>
-<p>2. Membangun rasa persatuan dan kesatuan antara warga negara.</p>
-<p>3. Mendorong kemakmuran dan kesejahteraan bangsa.</p>
-<p>4. Menciptakan lingkungan yang aman dan damai bagi semua</p>
-</blockquote>
-<h3>11. CONTOH SIKAP PATRIOTISME</h3>
-<blockquote>
-<p>a. Rela berkorban untuk kepentingan bangsa dan negara: Contohnya, menjadi relawan dalam kegiatan bakti sosial, membantu korban bencana alam, atau bahkan bersedia mengikuti wajib militer jika negara memerlukan.</p>
-<p>b. Menjaga keamanan dan ketertiban lingkungan: Terlibat aktif dalam menjaga keamanan lingkungan sekitar dengan berpartisipasi dalam kegiatan ronda malam atau kegiatan warga lainnya.</p>
-<p>c. Membantu orang lain tanpa memandang suku, agama, atau golongan: Saling membantu antarwarga dalam berbagai situasi menunjukkan sikap peduli terhadap sesama warga negara yang mencerminkan cinta terhadap tanah air.</p>
-<p>d. Menggunakan produk lokal untuk mendukung ekonomi bangsa: Memilih membeli produk dalam negeri untuk mendukung perekonomian nasional dan meningkatkan kesejahteraan rakyat Indonesia.</p>
-<p>e. Mentaati peraturan lalu lintas dan hukum yang berlaku: Mematuhi undang-undang negara seperti peraturan lalu lintas dan aturan hukum lainnya, merupakan wujud dari rasa cinta tanah air dan tanggung jawab sebagai warga negara.</p>
-<p>f. Menghormati dan menghargai para pahlawan nasional: Menjaga dan merawat situs-situs bersejarah, serta mengajarkan nilai-nilai perjuangan kepada generasi muda merupakan bentuk penghargaan terhadap para pahlawan.</p>
-<p>g. Berperan aktif dalam pemilu: Menggunakan hak pilih dalam pemilu untuk memilih pemimpin yang dapat memperjuangkan kepentingan bangsa adalah salah satu bentuk patriotisme dalam berdemokrasi.</p>
-<p>h. Menggalakkan semangat gotong royong: Berpartisipasi dalam kegiatan kerja bakti untuk kepentingan umum, seperti membersihkan lingkungan atau membangun fasilitas umum, mencerminkan rasa tanggung jawab dan solidaritas nasional.</p>
-</blockquote>
-<h3>12. PENGERTIAN CINTA TANAH AIR</h3>
-<p>Cinta adalah perasaan kuat yang melibatkan kasih sayang, ketertarikan, atau kepedulian yang mendalam terhadap seseorang, sesuatu, atau suatu hal. Cinta bisa muncul dalam berbagai bentuk, seperti cinta romantis antara dua orang, cinta kepada keluarga, cinta kepada teman, cinta terhadap tanah air, atau bahkan cinta terhadap hobi atau pekerjaan.</p>
-<p>Menurut Kamus Besar Bahasa Indonesia (KBBI) cinta adalah rasa sangat suka (kepada), sayang, atau kasih terhadap sesuatu atau seseorang.</p>
-<p>Beberapa bentuk cinta:</p>
-<blockquote>
-<p>a. Cinta Romantis: Perasaan kasih sayang yang mendalam dan ketertarikan emosional dan fisik kepada seseorang dalam hubungan romantis.</p>
-<p>b. Cinta Keluarga: Kasih sayang dan ikatan yang erat antara anggota keluarga.</p>
-<p>c. Cinta Persahabatan: Perasaan setia dan sayang yang muncul dari ikatan pertemanan yang kuat.</p>
-<p>d. Cinta Tanah Air: Rasa bangga dan cinta terhadap negara dan tanah kelahiran yang mendorong seseorang untuk mengabdi atau menjaga kedaulatan negara.</p>
-<p>e. Cinta Diri Sendiri: Menghargai dan menerima diri sendiri dengan segala kekurangan dan kelebihan.</p>
-</blockquote>
-<p>Cinta tanah air adalah mencintai bangsa sendiri, yakni munculnya kecintaan oleh warga negara untuk negaranya dengan sedia mengabdi, berkorban, memelihara persatuan dan kesatuan, melindungi tanah airnya dari segala ancaman, gangguan dan tantangan yang dihadapi oleh negaranya, ancaman yang bersumber dari bangsa mana pun</p>
-<p>Menurut Kamus Besar Bahasa Indonesia (KBBI), cinta tanah air merupakan perasaan yang timbul dan muncul dari hati seorang warga negara untuk mengabdi, membela, memelihara, dan melindungi tanah air dari berbagai ancaman dan gangguan.</p>
-<p><strong>Hubungan dengan Patriotisme, Bela Negara, dan Nasionalisme:</strong></p>
-<p>Patriotisme, nasionalisme, dan bela negara adalah bentuk konkret dari cinta tanah air. Patriotisme menekankan pada pengorbanan, nasionalisme pada identitas kebangsaan, dan bela negara pada tugas formal mempertahankan negara.</p>
-<h3>13. CONTOH SIKAP CINTA TANAH AIR</h3>
-<blockquote>
-<p>a. Mempelajari sejarah perjuangan para pahlawan pejuang kemerdekaan kita serta menghargai jasa para pahlawan kemerdekaan.</p>
-<p>b. Menghormati upacara bendera sebawai perwujudan rasa cinta tanah air dan bangsa Indonesia.</p>
-<p>c. Menghormati simbol-simbol negara seperti lambang burung garuda, bendera merah putih, lagu kebangsaan Indonesia Raya, dan lain sebagainya.</p>
-<p>d. Mencintai dan menggunakan produk dalam negeri agar pengusaha lokal bisa maju sejajar dengan pengusaha asing.</p>
-<p>e. Ikut membela mempertahankan kedaulatan dan kemerdekaan bangsa dan negara Indonesia dengan segenap tumpah darah secara tulus dan ikhlas.</p>
-<p>f. Menggunakan bahasa indonesia yang baik dan benar pada acara-acara resmi dalam negeri.</p>
-</blockquote>
-<h3>14. PERBEDAAN UTAMA</h3>
-<blockquote>
-<p>a. Nasionalisme lebih berkaitan dengan identitas bangsa dan menjaga persatuan di antara warga negara yang memiliki kesamaan dalam budaya, bahasa, dan sejarah. Ini adalah konsep yang bersifat lebih politik dan intelektual.</p>
-<p>b. Patriotisme adalah bentuk cinta yang diwujudkan dalam pengorbanan dan tindakan nyata untuk membela negara. Ini lebih fokus pada aksi dan tindakan nyata, seperti rela berjuang atau mengabdi demi kepentingan bangsa.</p>
-<p>c. Cinta Tanah Air adalah perasaan dasar yang tidak selalu memerlukan tindakan, tetapi lebih pada perasaan cinta dan bangga terhadap negara. Bisa berupa hal sederhana seperti menghargai budaya lokal atau menjaga lingkungan.</p>
-</blockquote>
-`
-    },
-    {
-      id: "tema4",
-      nama: "Pilar Negara",
-      konten: `
-<h3>1. SEJARAH KEMERDEKAAN NKRI</h3>
+<h3>5. PROSES LAHIRNYA NEGARA: BPUPKI, PPKI, DAN PROKLAMASI</h3>
 <p>Pada tahun 1942, Penjajahan Belanda di Indonesia berakhir dengan Jepang menduduki wilayah tersebut. Namun, sejak tahun 1944, tentara Jepang mulai mengalami kekalahan dalam pertempuran melawan tentara Sekutu. Untuk mendapatkan dukungan dari bangsa Indonesia dalam melawan Sekutu, Jepang memberikan janji kemerdekaan yang pertama pada tanggal 7 September 1944, yang diucapkan oleh Perdana Menteri Kaiso. Namun, karena terus menerus terdesak oleh Sekutu, pada tanggal 29 April 1945, Jepang memberikan janji kemerdekaan yang kedua kepada bangsa Indonesia. Janji kemerdekaan ini dituangkan dalam Maklumat Gunseikan yang juga menetapkan pembentukan Badan Penyelidik Usaha-Usaha Persiapan Kemerdekaan Indonesia (BPUPKI). Tugas BPUPKI adalah menyelidiki dan mengumpulkan usul-usul yang akan dikemukakan kepada pemerintah Jepang untuk dipertimbangkan guna mencapai kemerdekaan Indonesia.</p>
 <p>BPUPKI dilantik pada tanggal 28 Mei 1945 dan mengadakan sidang pertamanya pada tanggal 29 Mei 1945 hingga 1 Juni 1945. Dalam sidang pertama ini, dibahas khusus mengenai calon dasar negara untuk Indonesia merdeka. Anggota yang mengusulkan calon dasar negara yaitu Muhammad Yamin, Mr. Soepomo dan Bung Karno.</p>
 <p>Muhammad Yamin mengajukan usul secara lisan mengenai dasar negara yang terdiri dari lima hal, yaitu:</p>
@@ -478,12 +790,13 @@ var materiTWK = {
 <p>Pada tanggal tersebut, Panitia Kecil yang terdiri dari sembilan orang melanjutkan sidang dan berhasil merumuskan calon Mukadimah Hukum Dasar, yang lebih dikenal sebagai "Piagam Jakarta". Pada sidang BPUPKI kedua, tanggal 10-16 Juli 1945, berhasil merumuskan rancangan Hukum Dasar. Setelah itu, pada tanggal 9 Agustus, dibentuk Panitia Persiapan Kemerdekaan Indonesia (PPKI). Pada tanggal 15 Agustus 1945, Jepang menyerah tanpa syarat kepada Sekutu, dan sejak saat itu Indonesia berada tanpa kekuasaan. Situasi ini dimanfaatkan oleh para pemimpin bangsa Indonesia, yang pada tanggal 17 Agustus 1945 memproklamasikan kemerdekaan Indonesia.</p>
 <p>Sehari setelah proklamasi kemerdekaan, PPKI mengadakan sidang dengan dua agenda utama. Pertama, mengesahkan rancangan Hukum Dasar beserta preambulnya (Pembukaannya). Kedua, memilih Presiden dan Wakil Presiden. Proses pengesahan Preambul cukup panjang. Sebelumnya, Bung Hatta menceritakan bahwa pada tanggal 17 Agustus 1945 sore hari, ada utusan dari Indonesia bagian Timur yang menemuinya. Rakyat Indonesia bagian Timur mengusulkan agar pada alinea keempat preambul, di belakang kata "ketuhanan", yang berbunyi "dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya" dihapus. Jika tidak, maka rakyat Indonesia bagian Timur lebih baik memisahkan diri dari negara RI yang baru saja diproklamasikan.</p>
 <p>Muh. Hatta menyampaikan usul tersebut kepada sidang pleno PPKI, khususnya kepada para anggota tokoh-tokoh Islam, seperti Ki Bagus Hadikusumo, KH. Wachid Hasyim, dan Teuku Muh. Hasan. Muh. Hatta berusaha meyakinkan mereka untuk menjaga persatuan dan kesatuan bangsa. Melalui pendekatan yang terus-menerus dan demi persatuan dan kesatuan bangsa, mengingat Indonesia baru saja merdeka, akhirnya para tokoh Islam tersebut merelakan frasa "dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya" di belakang kata Ketuhanan diganti dengan "Yang Maha Esa".</p>
-<h3>2. PANCASILA DAN LAMBANG NEGARA</h3>
+<h2>D. BHINNEKA TUNGGAL IKA</h2>
+<h3>1. PANCASILA DAN LAMBANG NEGARA</h3>
 <p>Pancasila terdapat di Lambang Negara kita, yaitu Burung Garuda.</p>
-<h3>3. LAMBANG NEGARA</h3>
+<h3>2. LAMBANG NEGARA</h3>
 <p>Lambang negara Indonesia, yang dikenal sebagai Garuda Pancasila dengan semboyan "Bhinneka Tunggal Ika," berbentuk burung Garuda dengan kepala yang menoleh ke sebelah kanan (dilihat dari sudut pandang Garuda). Terdapat perisai berbentuk menyerupai jantung yang digantung dengan rantai di leher Garuda, dan semboyan "Bhinneka Tunggal Ika" yang berarti "Berbeda-beda tetapi tetap satu" ditulis di atas pita yang dicengkeram oleh Garuda.</p>
 <p>Lambang ini awalnya dirancang oleh Sultan Hamid II dari Pontianak dan kemudian disempurnakan oleh Presiden Soekarno. Pemakaian lambang ini secara resmi diresmikan pada tanggal 11 Februari 1950, dalam Sidang Kabinet Republik Indonesia Serikat. Penggunaan lambang negara Garuda Pancasila diatur dalam Peraturan Pemerintah No. 43 1958.</p>
-<h3>4. DESKRIPSI DAN ARTI FILOSOFI</h3>
+<h3>3. DESKRIPSI DAN ARTI FILOSOFI</h3>
 <p>Garuda Pancasila adalah lambang negara Indonesia yang terinspirasi dari mitologi kuno bangsa Indonesia, yaitu kendaraan Dewa Wisnu yang menyerupai burung elang rajawali. Lambang ini digunakan untuk menggambarkan bahwa Indonesia adalah bangsa yang besar dan negara yang kuat. Garuda berwarna keemasan melambangkan keagungan dan kejayaan. Paruh, sayap, ekor, dan cakar Garuda melambangkan kekuatan dan tenaga pembangunan.</p>
 <p>Jumlah bulu pada Garuda Pancasila memiliki makna penting terkait sejarah proklamasi kemerdekaan Indonesia pada tanggal 17 Agustus 1945, antara lain:</p>
 <ul>
@@ -500,241 +813,31 @@ var materiTWK = {
 <p>4. Sila keempat dengan lambang kepala banteng melambangkan "Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan." Kepala banteng menggambarkan jiwa sosial dan suka berkumpul, artinya bangsa Indonesia harus rajin bermusyawarah dalam mengambil keputusan.</p>
 <p>5. Sila kelima dengan lambang padi dan kapas melambangkan "Keadilan Sosial bagi Seluruh Rakyat Indonesia." Padi dan kapas mewakili kebutuhan dasar manusia, sehingga lambang ini mencerminkan tujuan untuk memberikan kebutuhan dasar secara merata dan adil kepada seluruh rakyat Indonesia.</p>
 </blockquote>
-<h3>5. PITA BERTULISKAN SEMBOYAN BHINNEKA TUNGGAL IKA</h3>
+<h3>4. PITA BERTULISKAN SEMBOYAN BHINNEKA TUNGGAL IKA</h3>
 <p>Kedua cakar Garuda Pancasila memegang sehelai pita putih yang bertuliskan "Bhinneka Tunggal Ika" berwarna hitam. Semboyan "Bhinneka Tunggal Ika" merupakan kutipan dari Kakawin Sutasoma karya Mpu Tantular. Kata "bhinneka" berarti beraneka ragam atau berbeda-beda, kata "tunggal" berarti satu, dan kata "ika" berarti itu. Dalam arti harfiahnya, Bhinneka Tunggal Ika dapat diterjemahkan sebagai "Beraneka Satu Itu."</p>
 <p>Makna dari semboyan ini adalah bahwa meskipun berbeda-beda dalam beraneka ragam budaya, bahasa daerah, ras, suku bangsa, agama, dan kepercayaan, namun pada hakikatnya, bangsa Indonesia tetap merupakan satu kesatuan yang utuh. Semboyan ini digunakan untuk menggambarkan persatuan dan kesatuan Bangsa dan Negara Kesatuan Republik Indonesia yang beragam, namun tetap bersatu sebagai satu kesatuan.</p>
-<h3>6. ORGANISASI PERGERAKAN NASIONAL INDONESIA</h3>
-<p>Memasuki awal abad kedua puluh, perjuangan kemerdekaan Indonesia ditandai oleh era kebangkitan nasional. Kebangkitan nasional, yaitu masa kesadaran bangsa Indonesia untuk berjuang bersama-sama dalam mengusir penjajahan. Terdapat beberapa perbedaan perjuangan bangsa Indonesia sebelum abad kedua puluh dengan perjuangan setelah abad kedua puluh sebagai berikut.</p>
-<div class="mt-table-wrap"><table>
-<colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
-</colgroup>
-<thead>
-<tr>
-<th><strong>Perjuangan Indonesia Sebelum Tahun 1900</strong></th>
-<th><strong>Perjuangan Setelah Tahun 1900</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Bersifat lokal/kedaerahan</td>
-<td>Bersifat nasional, untuk kepentingan Indonesia</td>
-</tr>
-<tr>
-<td>Lebih mengandalkan kekuatan senjata</td>
-<td>Mengandalkan senjata dan diplomasi</td>
-</tr>
-<tr>
-<td>Bergantung pada pimpinan</td>
-<td>Pimpinan wafat, tampil pimpinan berikutnya</td>
-</tr>
-<tr>
-<td>Taktik menggunakan senjata tradisional</td>
-<td>Menggunakan senjata modern dan taktik modern (diplomasi)</td>
-</tr>
-<tr>
-<td>Belum terorganisasi secara nasional dan modern</td>
-<td>Telah terorganisasi secara nasional dan modern</td>
-</tr>
-</tbody>
-</table></div>
-<h3>7. BUDI UTOMO</h3>
-<p>Budi Utomo (Boedi Oetomo) adalah organisasi yang dibentuk oleh beberapa mahasiswa STOVIA (School tot Opleiding van Indische Artsen). Tokoh pendiri organisasi Budi Utomo, antara lain Dr. Soetomo, Soeradji Tirtonegoro, dan Goenawan Mangoenkoesoemo. Organisasi ini lahir pada 20 Mei 1908 di Jakarta. Pendirian Budi Utomo tidak terlepas dari peran dr. Wahidin Soedirohusodo yang sering berkeliling ke kota-kota besar di Jawa untuk mengampanyekan gagasan tentang beasiswa dana bagi pelajar pribumi berprestasi yang tidak mampu sekolah. Berdirinya Budi Utomo menjadi awal pergerakan yang bertujuan mencapai kemerdekaan Indonesia, meski pada awalnya organisasi ini hanya ditujukan bagi golongan berpendidikan Jawa. Saat ini, tanggal berdirinya Budi Utomo diperingati sebagai Hari Kebangkitan Nasional.</p>
-<p>Pada awalnya, Boedi Oetomo bukanlah organisasi politik. Tujuan utama Boedi Oetomo adalah memajukan pendidikan, sosial, dan budaya masyarakat Jawa dan Madura. Para tokohnya kebanyakan adalah para bangsawan, seperti bupati dan pangreh praja. Namun, Boedi Oetomo kemudian menjadi organisasi kebangsaan dan bersifat nasional. Boedi Oetomo mengusahakan beasiswa para mahasiswa yang tidak mampu menyelesaikan studi. Keanggotaan Boedi Oetomo baru meluas ke semua golongan pada 1930.</p>
-<h3>8. INDISCHE PARTIJ</h3>
-<p>Indische Partij atau Partai Hindia adalah partai politik pertama di Hindia Belanda yang berdiri di Bandung pada 25 Desember 1912. Partai ini didirikan oleh tiga tokoh bersejarah yang disebut sebagai Tiga Serangkai, yaitu E.F.E Douwes Dekker, Tjipto Mangoenkoesoemo, dan Suwardi Suryaningrat.</p>
-<h4>Latar Belakang</h4>
-<p>Terbentuknya Indische Partij merupakan gagasan utama dari E.F.E Douwes Dekker. Douwes Dekker yang bernama asli Danudirja Setiabudi merupakan pejuang kemerdekaan dan Pahlawan Nasional Indonesia. Meskipun keturunan Belanda, ia adalah seorang pelopor munculnya nasionalisme di Indonesia pada awal abad ke-20. Douwes Dekker ia pun beberapa kali mengalami diskriminasi dari orang Belanda murni. Salah satunya yaitu orang Indo (Hindia Belanda) tidak dapat menduduki posisi kunci pemerintah karena tingkat pendidikannya. Sedangkan di posisi yang sama, orang Belanda mendapatkan gaji yang lebih tinggi daripada pribumi. Dari kejadian tersebut, Douwes Dekker memiliki ide untuk mencetus indische bond, sebuah organisasi yang dipimpin oleh orang-orang asli Hindia Belanda. Namun, organisasi tersebut tidak dapat berjalan dengan baik, karena tidak mendapatkan dukungan yang cukup dari masyarakat. Selanjutnya pada 1912, Douwes Dekker mengajak Cipto Mangunkusumo dan Suwardi Suryaningrat mendirikan partai sendiri bernama Indische Partij. Cipto dan Suwardi sendiri merupakan dua tokoh yang berasal asli dari Indonesia atau pribumi. Tujuan dari didirikannya Indische Partij sendiri adalah agar terciptanya kerjasama antara orang Indo dengan bumiputera.</p>
-<h3>9. SAREKAT DAGANG ISLAM (SDI)</h3>
-<p>Sarekat Dagang Islam (SDI) adalah sebuah organisasi pedagang Islam yang didirikan pada tahun 1907 di Batavia (sekarang Jakarta), Hindia Belanda. Organisasi ini merupakan salah satu organisasi awal yang terlibat dalam gerakan nasionalisme Indonesia dan memainkan peran penting dalam memperjuangkan hak-hak ekonomi dan politik bagi masyarakat pribumi.</p>
-<h3>10. SEJARAH TERBENTUKNYA SDI</h3>
-<p>Sarekat Dagang Islam (SDI) didirikan oleh sekelompok pedagang dan pengusaha pribumi yang merasa terpinggirkan dalam perdagangan di Hindia Belanda yang didominasi oleh pedagang asing, terutama pedagang Tiongkok. Beberapa tokoh kunci dalam pendirian SDI termasuk Haji Agus Salim dan Oemar Said Tjokroaminoto.</p>
-<h4>Tujuan Dibentuknya:</h4>
-<p><strong>Mempertahankan Kepentingan Pedagang Pribumi:</strong> Salah satu tujuan utama pendirian SDI adalah untuk melindungi dan memperjuangkan kepentingan para pedagang dan pengusaha pribumi. Mereka merasa bahwa pedagang asing, terutama pedagang Tiongkok, telah mendominasi sektor perdagangan dan merugikan para pedagang pribumi.</p>
-<p><strong>Melawan Eksploitasi:</strong> SDI bertujuan untuk melawan eksploitasi ekonomi yang dilakukan oleh pedagang asing dan pemerintah kolonial Belanda terhadap masyarakat pribumi. Mereka ingin menciptakan kondisi perdagangan yang lebih adil dan merata bagi semua pihak.</p>
-<p><strong>Pendidikan dan Kesadaran Politik:</strong> Organisasi ini juga memiliki tujuan untuk meningkatkan pendidikan dan kesadaran politik di kalangan masyarakat pribumi. Mereka menyadari bahwa pendidikan dan kesadaran politik merupakan kunci untuk memperjuangkan hak-hak mereka secara lebih efektif.</p>
-<p><strong>Penguatan Ekonomi dan Koperasi:</strong> SDI juga bertujuan untuk mengembangkan usaha ekonomi bersama dan koperasi di kalangan pedagang dan pengusaha pribumi. Mereka percaya bahwa dengan bersatu dan bekerja sama, mereka dapat meningkatkan daya saing ekonomi mereka.</p>
-<p>Dengan tujuan-tujuan ini, Sarekat Dagang Islam (SDI) menjadi salah satu organisasi awal yang terlibat dalam perjuangan untuk meningkatkan kesejahteraan dan hak-hak masyarakat pribumi di Hindia Belanda, serta memainkan peran penting dalam gerakan nasionalisme Indonesia. Meskipun kemudian berpisah menjadi dua faksi yang berbeda, yakni SDI yang bersifat komersial dan Sarekat Islam yang lebih bersifat politik, warisan dan peran SDI tetaplah signifikan dalam sejarah pergerakan nasional Indonesia.</p>
+
+<h3>5. DASAR HUKUM BHINNEKA TUNGGAL IKA</h3>
+<blockquote>
+<p>Pasal 36A UUD 1945: Lambang Negara ialah Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika.</p>
+<p>UU No. 24 Tahun 2009 tentang Bendera, Bahasa, dan Lambang Negara, serta Lagu Kebangsaan.</p>
+</blockquote>
+<h3>6. NILAI DAN IMPLEMENTASI</h3>
+<p>Semboyan ini berasal dari Kakawin Sutasoma karya Mpu Tantular pada masa Majapahit. Nilai yang terkandung adalah persatuan, toleransi, saling menghargai, gotong royong, dan keadilan.</p>
+<blockquote>
+<p><strong>Contoh sikap yang sesuai:</strong> menghormati ibadah pemeluk agama lain, tidak membeda-bedakan teman berdasarkan suku atau ras, bergotong royong lintas kelompok, serta melestarikan budaya daerah.</p>
+<p><strong>Contoh ancaman:</strong> intoleransi, diskriminasi SARA, ujaran kebencian, dan hoaks yang memecah belah.</p>
+</blockquote>
 `
     },
     {
       id: "tema5",
-      nama: "Integritas",
-      konten: `
-<h3>1. INTEGRITAS</h3>
-<p>Integritas mencerminkan tindakan yang konsisten sesuai dengan nilai-nilai, norma, dan etika organisasi serta dedikasi dalam berinteraksi dengan manajemen, rekan kerja, bawahan langsung dan pihak-pihak terkait lainnya. Ini membentuk budaya etika yang kuat dan tanggung jawab terhadap tindakan, keputusan serta risiko yang mungkin terjadi.</p>
-<blockquote>
-<p>A. Berperilaku konsisten dengan nilai, norma, dan etika organisasi dalam kapasitas pribadi meliputi selalu mengamalkan perkataan sesuai fakta, mematuhi peraturan dan kode etik organisasi secara konsisten di lingkungan kerja, serta tidak menjanjikan atau memberikan sesuatu yang bertentangan dengan aturan organisasi.</p>
-<p>B. Mengingatkan dan mengajak rekan kerja agar bertindak sesuai nilai, norma, dan etika organisasi berarti mengajak mereka untuk selalu berperilaku etis sesuai kode etik, menjunjung tinggi norma-norma di setiap situasi, dan memberikan informasi yang dapat dipercaya sesuai etika organisasi.</p>
-<p>C. Memastikan dan menanamkan keyakinan bersama agar anggota yang dipimpin bertindak sesuai nilai, norma, dan etika organisasi dalam lingkup formal mencakup menjamin perilaku anggota yang dipimpin sesuai dengan nilai dan etika organisasi, memberikan apresiasi atau teguran sesuai perilaku, dan melakukan monitoring serta evaluasi penerapan integritas di unit kerja.</p>
-<p>D. Menciptakan situasi kerja yang mendorong kepatuhan pada nilai, norma, dan etika organisasi berarti menciptakan lingkungan yang mendorong pematuhan nilai dan etika dalam berbagai situasi, mendukung prinsip moral dan standar etika tinggi, serta siap bertindak atas penyimpangan kode etik.</p>
-<p>E. Menjadi role model dalam penerapan standar keadilan dan etika di tingkat nasional mencakup mempertahankan tingkat keadilan dan etika tinggi dalam perkataan dan tindakan sehari-hari, menjadi contoh bagi pemangku kepentingan dalam instansi yang dipimpin, serta merancang konsep kebijakan dan strategi integritas yang sesuai dengan nilai organisasi dalam pelaksanaan tugas dan norma yang berlaku.</p>
-</blockquote>
-<h3>2. 9 NILAI INTEGRITAS</h3>
-<h4>A. JUJUR</h4>
-<ul>
-<li><p>Menurut KBBI, Jujur adalah sikap lurus hati, tidak berbohong, tidak curang dan tulus-ikhlas. Seseorang dengan nilai kejujuran di hatinya tidak akan pernah korupsi, karena tahu tindakan tersebut adalah bentuk kebohongan dan kejahatan.</p></li>
-<li><p>Seseorang yang menghargai kejujuran juga diharapkan untuk menolak segala bentuk ketidakjujuran. Ia harus memiliki keberanian untuk menegur atau melaporkan tindakan tidak jujur, seperti korupsi atau perilaku sejenisnya. Tindakan melaporkan dari masyarakat ini dianggap sebagai salah satu alat efektif dalam upaya memberantas korupsi. Oleh karena itu, masyarakat yang memiliki integritas akan berkontribusi dalam menciptakan lingkungan yang bebas dari praktik korupsi.</p></li>
-</ul>
-<h4>B. TANGGUNG JAWAB</h4>
-<ul>
-<li><p>Menurut KBBI, tanggung jawab dimaknai sebagai keadaan wajib menanggung segala sesuatunya (kalau terjadi apa-apa boleh dituntut, dipersalahkan, diperkarakan, dan sebagainya).</p></li>
-<li><p>Seseorang yang bertanggung jawab berani mengakui kesalahan yang dilakukan, mereka juga amanah dan dapat diandalkan. Tanggung jawab akan membuat seseorang memenuhi tuntutan pekerjaan yang dibebankan kepadanya. Orang yang bertanggung jawab tidak akan korupsi, karena yakin segala tindakan buruknya akan dibayar dengan setimpal pula.</p></li>
-<li><p>Tanggung jawab tidak muncul begitu saja, tetapi melalui suatu proses yang dimulai dari tindakan-tindakan kecil. Sebagai contoh, mengembalikan sesuatu pada tempatnya ketika diambil, atau memenuhi janji yang diberikan. Praktik ini dilakukan secara konsisten hingga menjadi kebiasaan. Dengan latihan berulang, seseorang dapat membentuk kebiasaan bertanggung jawab, karena mereka telah terbiasa menghadapi tanggung jawab dalam berbagai situasi.</p></li>
-</ul>
-<h4>C. DISIPLIN</h4>
-<ul>
-<li><p>Menurut KBBI arti kata disiplin adalah tata tertib (di sekolah, kemiliteran, dan sebagainya). Arti lainnya dari disiplin adalah ketaatan (kepada Tuhan) kepada peraturan (tata tertib dan sebagainya).</p></li>
-<li><p>Disiplin adalah sikap mental untuk melakukan hal-hal yang seharusnya pada saat yang tepat dan benar-benar menghargai waktu. Sikap mental tersebut perlu dilatih agar segalaperbuatannya tepat sesuai aturan yang ada.</p></li>
-<li><p>Komitmen adalah salah satu kunci terbentuknya disiplin. Komitmen adalah sikap mentalpada diri seseorang untuk melakukan segala sesuatu yang telah ditetapkan. Hal itu terbentuk dengan pembiasaan. Seseorang yang komitmen tinggi akan selalu melakukansegala sesuatu sesuai yang telah ditetapkannya.</p></li>
-</ul>
-<h4>D. MANDIRI</h4>
-<ul>
-<li><p>Menurut KBBI, kata mandiri dimaknai dalam keadaan dapat berdiri sendiri; tidak bergantung pada orang lain. Adapun kemandirian merupakan hal atau keadaan dapat berdiri sendiri tanpa bergantung pada orang lain. Pribadi yang mandiri tentunya berani menata diri dan menjaga diri. Ia terusberlatih untuk menjadi berkepribadian yang terpuji.</p></li>
-<li><p>Seseorang yang memiliki kemandirian akan dengan berani merancang visi hidup yang diinginkan. Mereka memiliki keberanian untuk mengarahkan aktivitas mereka menuju pencapaian tujuan yang sudah ditentukan sebelumnya. Individu tersebut menetapkan langkah-langkah, kegiatan, atau perilaku yang efektif untuk mewujudkan gambaran kehidupan idealnya. Sebagai contoh, seseorang yang bercita-cita menjadi seorang ekonom akan mulai belajar dengan tekun tentang masalah ekonomi sekarang, tanpa menyia-nyiakan waktu.</p></li>
-</ul>
-<h4>E. KERJA KERAS</h4>
-<ul>
-<li><p>Menurut KBBI kerja keras adalah perjuangan. Arti lainnya dari kerja keras adalah peperangan.</p></li>
-<li><p>Kerja keras adalah upaya yang dilakukan dengan tekun, gigih, dan penuh dedikasi untuk mencapai tujuan atau hasil yang diinginkan. Hal ini melibatkan pengorbanan waktu, tenaga, dan kadang-kadang juga menghadapi tantangan atau kesulitan dalam prosesnya.</p></li>
-<li><p>Keuletan artinya tangguh, kuat, dan tidak mudah putus asa. Dalam KBBI keuletan artinya tidak mudah putus asa yang disertai kemauan keras dalam mencapai tujuan dan cita-cita.</p></li>
-<li><p>Etos kerja adalah sebuah kewajiban dan bentuk tanggung jawab seseorang dalam pekerjaannya.</p></li>
-<li><p>Seseorang yang bekerja keras tidak bersifat malas dan mengeluh terhadap suatu pekerjaan karena akan mempengaruhi etos kerja yang sudah dibangun. Dia juga tidak suka menunda-nunda pekerjaan yang dapat dilakukan dengan cepat dan tepat.</p></li>
-</ul>
-<h4>F. SEDERHANA</h4>
-<ul>
-<li><p>Menurut KBBI, sederhana memiliki pengertian bersahaja; tidak berlebih-lebihan atau dapat dinyatakan sedang, dalam arti pertengahan, tidak tinggi, tidak rendah, dan sebagainya. Berbeda dengan kemiskinan, kesederhanaan adalah sebuah pilihan, keputusan untuk menjalani hidup yang berfokus pada apa yang benar-benar berarti. Seseorang yang sederhana membebaskan dirinya dari segala ikatan yang tidak diperlukan.</p></li>
-<li><p>Kesederhanaan juga mencakup gaya hidup yang sederhana. Ini berarti seseorang mampu mengelola kekayaannya sesuai dengan kebutuhan, tanpa membuang-buang uang untuk hal-hal yang tidak esensial. Korupsi dapat dipicu oleh gaya hidup mewah yang berlebihan dan tidak sesuai dengan penghasilan yang diterima. Dengan mengadopsi prinsip kesederhanaan, seseorang dapat menjauhi perilaku korupsi.</p></li>
-</ul>
-<h4>G. BERANI</h4>
-<ul>
-<li><p>Menurut KBBI berani adalah mempunyai hati yang mantap dan rasa percaya diri yang besar dalam menghadapi bahaya, kesulitan, dan sebagainya.</p></li>
-<li><p>Berani adalah tidak takut menghadapi bahaya atau kesulitan. Orang yang berani memiliki hati yang mantap dan rasa percaya diri yang besar, pantang mundur dan tidak gentar. Keberanian diperlukan untukmencegah korupsi dan melaporkan tindak pidana korupsi ke aparat.</p></li>
-<li><p>Keberanian harus didasari oleh kebenaran. Berani karena tindakan yang benar. Seseorang yang melaporkan kasus korupsi berdasarkan keyakinan bahwa itu adalah langkah yang benar dan bahwa korupsi adalah tindakan kriminal. Masyarakat perlu memiliki nilai keberanian ini untuk mencegah timbulnya korupsi.</p></li>
-</ul>
-<h4>H. ADIL</h4>
-<ul>
-<li><p>Adil berasal dari bahasa Arab yang berarti berada di tengah-tengah, jujur, lurus, dan tulus. Menurut KBBI, adil memiliki arti sama berat, tidak berat sebelah, tidak memihak. Adil juga bisa diartikan berpihak kepada yang benar, berpegang pada kebenaran. Secara terminologis adil bermakna suatu sikap yang bebas dari diskriminasi dan ketidakadjujuran.</p></li>
-<li><p>Seseorang yang adil selalu bersikap imparsial, tidak memihak kecuali kepada kebenaran. Bukan berpihak karena pertemanan, persamaan suku, bangsa maupun agama. Sehingga penilaian, kesaksian dan keputusan hukum hendaknya berdasar pada kebenaran walaupun kepada diri sendiri. Sikap ini pada akhirnya akan mencegah konflik kepentingan yang menjadi salah satu cikal bakal korupsi.</p></li>
-</ul>
-<h4>I. PEDULI</h4>
-<ul>
-<li><p>Makna peduli menurut KBBI adalah mengindahkan, memperhatikan, dan menghiraukan. Jadi kepedulian berarti sikap memperhatikan kondisi sekitar dan orang lain. Pendapat lain menyebut, peduli adalah sikap keberpihakan kita untuk melibatkan diri dalam persoalan, keadaan, atau kondisi di sekitar kita.</p></li>
-<li><p>Orang yang peduli adalah mereka yang terpanggil melakukan sesuatu dalam rangka memberi inspirasi, perubahan, dan kebaikan. Peduli berarti kita mengasihi dan memperlakukan orang lain sebagaimana kita ingin dikasihi atau diperlakukan. Dengan kepedulian, kita menjadikan dunia ini sebagai tempat tinggal yang nyaman dan damai bagi semua makhluk.</p></li>
-<li><p>Menurut Kamus Besar Bahasa Indonesia (KBBI) simpati adalah kasih sayang, rasa suka, setuju, dan keikutsertaan merasakan perasaan orang lain.</p></li>
-<li><p>Menurut Kamus Besar Bahasa Indonesia (KBBI), arti kata empati adalah keadaan mental yang membuat seseorang merasa atau mengidentifikasi dirinya dalam keadaan perasaan atau pikiran yang sama dengan orang atau kelompok lain.</p></li>
-</ul>
-<h3>3. HUBUNGAN NILAI INTEGRITAS DENGAN PANCASILA</h3>
-<h4>A. KETUHANAN YANG MAHA ESA</h4>
-<p>Integritas terkait erat dengan nilai-nilai kejujuran, ketaatan, dan ketulusan dalam menjalankan norma-norma agama.</p>
-<p>Seseorang yang memiliki integritas tinggi akan menjadikan nilai-nilai agama sebagai landasan utama dalam bertindak. Kejujuran sebagai salah satu nilai integritas adalah bagian dari ajaran agama yang mengutamakan keadilan dan kebenaran.</p>
-<p><strong>Contoh:</strong></p>
-<p>Tidak memanipulasi data atau laporan, tidak berbohong meskipun ada risiko kerugian pribadi, serta senantiasa bersyukur dan bekerja dengan penuh tanggung jawab karena keyakinan bahwa segala tindakan akan dipertanggungjawabkan kepada Tuhan.</p>
-<h4>B. KEMANUSIAAN YANG ADIL DAN BERADAB</h4>
-<p>Nilai ini menekankan kepedulian terhadap sesama serta sikap adil dalam memperlakukan orang lain.</p>
-<p>Orang yang memiliki integritas peduli pada hak-hak manusia dan memperlakukan semua orang dengan adil, tanpa diskriminasi. Kemanusiaan yang beradab berarti menjaga empati dan memperhatikan kesejahteraan orang lain.</p>
-<p><strong>Contoh:</strong></p>
-<p>Seorang pemimpin yang adil dalam membagi tugas tanpa memihak atau mendiskriminasi, membantu rekan kerja yang membutuhkan tanpa mengharapkan imbalan, serta menghormati perbedaan pandangan dengan tetap menjaga etika.</p>
-<h4>C. PERSATUAN INDONESIA</h4>
-<p>Integritas membantu membangun solidaritas dan tanggung jawab bersama dalam memelihara persatuan bangsa.</p>
-<p>Persatuan tidak akan terwujud tanpa adanya tanggung jawab dan kepercayaan antarindividu dalam masyarakat. Orang yang berintegritas menjunjung tinggi kesatuan dan rela mengorbankan kepentingan pribadi demi kepentingan bersama.</p>
-<p><strong>Contoh:</strong></p>
-<p>Seorang ASN yang tidak memihak pada kepentingan golongan tertentu dan mengutamakan pelayanan publik untuk seluruh lapisan masyarakat. Di tingkat organisasi, integritas mendorong kerja sama tim yang harmonis.</p>
-<h4>D. KERAKYATAN YANG DIPIMPIN OLEH HIKMAT KEBIJAKSANAAN DALAM PERMUSYAWARATAN /PERWAKILAN</h4>
-<p>Integritas dalam sila ini tercermin melalui sikap adil, bijaksana, dan transparan dalam pengambilan keputusan.</p>
-<p>Proses musyawarah hanya bisa berjalan dengan baik jika semua peserta memiliki integritas. Mereka harus jujur dalam menyampaikan pendapat, bersikap terbuka, serta mengutamakan kepentingan bersama.</p>
-<p><strong>Contoh:</strong></p>
-<p>Seorang pemimpin rapat yang tidak memanipulasi hasil keputusan demi keuntungan pribadi, anggota tim yang menerima kritik atau saran dengan terbuka, serta keberanian mengoreksi keputusan yang tidak sesuai etika.</p>
-<h4>E. KEADILAN SOSIAL BAGI SELURUH RAKYAT INDONESIA</h4>
-<p>Integritas berperan dalam mengedepankan keadilan, kesederhanaan, dan kerja keras untuk menciptakan masyarakat yang sejahtera.</p>
-<p>Orang yang berintegritas akan menjunjung tinggi keadilan tanpa membeda-bedakan latar belakang sosial, ekonomi, atau budaya. Mereka juga hidup sederhana dan berusaha keras agar tidak bergantung pada pihak lain.</p>
-<p><strong>Contoh:</strong></p>
-<ul>
-<li><p>Seorang pejabat yang memastikan anggaran digunakan secara transparan untuk kepentingan masyarakat luas, pengusaha yang menjalankan bisnisnya secara adil, tanpa eksploitasi terhadap karyawan atau sumber daya.</p></li>
-</ul>
-`
-    },
-    {
-      id: "tema6",
-      nama: "Bela Negara",
-      konten: `
-<h3>1. PENGERTIAN BELA NEGARA</h3>
-<p>Dikutip dari buku "Pengembangan Pendidikan Bela Negara di Madrasah/Sekolah" oleh Abdul Kadir Ahmad, Bela negara adalah istilah konstitusi yang terdapat dalam pasal 27 ayat (3) UUD 1945 yang berbunyi "Tiap-tiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara."</p>
-<p>Hal itu berarti secara konstitusional bela negara mengikat seluruh bangsa Indonesia sebagai hak dan kewajiban setiap warga negara.</p>
-<p>Bela negara terkait erat dengan terjaminnya eksistensi NKRI dan terwujudnya tujuan negara sebagaimana termuat dalam Pembukaan UUD RI tahun 1945 yakni: melindungi segenap bangsa Indonesia dan seluruh tumpah darah Indonesia, memajukan kesejahteraan umum, mencerdaskan kehidupan bangsa, serta ikut serta melaksanakan ketertiban dunia yang berdasarkan kemerdekaan, perdamaian abadi, dan keadilan sosial.</p>
-<p>Berdasarkan UU, bela negara pasal 9 ayat (1), UU No. 3 Tahun 2002 tentang Pertahanan Negara, bela negara didefinisikan sebagai sikap dan perilaku warga negara yang dijiwai oleh kecintaannya kepada NKRI yang berdasarkan Pancasila dan UUD 45 dalam menjamin kelangsungan hidup bangsa dan negara.</p>
-<p>Sesuai pasal 27 ayat 3 dan pasal 30 ayat 1.</p>
-<p><strong>KEWAJIBAN WARGA NEGARA MELAKUKAN BELA NEGARA.</strong></p>
-<p>Bela negara dapat dilakukan dengan dua cara, yaitu secara fisik dan non-fisik.</p>
-<ul>
-<li><p><strong>Bela negara secara fisik:</strong> Bela negara secara fisik dapat diartikan sebagai usaha pertahanan menghadapi serangan fisik atau agresi dari pihak yang mengancam keberadaan negara tersebut</p></li>
-<li><p><strong>Bela negara secara non-fisik:</strong> Konsep ini diartikan sebagai upaya untuk serta berperan aktif dalam memajukan bangsa dan negara, baik melalui pendidikan, moral, sosial maupun peningkatan kesejahteraan orang-orang yang menyusun bangsa tersebut.</p></li>
-</ul>
-<p><strong>Kata kunci = KESADARAN akan adanya kewajiban</strong></p>
-<h3>2. CIRI – CIRI BELA NEGARA</h3>
-<blockquote>
-<p>a. Bela negara biasanya terdapat implementasi fisik atau non fisik dari <strong>profesinya</strong></p>
-<p>b. Konsep yang disusun tentang kecintaan seseorang dalam tanah air atau kelompok untuk mempertahankan <strong>eksistensi</strong> negara</p>
-<p>c. Upaya untuk berperan aktif dalam memajukan bangsa dan negara</p>
-<p>d. Landasan bela negara adalah wajib militer (beberapa negara)</p>
-<p>e. Melestarikan Budaya</p>
-<p>f. Belajar dengan rajin bagi para pelajar</p>
-<p>g. Bekerja sesuai dengan <strong>profesi/kewajibannya</strong></p>
-<p>h. Taat akan hukum dan peraturan negara</p>
-</blockquote>
-<h3>3. TUJUAN BELA NEGARA</h3>
-<p>Masih dikutip dari buku Abdul Kadir Ahmad, tujuan bela negara adalah sebagai berikut.</p>
-<blockquote>
-<p>a. Mempertahankan kelangsungan hidup bangsa dan negara</p>
-<p>b. Melestarikan budaya</p>
-<p>c. Menjalankan nilai-nilai pancasila dan UUD 1945</p>
-<p>d. Berbuat yang terbaik bagi bangsa dan negara</p>
-<p>e. Menjaga identitas dan integritas bangsa dan negara.</p>
-</blockquote>
-<h3>4. CONTOH SIKAP BELA NEGARA</h3>
-<p>Contoh bela negara dalam kehidupan sehari-hari di berbagai lingkungan:</p>
-<blockquote>
-<p>a. Menciptakan suasana rukun, damai, dan harmonis dalam keluarga (lingkungan keluarga)</p>
-<p>b. Membentuk keluarga yang sadar hukum (lingkungan keluarga)</p>
-<p>c. Kesadaran untuk menaati tata tertib sekolah (lingkungan sekolah)</p>
-<p>d. Bekerja sesuai dengan profesinya</p>
-<p>e. Menjaga keamanan kampung secara bersama-sama (lingkungan masyarakat).</p>
-<p>f. Mematuhi peraturan hukum yang berlaku (lingkungan negara)</p>
-<p>g. Membayar pajak tepat pada waktunya (lingkungan negara)</p>
-</blockquote>
-<h3>5. MANFAAT BELA NEGARA</h3>
-<p>Dengan melaksanakan bela negara berarti seseorang atau sekelompok orang mendapatkan manfaat untuk diri sendiri selain memberi manfaat untuk bangsa dan negaranya. Manfaat yang dapat diambil dari seseorang yang terlibat aktif dalam bela negara, yaitu :</p>
-<ul>
-<li><p>Membentuk sikap disiplin dalam berbagai bidang kehidupan</p></li>
-<li><p>Membentuk jiwa solidaritas / setia kawan / kebersamaan antar sesama warga negara</p></li>
-<li><p>Membentuk mental dan fisik yang yang tangguh dalam menghadapi apapun</p></li>
-<li><p>Menanamkan rasa cinta tanah air Indonesia</p></li>
-<li><p>Menciptakan rasa patriotisme / rela berkorban untuk kepentingan negara</p></li>
-<li><p>Membentuk jiwa kepemimpinan terhadap diri sendiri maupun kelompok</p></li>
-<li><p>Meningkatkan iman dan takwa terhadap Tuhan Yang Maha Esa</p></li>
-<li><p>Menumbuhkan sikap berbakti terhadap orangtua, bangsa, dan negara</p></li>
-<li><p>Melatih kecepatan dan ketangkasan, dan kreativitas individu dalam setiap kegiatan</p></li>
-<li><p>Menghilangkan sifat-sifat negatif yang melekat pada diri, seperti malas, tidak peduli terhadap lingkungan, boros, dan mementingkan diri sendiri / egois</p></li>
-<li><p>Menumbuhkan perilaku jujur, tegas, dan adil terhadap diri sendiri dan sesama di segala bidang kehidupan</p></li>
-</ul>
-<h3>6. UNSUR - UNSUR BELA NEGARA</h3>
-<h4>1. Unsur Bela Negara : Cinta Tanah Air</h4>
-<p>Unsur bela negara yang pertama, yaitu cinta tanah air. Rasa cinta artinya kasih sayang. Berarti cinta tanah air mempunyai pengertian rasa bangga, rasa memiliki, menghargai, dan bangga dengan negara tempat dia dilahirkan dan dimana dia tinggal. Dalam hal ini tentu saja yang dimaksud adalah cinta tanah air Indonesia. Cinta tanah air ini merupakan perwujudan dari sila ketiga Pancasila, yaitu Persatuan Indonesia, yang akan selalu menjaga keutuhannya.</p>
-<h4>2. Unsur Bela Negara : Kesadaran Berbangsa dan Bernegara</h4>
-<p>Unsur bela negara yang kedua adalah kesadaran berbangsa dan bernegara. Dalam hal ini, setiap warga negara Indonesia diharapkan memahami bahwa negaranya terdiri dari berbagai keragaman, budaya, adat, bahasa, suku, ras, dan agama. Oleh karena itu kesadaran berbangsa dan bernegara merupakan unsur yang dapat menjaga negara secara non fisik.</p>
-<h4>3. Unsur Bela Negara : Meyakini Pancasila Sebagai Ideologi Negara</h4>
-<p>Pancasila dan sila-sila yang di dalamnya telah ditetapkan oelh para pendiri Bangsa Indonesia sebagai dasar negara. Oleh karena itu, sebagai warga negara harus meyakini ideologi tersebut yang menjadi ciri khas Bangsa Indonesia.</p>
-<h4>4. Unsur Bela Negara : Rela Berkorban Untuk Bangsa Negara</h4>
-<p>Unsur bela negara keempat adalah rela berkorban untuk bangsa dan negara. Setelah memahami dan melaksanakan tiga unsur bela negara sebelumnya, maka unsur keempat ini akan mudah dilaksanakan.</p>
-<h4>5. Unsur Bela Negara : Memiliki Kemampuan Bela Negara Secara Fisik dan Psikis</h4>
-<p>Unsur terakhir, adalah unsur bela negara yang tidak kalah pentingnya, yaitu kemampuan bela negara.</p>
-`
-    },
-    {
-      id: "tema7",
       nama: "Bahasa Indonesia",
       konten: `
+<blockquote class="kisi">
+<p><strong>Kisi-kisi SKD 2026 – Bahasa Indonesia:</strong> Menilai pengetahuan tentang bahasa (kebahasaan) dan kemampuan menggunakan bahasa (berbahasa) Indonesia sebagai bahasa nasional dan bahasa negara dengan baik dan/atau benar untuk memahami, menggunakan, mengevaluasi, dan merefleksi informasi dalam berbagai bidang kehidupan bermasyarakat, berbangsa, dan bernegara.</p>
+</blockquote>
+<h2>A. BERBAHASA: MEMAHAMI TEKS DAN KALIMAT</h2>
 <h3>1. PARAGRAF</h3>
 <p>Paragraf adalah bagian penting dari sebuah wacana atau teks yang memuat satu ide pokok. Ide pokok ini menjadi inti pembahasan dalam paragraf tersebut dan biasanya berkaitan erat dengan keseluruhan isi wacana. Paragraf membantu menyusun informasi agar lebih terstruktur dan memudahkan pembaca memahami isi tulisan. Agar sebuah paragraf efektif, diperlukan beberapa unsur yang saling mendukung. Berikut adalah unsur-unsur utama dalam paragraf beserta penjelasannya:</p>
 <blockquote>
@@ -1432,6 +1535,49 @@ var materiTWK = {
 </tr>
 </tbody>
 </table></div>
+<h2>B. KEBAHASAAN</h2>
+
+<h3>7. KATA BAKU DAN TIDAK BAKU</h3>
+<p>Kata baku adalah kata yang sesuai dengan kaidah bahasa Indonesia dan KBBI. Pola yang sering keluar:</p>
+<div class="mt-table-wrap"><table>
+<thead><tr><th><strong>Baku</strong></th><th><strong>Tidak baku</strong></th></tr></thead>
+<tbody>
+<tr><td>analisis, apotek, atlet</td><td>analisa, apotik, atlit</td></tr>
+<tr><td>risiko, objek, subjek</td><td>resiko, obyek, subyek</td></tr>
+<tr><td>teknik, aktivitas, kualitas</td><td>tehnik, aktifitas, kwalitas</td></tr>
+<tr><td>izin, jadwal, hakikat</td><td>ijin, jadual, hakekat</td></tr>
+<tr><td>nasihat, sistem, standar</td><td>nasehat, sistim, setandar</td></tr>
+<tr><td>silakan, praktik, kuitansi</td><td>silahkan, praktek, kwitansi</td></tr>
+</tbody></table></div>
+<h3>8. KATA BERIMBUHAN</h3>
+<blockquote>
+<p>Awalan <strong>me-</strong> / <strong>pe-</strong> meluluhkan huruf awal <strong>k, p, t, s</strong>: memengaruhi (bukan mempengaruhi), menyosialisasikan, mengetik, menulis, memukul.</p>
+<p>Huruf awal <strong>c, d, b, g, h, j, l, m, r</strong> tidak luluh: mencari, mendengar, membaca, menggambar.</p>
+<p>Kata serapan yang berawalan konsonan gugus tidak meluluh, mis. <em>mempraktikkan</em>, <em>mentransfer</em>.</p>
+<p><strong>Contoh baku:</strong> mengubah, menyukseskan, memperhatikan, dimanfaatkan, ketidakadilan.</p>
+</blockquote>
+<h3>9. PENULISAN KATA DEPAN DAN AWALAN</h3>
+<div class="mt-table-wrap"><table>
+<thead><tr><th><strong>Bentuk</strong></th><th><strong>Aturan</strong></th><th><strong>Contoh</strong></th></tr></thead>
+<tbody>
+<tr><td>di, ke, dari (kata depan)</td><td>Ditulis terpisah karena menunjuk tempat</td><td>di rumah, ke kantor, dari pasar</td></tr>
+<tr><td>di- (awalan)</td><td>Ditulis serangkai karena membentuk kata kerja pasif</td><td>dibaca, ditulis, diperiksa</td></tr>
+<tr><td>Gabungan kata</td><td>di- serangkai jika kata dasarnya satu kata; unsur gabungan ditulis terpisah</td><td>di tengah, dipertanggungjawabkan</td></tr>
+</tbody></table></div>
+<p>Uji cepat: jika dapat diganti dengan <em>sampai/menuju</em> atau menunjukkan lokasi, gunakan kata depan (terpisah). Jika membentuk kata kerja pasif, gunakan awalan (serangkai).</p>
+<h3>10. SINONIM, ANTONIM, DAN UNGKAPAN</h3>
+<blockquote>
+<p><strong>Sinonim</strong> adalah kata yang bermakna sama atau mirip, mis. kendala = hambatan = rintangan; efektif = berdaya guna; solusi = pemecahan.</p>
+<p><strong>Antonim</strong> adalah kata yang berlawanan makna, mis. hulu >< hilir, aktif >< pasif.</p>
+<p><strong>Ungkapan (idiom)</strong> bermakna kiasan: panjang tangan = suka mencuri; ringan tangan = suka menolong atau suka memukul (lihat konteks); besar kepala = sombong; buah bibir = bahan pembicaraan; membanting tulang = bekerja keras.</p>
+</blockquote>
+<h3>11. MENYUSUN KALIMAT MENJADI PARAGRAF PADU</h3>
+<ol>
+<li><p>Cari <strong>kalimat pembuka</strong> yang berisi gagasan umum atau pengenalan topik (tanpa kata penghubung seperti <em>oleh karena itu</em>, <em>selain itu</em>).</p></li>
+<li><p>Kalimat yang diawali kata ganti atau penghubung (<em>ia</em>, <em>hal ini</em>, <em>akibatnya</em>) tidak boleh di awal; letakkan setelah kalimat yang dirujuknya.</p></li>
+<li><p>Urutkan menurut hubungan logis: umum ke khusus, sebab ke akibat, masalah ke solusi.</p></li>
+<li><p>Kalimat penutup biasanya berupa simpulan atau saran.</p></li>
+</ol>
 `
     }
   ]
