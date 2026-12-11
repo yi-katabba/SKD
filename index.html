@@ -4006,7 +4006,7 @@ html.dark .to-note{background:#3A2F14;color:#FFE0B2;}
         <div class="hero-count" id="heroCount"><strong>0</strong> dari 110 soal selesai</div>
         <div class="hero-progbar"><div class="hero-progbar-fill" id="heroProgbar" style="width:0%"></div></div>
         <button class="btn-lanjut" onclick="continueLearning()">
-          <span class="play-icon" data-icon="icon_simulasi_mulai"></span> Lanjut Belajar <span style="color:#90CAF9;">›</span>
+          <span class="play-icon" data-icon="icon_simulasi_mulai"></span> <span id="lanjutTxt">Mulai Latihan</span> <span style="color:#90CAF9;">›</span>
         </button>
       </div>
       <div class="hero-right">
@@ -7486,6 +7486,7 @@ function refreshHomeWeb_(){
     $('hwLjTitle').textContent=ljT;$('hwLjSub').textContent=ljS;
     $('hwLjBar').style.width=ljB+'%';$('hwLjCnt').textContent=ljC;
     if(ljEl)ljEl.textContent=ljTxt;
+    const mbTxt=$('lanjutTxt');if(mbTxt)mbTxt.textContent=ljTxt.replace('▶ ','');   // tombol hero di mobile: label & target sama dengan tombol PC
     // Aktivitas terakhir
     const last=att[att.length-1];
     if(last){
