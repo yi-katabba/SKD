@@ -4000,6 +4000,18 @@ html.dark .to-note{background:#3A2F14;color:#FFE0B2;}
 #tryoutPage .to-sechead{justify-content:flex-start;}
 #tryoutPage .to-sechead .to-refresh{margin-left:auto;}
 #tryoutPage .to-sechead::before{align-self:center;}
+/* Warna kartu Try Out mengikuti isinya (class dipasang oleh toWarna_):
+   TWK = ungu, TIU = oranye, TKP = hijau, gabungan / lengkap = biru. Palet sama dengan menu di Beranda. */
+#tryoutPage .to-card{--bar1:#A06BFF;--bar2:#7B3FE4;--t1:#7B1FA2;--t2:#BA68C8;--lbg:#F3E5F5;--lfg:#6A1B9A;--ldk:#D9B8F2;--sh:rgba(123,31,162,.7);}
+#tryoutPage .to-card.to-twk{--bar1:#A06BFF;--bar2:#7B3FE4;--t1:#7B1FA2;--t2:#BA68C8;--lbg:#F3E5F5;--lfg:#6A1B9A;--ldk:#D9B8F2;--sh:rgba(123,31,162,.7);}
+#tryoutPage .to-card.to-tiu{--bar1:#FFA24A;--bar2:#F2701B;--t1:#F2701B;--t2:#FFA24A;--lbg:#FFEFE0;--lfg:#BF360C;--ldk:#FFB074;--sh:rgba(242,112,27,.7);}
+#tryoutPage .to-card.to-tkp{--bar1:#4ADE9C;--bar2:#16A877;--t1:#16A877;--t2:#4ADE9C;--lbg:#E3F8EF;--lfg:#00695C;--ldk:#86EFAC;--sh:rgba(22,168,119,.7);}
+#tryoutPage .to-card.to-mix{--bar1:#3B82F6;--bar2:#2563EB;--t1:#1D4ED8;--t2:#60A5FA;--lbg:#E3F2FD;--lfg:#1565C0;--ldk:#93C5FD;--sh:rgba(37,99,235,.7);}
+#tryoutPage .to-card .to-no{background:linear-gradient(135deg,var(--t1),var(--t2));}
+#tryoutPage .to-card .to-btn.pri{background:linear-gradient(135deg,var(--t1),var(--t2));box-shadow:0 10px 18px -10px var(--sh);}
+#tryoutPage .to-card .to-btn.pri:disabled{background:#ECEFF1;box-shadow:none;}
+#tryoutPage .to-card .to-btn.light{background:var(--lbg);color:var(--lfg);}
+html.dark #tryoutPage .to-card .to-btn.light{background:#2A3050;color:var(--ldk);}
 /* mode gelap */
 html.dark :is(#tryoutPage,#materiPage,#pencapaianPage,#statistikPage,#petunjukPage,#tentangPage) > div:first-child{background:linear-gradient(180deg,#171B2E,#141829) !important;}
 html.dark :is(#tryoutPage,#materiPage,#pencapaianPage,#statistikPage,#petunjukPage,#tentangPage) :is(.ix-card,.materi-cat-card,.to-card,.stats-mini){background:#1E2338;border-color:rgba(255,255,255,.08);}
@@ -9324,6 +9336,8 @@ function toJumlah_(){return toDaftar_().length;}
 function toBank_(no){const v=toDef_(no);return {twk:(v&&v.twk)||[],tiu:(v&&v.tiu)||[],tkp:(v&&v.tkp)||[]};}
 function toNama_(no){const d=toDef_(no);return (d&&d.nama)?String(d.nama):('Try Out '+no);}
 function toKategori_(no){const b=toBank_(no);return {twk:b.twk.length>0,tiu:b.tiu.length>0,tkp:b.tkp.length>0};}
+// Warna kartu Try Out mengikuti isinya: satu kategori = warna kategori itu (TWK ungu, TIU oranye, TKP hijau); gabungan/lengkap = biru
+function toWarna_(kat){const n=(kat.twk?1:0)+(kat.tiu?1:0)+(kat.tkp?1:0);if(n===1)return kat.twk?'to-twk':(kat.tiu?'to-tiu':'to-tkp');return 'to-mix';}
 // Durasi bawaan dari file Try Out (menit -> detik)
 // Try Out tanpa batas waktu: file soal memberi tanpaWaktu:true (tidak ada timer, tidak ada "waktu habis").
 function toTanpaWaktu_(no){const d=toDef_(no);return !!(d&&d.tanpaWaktu);}
@@ -9437,7 +9451,7 @@ function toCardHtml_(no){
   }
   if(adm)btns+=`<button class="to-btn adm" onclick="toToggleKunci_(${no})">${buka?'🔒 Kunci Try Out':'🔓 Buka Try Out'}</button>${tw?'':`<button class="to-btn adm" onclick="toAturWaktu_(${no})">⏱ Atur Waktu</button>`}`;
   const lbl=String(def.label||no),lblSt=lbl.length>3?'font-size:12px;':(lbl.length>2?'font-size:15px;':'');
-  return `<div class="to-card"><div class="to-top"><div class="to-no" style="${lblSt}">${{TWK:IMAGES.icon_twkm,TIU:IMAGES.icon_tium,TKP:IMAGES.icon_tkpm}[lbl.toUpperCase()]?`<span class="to-no-ic">${{TWK:IMAGES.icon_twkm,TIU:IMAGES.icon_tium,TKP:IMAGES.icon_tkpm}[lbl.toUpperCase()]}</span>`:rkEsc_(lbl)}</div><div class="to-ttl"><b>${rkEsc_(nama)}</b><small>${penuh?'':tag+' · '}${jml} soal · ${tw?'tanpa batas waktu':menit+' menit'} · ${sub}</small></div>${pill}</div>${skor}<div class="to-act">${btns}</div></div>`;
+  return `<div class="to-card${' '+toWarna_(kat)}"><div class="to-top"><div class="to-no" style="${lblSt}">${{TWK:IMAGES.icon_twkm,TIU:IMAGES.icon_tium,TKP:IMAGES.icon_tkpm}[lbl.toUpperCase()]?`<span class="to-no-ic">${{TWK:IMAGES.icon_twkm,TIU:IMAGES.icon_tium,TKP:IMAGES.icon_tkpm}[lbl.toUpperCase()]}</span>`:rkEsc_(lbl)}</div><div class="to-ttl"><b>${rkEsc_(nama)}</b><small>${penuh?'':tag+' · '}${jml} soal · ${tw?'tanpa batas waktu':menit+' menit'} · ${sub}</small></div>${pill}</div>${skor}<div class="to-act">${btns}</div></div>`;
 }
 function toRender_(){
   const box=document.getElementById('toList');if(!box)return;
