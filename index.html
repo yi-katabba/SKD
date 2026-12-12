@@ -5506,6 +5506,7 @@ html.dark .to-note{background:#3A2F14;color:#FFE0B2;}
 <script src="paket7.js"></script>
 <script src="TryOut1.js"></script>
 <script src="TryOut-TIU.js"></script>
+<script src="TryOut-TIU2.js"></script>
 <script src="quiztwk.js"></script>
 <script src="quiztiu.js"></script>
 <script src="quiztkp.js"></script>
@@ -9160,7 +9161,9 @@ function toBank_(no){const v=toDef_(no);return {twk:(v&&v.twk)||[],tiu:(v&&v.tiu
 function toNama_(no){const d=toDef_(no);return (d&&d.nama)?String(d.nama):('Try Out '+no);}
 function toKategori_(no){const b=toBank_(no);return {twk:b.twk.length>0,tiu:b.tiu.length>0,tkp:b.tkp.length>0};}
 // Durasi bawaan dari file Try Out (menit -> detik)
-function toDurDef_(no){const d=toDef_(no),m=d?Math.round(Number(d.durasi)):0;return (m>=1&&m<=600?m:100)*60;}
+// Try Out tanpa batas waktu: file soal memberi tanpaWaktu:true (tidak ada timer, tidak ada "waktu habis").
+function toTanpaWaktu_(no){const d=toDef_(no);return !!(d&&d.tanpaWaktu);}
+function toDurDef_(no){if(toTanpaWaktu_(no))return 600*60;const d=toDef_(no),m=d?Math.round(Number(d.durasi)):0;return (m>=1&&m<=600?m:100)*60;}
 // Durasi efektif (detik): snapshot saat peserta mulai > pengaturan admin > bawaan file
 function toDurasi_(no,me){
   const sv=me?Number(me.durasi):0;if(sv>0)return sv;
@@ -9235,7 +9238,7 @@ function toSisaDetik_(me,no){return Math.floor((me.mulai+toDurasi_(no,me)*1000-(
 function toCardHtml_(no){
   const st=toStatus,buka=!!(st&&st.kunci&&st.kunci[no]),me=st&&st.saya&&st.saya[no],adm=!!(st&&st.admin);
   const bank=toBank_(no),jml=bank.twk.length+bank.tiu.length+bank.tkp.length;
-  const def=toDef_(no)||{},nama=toNama_(no),kat=toKategori_(no),menit=Math.round(toDurasi_(no,me)/60);
+  const def=toDef_(no)||{},nama=toNama_(no),kat=toKategori_(no),tw=toTanpaWaktu_(no),menit=Math.round(toDurasi_(no,me)/60);
   const penuh=kat.twk&&kat.tiu&&kat.tkp,tag=[kat.twk?'TWK':'',kat.tiu?'TIU':'',kat.tkp?'TKP':''].filter(Boolean).join(' · ');
   const dataSelesai=(me&&me.selesai)?me:(toSelesaiLokal_(no)?toHasilLokal_(no):null);
   let pill='',sub='',skor='',btns='';
@@ -9245,10 +9248,10 @@ function toCardHtml_(no){
     skor=`<div class="to-skor">${kat.twk?`<span class="twk">TWK <b>${dataSelesai.twk}</b></span>`:''}${kat.tiu?`<span class="tiu">TIU <b>${dataSelesai.tiu}</b></span>`:''}${kat.tkp?`<span class="tkp">TKP <b>${dataSelesai.tkp}</b></span>`:''}<span class="tot">Total <b>${dataSelesai.skor}</b>/${dataSelesai.max}</span></div>`;
     btns=`<button class="to-btn light" onclick="playSound('menu');toEvaluasi_(${no})">📖 Evaluasi</button><button class="to-btn light" onclick="rkBukaDari_('tryout:${no}')">🏅 Peringkat</button>`;
   }else if(me&&me.mulai){
-    const sisa=toSisaDetik_(me,no);
+    const sisa=tw?1:toSisaDetik_(me,no);
     if(sisa>0){
       pill='<span class="to-st prog">⏳ Sedang berjalan</span>';
-      sub=`Sisa waktu sekitar ${Math.max(1,Math.ceil(sisa/60))} menit`;
+      sub=tw?'Tanpa batas waktu':`Sisa waktu sekitar ${Math.max(1,Math.ceil(sisa/60))} menit`;
       btns=`<button class="to-btn pri" onclick="toMulai_(${no})">▶ Lanjutkan Try Out</button>`;
     }else{
       pill='<span class="to-st prog">⌛ Waktu habis</span>';
@@ -9268,9 +9271,9 @@ function toCardHtml_(no){
     sub='Menunggu dibuka oleh admin';
     btns='<button class="to-btn pri" disabled>🔒 Belum dibuka</button>';
   }
-  if(adm)btns+=`<button class="to-btn adm" onclick="toToggleKunci_(${no})">${buka?'🔒 Kunci Try Out':'🔓 Buka Try Out'}</button><button class="to-btn adm" onclick="toAturWaktu_(${no})">⏱ Atur Waktu</button>`;
+  if(adm)btns+=`<button class="to-btn adm" onclick="toToggleKunci_(${no})">${buka?'🔒 Kunci Try Out':'🔓 Buka Try Out'}</button>${tw?'':`<button class="to-btn adm" onclick="toAturWaktu_(${no})">⏱ Atur Waktu</button>`}`;
   const lbl=String(def.label||no),lblSt=lbl.length>3?'font-size:12px;':(lbl.length>2?'font-size:15px;':'');
-  return `<div class="to-card"><div class="to-top"><div class="to-no" style="${lblSt}">${rkEsc_(lbl)}</div><div class="to-ttl"><b>${rkEsc_(nama)}</b><small>${penuh?'':tag+' · '}${jml} soal · ${menit} menit · ${sub}</small></div>${pill}</div>${skor}<div class="to-act">${btns}</div></div>`;
+  return `<div class="to-card"><div class="to-top"><div class="to-no" style="${lblSt}">${rkEsc_(lbl)}</div><div class="to-ttl"><b>${rkEsc_(nama)}</b><small>${penuh?'':tag+' · '}${jml} soal · ${tw?'tanpa batas waktu':menit+' menit'} · ${sub}</small></div>${pill}</div>${skor}<div class="to-act">${btns}</div></div>`;
 }
 function toRender_(){
   const box=document.getElementById('toList');if(!box)return;
@@ -9324,7 +9327,7 @@ async function toMulai_(no){
   const me=toStatus&&toStatus.saya&&toStatus.saya[no];
   const lanjut=!!(me&&me.mulai&&!me.selesai);
   if(!lanjut){
-    const ok=await appConfirm(`${toNama_(no)} hanya bisa dikerjakan SATU KALI.\n\nWaktu ${Math.round(toDurasi_(no,me)/60)} menit tidak bisa dijeda dan tetap berjalan walau aplikasi ditutup. Mulai sekarang?`,{tone:'warn',title:`Mulai ${toNama_(no)}?`,ok:'Ya, Mulai',cancel:'Batal',esc:true});
+    const ok=await appConfirm(`${toNama_(no)} hanya bisa dikerjakan SATU KALI.\n\n${toTanpaWaktu_(no)?'Try Out ini tanpa batas waktu, kerjakan dengan santai. Jawaban tersimpan otomatis kalau aplikasi ditutup.':`Waktu ${Math.round(toDurasi_(no,me)/60)} menit tidak bisa dijeda dan tetap berjalan walau aplikasi ditutup.`} Mulai sekarang?`,{tone:'warn',title:`Mulai ${toNama_(no)}?`,ok:'Ya, Mulai',cancel:'Batal',esc:true});
     if(!ok)return;
   }
   if(navigator.onLine===false){appAlert('Perlu koneksi internet untuk memulai Try Out.',{tone:'warn',title:'Tidak Ada Internet'});return;}
@@ -9344,8 +9347,9 @@ async function toMulai_(no){
   toMulaiQuiz_(no,Number(r.mulai),durSv);
 }
 function toMulaiQuiz_(no,mulai,durasi){
+  const tw=toTanpaWaktu_(no);
   const dur=Number(durasi)>0?Number(durasi):toDurasi_(no);toDurAktif=dur;
-  const sisa=Math.floor((mulai+dur*1000-(Date.now()+toOffset))/1000);
+  const sisa=tw?36000:Math.floor((mulai+dur*1000-(Date.now()+toOffset))/1000);
   if(timerInterval){clearInterval(timerInterval);timerInterval=null;}
   originals=toBuildOriginals_(no);
   questions=originals.map(q=>({question:q.question,options:[...q.options],answer:q.answer,isTKP:q.isTKP,optionScores:q.optionScores?[...q.optionScores]:null,pembahasan:q.pembahasan,sub:q.sub,kategori:q.kategori}));
@@ -9362,6 +9366,13 @@ function toMulaiQuiz_(no,mulai,durasi){
   document.getElementById('quizTitle').textContent=`⏰ ${toNama_(no)}`;
   goTo('quizPage');loadQuestion();updateGrid();
   const td=document.getElementById('timerDisplay'),tb=document.getElementById('timerBadge');
+  if(tw){
+    // tanpa timer: sembunyikan hitung mundur, simpan progres tiap beberapa detik (timerInterval dipakai ulang agar ikut dibersihkan saat keluar)
+    td.style.display='none';td.classList.remove('timer-warning','timer-danger','timer-blink');
+    tb.style.display='';tb.textContent='♾️ Tanpa Waktu';tb.className='timer-badge off';
+    timerInterval=setInterval(()=>{if(tryoutNo)toProgSave_();},5000);
+    return;
+  }
   td.style.display='';tb.style.display='none';
   td.textContent=fmtTime(Math.max(0,sisa));td.classList.remove('timer-warning','timer-danger','timer-blink');
   tb.textContent='⏱️ Try Out';tb.className='timer-badge on';

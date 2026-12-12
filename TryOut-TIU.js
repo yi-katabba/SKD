@@ -20,7 +20,7 @@ var tryoutTIU = {
   no: 101,
   nama: "Try Out TIU 1",
   label: "TIU",
-  durasi: 40,
+  durasi: 35,
   urut: 2,
   twk: [],
   tiu: [
