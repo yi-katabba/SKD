@@ -544,7 +544,7 @@ input:checked+.slider:before{transform:translateX(22px);}
 .emo{display:inline-flex;align-items:center;vertical-align:-0.18em;line-height:1;}
 .emo svg{width:1.1em;height:1.1em;display:block;flex-shrink:0;}
 .badge-card .badge-icon{display:flex;align-items:center;justify-content:center;height:34px;color:var(--bc,#475569);}
-.tier-1{--bc:#444441;}.tier-2{--bc:#085041;}.tier-3{--bc:#0C447C;}.tier-4{--bc:#3C3489;}.tier-5{--bc:#633806;}.tier-6{--bc:#712B13;}.tier-7{--bc:#72243E;}
+.tier-1{--bc:#444441;}.tier-2{--bc:#085041;}.tier-3{--bc:#0C447C;}.tier-4{--bc:#3C3489;}.tier-5{--bc:#633806;}.tier-6{--bc:#712B13;}.tier-7{--bc:#72243E;}.tier-8{--bc:#6B4A00;}
 #achPopupIcon{color:#F9A825;}
 .evaluasi-item.benar .soal-teks .emo{color:#00897B;}
 .evaluasi-item.salah .soal-teks .emo{color:#C62828;}
@@ -902,7 +902,61 @@ input:checked+.slider:before{transform:translateX(22px);}
 .tier-7 .badge-card.unlocked .badge-name{color:#4B1528;}
 .tier-7 .badge-tier-tag{background:#ED93B1;color:#4B1528;}
 .tier-7 .badge-unlocked-check{color:#72243E;}
+
+/* Tier 8 - Papan Peringkat */
+.tier-8 .pencapaian-tier-label{background:#FFE08A;color:#4A3400;}
+.tier-8 .badge-card{border:1.5px solid #F2C94C;background:linear-gradient(135deg,#FFF6D6,#ffffff);}
+.tier-8 .badge-card.unlocked{border-color:#E0A100;background:linear-gradient(135deg,#FFE08A,#FFF6D6);box-shadow:0 2px 14px rgba(224,161,0,.35);}
+.tier-8 .badge-card .badge-name{color:#6B4A00;}
+.tier-8 .badge-card.unlocked .badge-name{color:#3F2C00;}
+.tier-8 .badge-tier-tag{background:#F2C94C;color:#3F2C00;}
+.tier-8 .badge-unlocked-check{color:#6B4A00;}
   
+/* ===== Efek bersinar untuk badge langka (shiny=1) & legendaris (shiny=2) ===== */
+.badge-card.shiny{--gl:245,166,35;overflow:hidden;z-index:1;animation:bdgGlow 2.8s ease-in-out infinite;animation-delay:var(--d,0s);}
+.badge-card.shiny-2{animation-name:bdgGlow2;animation-duration:2.2s;}
+.tier-4 .badge-card.shiny{--gl:127,119,221;}
+.tier-5 .badge-card.shiny{--gl:245,166,35;}
+.tier-6 .badge-card.shiny{--gl:232,100,50;}
+.tier-7 .badge-card.shiny{--gl:226,84,140;}
+.tier-8 .badge-card.shiny{--gl:245,180,20;}
+.badge-card.shiny::after{content:"";position:absolute;top:0;bottom:0;left:0;width:34%;pointer-events:none;z-index:3;
+  background:linear-gradient(100deg,transparent 0,rgba(255,255,255,.88) 50%,transparent 100%);
+  transform:translateX(-160%) skewX(-20deg);animation:bdgSweep 3.4s ease-in-out infinite;animation-delay:var(--d,0s);}
+.badge-card.shiny-2::after{animation-duration:2.6s;}
+.badge-card.shiny .badge-icon{animation:bdgIcon 2.8s ease-in-out infinite;animation-delay:var(--d,0s);}
+.bdg-sp{position:absolute;width:11px;height:11px;color:rgb(var(--gl,245,166,35));pointer-events:none;z-index:4;opacity:0;
+  filter:drop-shadow(0 0 3px rgba(var(--gl,245,166,35),.95));animation:bdgTwinkle 2.4s ease-in-out infinite;}
+.bdg-sp svg{display:block;width:100%;height:100%;}
+.bdg-sp.s1{top:8px;left:9px;}
+.bdg-sp.s2{bottom:30px;right:9px;animation-delay:.9s;width:9px;height:9px;}
+.bdg-sp.s3{display:none;top:42%;left:6px;animation-delay:1.6s;width:8px;height:8px;}
+.shiny-2 .bdg-sp.s3{display:block;}
+@keyframes bdgSweep{0%{transform:translateX(-160%) skewX(-20deg);}45%,100%{transform:translateX(430%) skewX(-20deg);}}
+@keyframes bdgGlow{
+  0%,100%{box-shadow:0 0 6px 0 rgba(var(--gl),.30),0 8px 16px -10px rgba(var(--gl),.55);}
+  50%{box-shadow:0 0 16px 3px rgba(var(--gl),.60),0 8px 16px -10px rgba(var(--gl),.55);}}
+@keyframes bdgGlow2{
+  0%,100%{box-shadow:0 0 10px 1px rgba(var(--gl),.45),0 8px 16px -10px rgba(var(--gl),.6);}
+  50%{box-shadow:0 0 24px 6px rgba(var(--gl),.80),0 8px 16px -10px rgba(var(--gl),.6);}}
+@keyframes bdgIcon{
+  0%,100%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(var(--gl),0));}
+  50%{transform:scale(1.07);filter:drop-shadow(0 0 6px rgba(var(--gl),.85));}}
+@keyframes bdgTwinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0deg);}50%{opacity:1;transform:scale(1.15) rotate(45deg);}}
+/* popup saat meraih badge langka */
+#achPopup.ach-shiny{--gl:245,166,35;overflow:hidden;border-color:rgb(var(--gl)) !important;
+  animation:slideUpPop .4s ease,bdgGlow2 1.8s ease-in-out .4s infinite !important;}
+#achPopup.ach-shiny::after{content:"";position:absolute;top:0;bottom:0;left:0;width:30%;pointer-events:none;
+  background:linear-gradient(100deg,transparent 0,rgba(255,255,255,.85) 50%,transparent 100%);
+  transform:translateX(-160%) skewX(-20deg);animation:bdgSweep 1.8s ease-in-out .3s infinite;}
+@media (prefers-reduced-motion:reduce){
+  .badge-card.shiny,.badge-card.shiny-2{animation:none;box-shadow:0 0 14px 2px rgba(var(--gl),.5);}
+  .badge-card.shiny::after,.badge-card.shiny .badge-icon,#achPopup.ach-shiny::after{animation:none;}
+  .badge-card.shiny::after,#achPopup.ach-shiny::after{display:none;}
+  .bdg-sp{animation:none;opacity:.9;}
+  #achPopup.ach-shiny{animation:slideUpPop .4s ease !important;}
+}
+
 /* ========== SIMULASI ========== */
 .simulasi-info-card{background:#FFF8E1;border-left:4px solid #F57C00;padding:14px;border-radius:0 14px 14px 0;margin-bottom:16px;font-size:13px;line-height:1.7;}
 .simulasi-info-card strong{color:#BF360C;}
@@ -5732,7 +5786,7 @@ html.dark .choice-letter,html.dark #quizPage .choice-letter{background:#1E2338 !
   <div style="display:flex;align-items:center;gap:12px;">
     <div id="achPopupIcon" data-emo="🏅" style="font-size:36px;flex-shrink:0;">🏅</div>
     <div>
-      <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#1565C0;margin-bottom:3px;">🎉 Pencapaian Baru!</div>
+      <div id="achPopupHead" style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#1565C0;margin-bottom:3px;">🎉 Pencapaian Baru!</div>
       <div id="achPopupName" style="font-size:14px;font-weight:800;color:#1E293B;margin-bottom:2px;">—</div>
       <div id="achPopupDesc" style="font-size:11px;color:#64748b;">—</div>
     </div>
@@ -7368,6 +7422,20 @@ async function loadProgressFromServer(){ /* dimatikan: progres cuma disimpan lok
 // lokal dan dikirim otomatis saat online lagi. Satu "key" = satu papan peringkat, contoh:
 //   paket:3 (total) | paket:3:twk | qc:twk:5m | qc:twk:empat_konsesus_negara:5m
 const RANK_QUEUE_KEY='skd_rank_queue',RK_NAMA_KEY='skd_rank_nama';
+// Catatan peringkat terbaik per papan (key -> {r:peringkat, n:jumlah peserta}). Dipakai untuk badge Tier 8.
+const RK_BEST_KEY='skd_rank_best';
+function rkBacaCatatan_(){try{const o=JSON.parse(localStorage.getItem(RK_BEST_KEY)||'{}');return(o&&typeof o==='object')?o:{};}catch(e){return {};}}
+function rkCatat_(key,rank,total){
+  try{
+    rank=parseInt(rank);total=parseInt(total);
+    if(!key||!(rank>=1)||!(total>=1)||rank>=total)return;   // peringkat tanpa mengalahkan siapa pun tidak dihitung
+    const o=rkBacaCatatan_(),p=o[key];
+    if(p&&!(rank<p.r||(rank===p.r&&total>p.n)))return;
+    o[key]={r:rank,n:total};
+    localStorage.setItem(RK_BEST_KEY,JSON.stringify(o));
+    checkNewAchievements();
+  }catch(e){}
+}
 function rkSlug_(s){return String(s).toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'');}
 function rkKeyPaket_(n,kat){return kat?`paket:${n}:${String(kat).toLowerCase()}`:`paket:${n}`;}
 function rkKeyQC_(cat,menit,sub){return sub?`qc:${cat}:${rkSlug_(sub)}:${menit}m`:`qc:${cat}:${menit}m`;}
@@ -7415,6 +7483,7 @@ function rkTampilHasil_(boxId,it){
   rkSubmit_(it).then(r=>{
     if(r&&r.ok&&r.dikecualikan){box.className='rk-res off';box.textContent='ℹ️ Akun ini tidak ikut papan peringkat.';return;}
     if(r&&r.ok){
+      rkCatat_(it.key,r.rank,r.total);
       const ic=emo(r.rank===1?'🥇':r.rank===2?'🥈':r.rank===3?'🥉':'🏅');
       box.className='rk-res';
       box.innerHTML=`${ic} Peringkat kamu <b>#${r.rank}</b> dari <b>${r.total}</b> peserta<br><span style="font-weight:600;">Skor terbaikmu: ${r.skorTerbaik}</span> · <a onclick="rkBukaDari_('${it.key}')">Lihat papan peringkat</a>`;
@@ -7539,6 +7608,7 @@ async function rkMuatPapan_(force){
     list.innerHTML='<div class="rk-empty">Peringkat tidak bisa dimuat. Pastikan kamu terhubung ke internet, lalu <a class="rk-link" onclick="rkMuatPapan_(true)">muat ulang</a>.</div>';return;
   }
   rkCacheSet_(ck,r);
+  if(!r.dikecualikan){const m=(r.top||[]).find(x=>x.me)||r.me;if(m)rkCatat_(key,m.rank,r.total);}
   rkRenderPapan_(r,isQc);
 }
 function rkRenderSaya_(r){
@@ -7566,6 +7636,7 @@ async function rkMuatSaya_(force){
   try{localStorage.setItem(RK_NAMA_KEY+'_'+id,r.nama);}catch(e){}
   pfTampilNama_();
   rkCacheSet_(ck,r);
+  if(!r.dikecualikan)(r.hasil||[]).forEach(x=>rkCatat_(x.key,x.rank,x.total));
   rkRenderSaya_(r);
 }
 function pfNamaSekarang_(){
@@ -7963,7 +8034,10 @@ const PF_RANKS=[
   {n:'Pelajar',ic:'📘',v:s=>s.done,t:1,hint:'Selesaikan 1 paket latihan'},
   {n:'Pejuang',ic:'⚔️',v:s=>s.done,t:3,hint:'Selesaikan 3 paket latihan'},
   {n:'Kandidat',ic:'🎯',v:s=>s.lulus,t:1,hint:'Lulus passing grade di 1 paket'},
-  {n:'Siap Ujian',ic:'🏆',v:s=>s.lulus,t:3,hint:'Lulus passing grade di 3 paket'}
+  {n:'Siap Ujian',ic:'🏆',v:s=>s.lulus,t:3,hint:'Lulus passing grade di 3 paket'},
+  {n:'Elite',ic:'🥇',v:s=>s.lulus,t:5,hint:'Lulus passing grade di 5 paket'},
+  {n:'Juara',ic:'🌟',v:s=>s.lulus,t:JUMLAH_PAKET,hint:'Lulus passing grade di semua paket'},
+  {n:'Legenda',ic:'👑',v:s=>s.best,t:500,hint:'Raih skor total 500+ dalam 1 paket'}
 ];
 function pfRankFor(st){
   let idx=0;
@@ -8017,7 +8091,7 @@ function refreshAkunPage(){
     const twk=localStorage.getItem(`skorTWK_latihan${i}`),tiu=localStorage.getItem(`skorTIU_latihan${i}`),tkp=localStorage.getItem(`skorTKP_latihan${i}`);
     if(twk&&tiu&&tkp){done++;const t=parseInt(twk)||0,x=parseInt(tiu)||0,k=parseInt(tkp)||0;if(t+x+k>best)best=t+x+k;if(t>=PASSING.TWK&&x>=PASSING.TIU&&k>=PASSING.TKP)lulus++;}
   }
-  const st={done,lulus};
+  const st={done,lulus,best};
   // peringkat + progres ke peringkat berikutnya
   const ri=pfRankFor(st),rk=PF_RANKS[ri],nx=PF_RANKS[ri+1];
   {const _r=$('pfRank');if(_r)_r.innerHTML=`${emo(rk.ic)} ${rk.n}`;}
@@ -8982,6 +9056,9 @@ const BADGE_TIERS=[
     {id:'penjelajah',icon:'🗺️',name:'Penjelajah',desc:'Kunjungi semua menu aplikasi',check:s=>s.menuAll},
     {id:'penasaran',icon:'🔍',name:'Penasaran',desc:'Kunjungi halaman Tentang',check:s=>s.menuVisitedTentang},
     {id:'siap_belajar',icon:'✏️',name:'Siap Belajar',desc:'Jawab minimal 1 soal',check:s=>s.pernahJawab},
+    {id:'hari_pertama',icon:'🌱',name:'Hari Pertama',desc:'Belajar di aplikasi minimal 1 hari',check:s=>s.studyDays>=1},
+    {id:'pembaca_materi',icon:'🔖',name:'Pembaca Awal',desc:'Buka minimal 1 materi pelajaran',check:s=>s.materiAny},
+    {id:'kat_pertama',icon:'📝',name:'Fokus Kategori',desc:'Selesaikan 1 latihan per kategori (TWK/TIU/TKP)',check:s=>s.katDoneTotal>=1},
   ]},
   {tier:2,label:'Tier 2 — Pemula Lanjut',badges:[
     {id:'qc_speed_5',icon:'🚀',name:'Kilat 1 Menit',desc:'5+ soal benar dalam QC 1 menit',check:s=>s.qcBest1m>=5},
@@ -8990,6 +9067,9 @@ const BADGE_TIERS=[
     {id:'qc_10tkp',icon:'🌈',name:'Pakar TKP',desc:'10 soal TKP benar di Latihan Cepat',check:s=>s.qcBestTKP>=10},
     {id:'first_pass',icon:'✅',name:'Lulus Perdana',desc:'Lulus passing grade pertama kali',check:s=>s.totalLulus>=1},
     {id:'rajin',icon:'📓',name:'Rajin Berlatih',desc:'Selesaikan 3 paket soal berbeda',check:s=>s.totalDone>=3},
+    {id:'streak3',icon:'🔥',name:'Konsisten 3 Hari',desc:'Belajar 3 hari berturut-turut',check:s=>s.streakBest>=3},
+    {id:'pg_twk',icon:'🥉',name:'Lolos PG TWK',desc:'Capai passing grade TWK di 1 paket',check:s=>s.bestTWK>=PASSING.TWK},
+    {id:'pg_tiu',icon:'🥈',name:'Lolos PG TIU',desc:'Capai passing grade TIU di 1 paket',check:s=>s.bestTIU>=PASSING.TIU},
   ]},
   {tier:3,label:'Tier 3 — Menengah',badges:[
     {id:'qc_all',icon:'🎓',name:'Serba Bisa',desc:'Main QC semua kategori TWK, TIU, TKP',check:s=>s.qcSesiTWK>=1&&s.qcSesiTIU>=1&&s.qcSesiTKP>=1},
@@ -8998,6 +9078,9 @@ const BADGE_TIERS=[
     {id:'akurasi90',icon:'🎯',name:'Akurasi Tinggi',desc:'Akurasi 90%+ dalam satu sesi QC',check:s=>s.qcAkurasi90},
     {id:'marathon',icon:'🏃',name:'Maraton Quiz',desc:'Main Latihan Cepat total 10 sesi',check:s=>s.qcTotalSesi>=10},
     {id:'simulasi_3',icon:'🏁',name:'Veteran Try Out',desc:'Selesaikan 3 Try Out',check:s=>s.simulasiDone>=3},
+    {id:'pg_tkp',icon:'🏅',name:'Lolos PG TKP',desc:'Capai passing grade TKP di 1 paket',check:s=>s.bestTKP>=PASSING.TKP},
+    {id:'streak7',icon:'🔥',name:'Seminggu Penuh',desc:'Belajar 7 hari berturut-turut',check:s=>s.streakBest>=7},
+    {id:'kat_semua',icon:'🧠',name:'Penakluk Kategori',desc:'Selesaikan latihan kategori TWK, TIU, dan TKP',check:s=>s.katDoneTWK>=1&&s.katDoneTIU>=1&&s.katDoneTKP>=1},
   ]},
   {tier:4,label:'Tier 4 — Mahir',badges:[
     {id:'all_done',icon:'🏆',name:'Penguasa SKD',desc:'Selesaikan semua '+JUMLAH_PAKET+' paket',check:s=>s.totalDone>=JUMLAH_PAKET},
@@ -9006,6 +9089,9 @@ const BADGE_TIERS=[
     {id:'streak10',icon:'🔥',name:'Streak 10',desc:'10 soal benar berturut-turut di QC',check:s=>s.qcStreakMaxAll>=10},
     {id:'naik',icon:'📈',name:'Terus Naik',desc:'Skor paket selalu meningkat',check:s=>s.skorNaik},
     {id:'pantang',icon:'🔁',name:'Pantang Menyerah',desc:'Ulangi paket yang sama 3+ kali',check:s=>s.paketUlangiMax>=3},
+    {id:'streak14',icon:'🔥',name:'Dua Minggu Tangguh',desc:'Belajar 14 hari berturut-turut',check:s=>s.streakBest>=14},
+    {id:'lulus3',icon:'🥇',name:'Hattrick Lulus',desc:'Lulus passing grade di 3 paket berbeda',check:s=>s.totalLulus>=3},
+    {id:'score_450',icon:'📈',name:'Hampir Sempurna',desc:'Raih total skor 450+',check:s=>s.bestScore>=450},
   ]},
   {tier:5,label:'Tier 5 — Ahli',badges:[
     {id:'all_pass',icon:'🌟',name:'Juara Sejati',desc:'Lulus PG semua '+JUMLAH_PAKET+' paket',check:s=>s.totalLulus>=JUMLAH_PAKET},
@@ -9014,18 +9100,37 @@ const BADGE_TIERS=[
     {id:'triple',icon:'🥇',name:'Triple Lulus',desc:'Lulus ketiga kategori sekaligus',check:s=>s.totalLulus>=1},
     {id:'setia50',icon:'🏃',name:'Pemain Setia',desc:'Total 50 sesi Latihan Cepat',check:s=>s.qcTotalSesi>=50},
     {id:'master_speed',icon:'💨',name:'Master Kecepatan',desc:'20+ soal benar dalam QC 5 menit',check:s=>s.qcBest5m>=20},
+    {id:'streak30',icon:'🔥',name:'Sebulan Disiplin',desc:'Belajar 30 hari berturut-turut',check:s=>s.streakBest>=30},
+    {id:'qc_100',icon:'🏁',name:'Seratus Sesi',desc:'Total 100 sesi Latihan Cepat',check:s=>s.qcTotalSesi>=100},
+    {id:'tkp_200',icon:'🌈',name:'Pakar Karakter',desc:'Skor TKP 200+ dalam 1 paket',check:s=>s.bestTKP>=200},
   ]},
   {tier:6,label:'Tier 6 — Master',badges:[
     {id:'twk_perfect',icon:'📚',name:'Ahli Kebangsaan',desc:'Skor TWK maksimal (150) dalam 1 paket',check:s=>s.bestTWK>=150},
     {id:'tiu_perfect',icon:'🔢',name:'Jenius Logika',desc:'Skor TIU maksimal (175) dalam 1 paket',check:s=>s.bestTIU>=175},
     {id:'twk_sempurna',icon:'🎯',name:'Sempurna TWK',desc:'Semua soal TWK benar dalam 1 paket',check:s=>s.bestTWK>=150},
     {id:'tiu_sempurna',icon:'🧠',name:'Sempurna TIU',desc:'Semua soal TIU benar dalam 1 paket',check:s=>s.bestTIU>=175},
+    {id:'tkp_perfect',icon:'🌈',name:'Karakter Sempurna',desc:'Skor TKP maksimal dalam 1 paket',check:s=>s.tkpPerfect},
+    {id:'sim_3x',icon:'🏆',name:'Hattrick Try Out',desc:'Lulus Try Out 3 kali berturut-turut',check:s=>s.simulasiLulusBerturut>=3},
   ]},
   {tier:7,label:'Tier 7 — Legendaris',badges:[
     {id:'score_550',icon:'💯',name:'Nilai Maksimal',desc:'Skor sempurna 550 dalam 1 paket',check:s=>s.bestScore>=550},
     {id:'sim_5x',icon:'🔁',name:'Pantang Berhenti',desc:'Lulus Try Out 5 kali berturut-turut',check:s=>s.simulasiLulusBerturut>=5},
+    {id:'hari100',icon:'🌟',name:'Seratus Hari Belajar',desc:'Belajar di aplikasi total 100 hari',check:s=>s.studyDays>=100},
+  ]},
+  {tier:8,label:'Tier 8 — Papan Peringkat',badges:[
+    {id:'rk_top10',icon:'🏅',name:'Papan 10 Besar',desc:'Masuk 10 besar di papan peringkat',check:s=>s.rkTop10},
+    {id:'rk_top3',icon:'🥉',name:'Tiga Besar',desc:'Masuk 3 besar di papan peringkat',check:s=>s.rkTop3},
+    {id:'rk_juara1',icon:'🥇',name:'Peringkat 1',desc:'Raih peringkat 1 di salah satu papan peringkat',check:s=>s.rkJuara>=1},
+    {id:'rk_qc',icon:'👑',name:'Raja Latihan Cepat',desc:'Raih peringkat 1 di papan Latihan Cepat',check:s=>s.rkJuaraQC},
+    {id:'rk_paket',icon:'🏆',name:'Juara Paket & Try Out',desc:'Raih peringkat 1 di papan Paket atau Try Out',check:s=>s.rkJuaraPaket},
+    {id:'rk_3papan',icon:'🌟',name:'Penguasa Papan',desc:'Raih peringkat 1 di 3 papan berbeda',check:s=>s.rkJuara>=3},
   ]}
 ];
+// Badge langka: 1 = bersinar, 2 = legendaris (cahaya lebih kuat + kerlip). Tambah/ubah id di sini.
+const BADGE_SHINY={
+  score_500:1,all_done:1,all_pass:1,streak30:1,twk_perfect:1,tiu_perfect:1,tkp_perfect:1,sim_3x:1,rk_top3:1,
+  score_550:2,sim_5x:2,hari100:2,rk_juara1:2,rk_qc:2,rk_paket:2,rk_3papan:2
+};
 function getBadgeStats(){
   let totalDone=0,totalLulus=0,bestScore=0,bestTWK=0,bestTIU=0,simulasiDone=0,simulasiLulus=false;
   for(let i=1;i<=JUMLAH_PAKET;i++){
@@ -9052,7 +9157,27 @@ function getBadgeStats(){
   const menuVisitedTentang=!!menuVisited['tentang'];
   const paketUlangiMax=getPaketUlangiMax();
   let pernahJawab=false;for(let i=1;i<=JUMLAH_PAKET;i++){if(localStorage.getItem(`evalData_latihan${i}`))pernahJawab=true;}
-  return{totalDone,totalLulus,bestScore,bestTWK,bestTIU,simulasiDone,simulasiLulus,simulasiLulusBerturut,qcTotalSesi,qcSesiTWK,qcSesiTIU,qcSesiTKP,qcBestTWK,qcBestTIU,qcBestTKP,qcBest1m,qcBest5m,qcBest10m,qcStreakMaxAll,qcNoWrongAny,qcAkurasi90,materiAll,menuAll,menuVisitedTentang,paketUlangiMax,skorNaik:checkSkorNaik(),pernahJawab};
+  // --- statistik tambahan untuk badge baru (dibungkus try agar aman saat dipanggil sebelum semua const siap) ---
+  let bestTKP=0,tkpPerfect=false,katDoneTWK=0,katDoneTIU=0,katDoneTKP=0,studyDays=0,streakBest=0;
+  for(let i=1;i<=JUMLAH_PAKET;i++){
+    const k=parseInt(localStorage.getItem(`skorTKP_latihan${i}`));
+    if(!isNaN(k)){
+      if(k>bestTKP)bestTKP=k;
+      try{const mx=bankMax(i).tkp;if(mx>0&&k>=mx)tkpPerfect=true;}catch(e){}
+    }
+    if(localStorage.getItem(`skorKat_TWK_latihan${i}`)!==null)katDoneTWK++;
+    if(localStorage.getItem(`skorKat_TIU_latihan${i}`)!==null)katDoneTIU++;
+    if(localStorage.getItem(`skorKat_TKP_latihan${i}`)!==null)katDoneTKP++;
+  }
+  const katDoneTotal=katDoneTWK+katDoneTIU+katDoneTKP;
+  try{const set=studyDaySet();studyDays=set.size;streakBest=calcStreak(set).best;}catch(e){}
+  const materiAny=!!(materiOpened.twk||materiOpened.tiu||materiOpened.tkp);
+  // --- catatan peringkat terbaik dari papan peringkat (hanya yang benar-benar mengalahkan peserta lain) ---
+  let rkTop10=false,rkTop3=false,rkJuara=0,rkJuaraQC=false,rkJuaraPaket=false;
+  try{const o=rkBacaCatatan_();Object.keys(o).forEach(k=>{const x=o[k];if(!x||!(x.r>=1)||!(x.r<x.n))return;
+    if(x.r<=10)rkTop10=true;if(x.r<=3)rkTop3=true;
+    if(x.r===1){rkJuara++;if(k.indexOf('qc:')===0)rkJuaraQC=true;else rkJuaraPaket=true;}});}catch(e){}
+  return{rkTop10,rkTop3,rkJuara,rkJuaraQC,rkJuaraPaket,bestTKP,tkpPerfect,katDoneTWK,katDoneTIU,katDoneTKP,katDoneTotal,studyDays,streakBest,materiAny,totalDone,totalLulus,bestScore,bestTWK,bestTIU,simulasiDone,simulasiLulus,simulasiLulusBerturut,qcTotalSesi,qcSesiTWK,qcSesiTIU,qcSesiTKP,qcBestTWK,qcBestTIU,qcBestTKP,qcBest1m,qcBest5m,qcBest10m,qcStreakMaxAll,qcNoWrongAny,qcAkurasi90,materiAll,menuAll,menuVisitedTentang,paketUlangiMax,skorNaik:checkSkorNaik(),pernahJawab};
 }
 function refreshPencapaian(){
   const stats=getBadgeStats();
@@ -9067,9 +9192,12 @@ function refreshPencapaian(){
     html+=`<div class="pencapaian-tier-section tier-${tier.tier}" style="margin-bottom:14px;">
       <div class="pencapaian-tier-label">${tier.label}</div>
       <div class="pencapaian-grid">`;
-    tier.badges.forEach(b=>{
+    tier.badges.forEach((b,bi)=>{
       const unlocked=b.check(stats);
-      html+=`<div class="badge-card ${unlocked?'unlocked':'locked'}">
+      const sh=unlocked?(BADGE_SHINY[b.id]||0):0;
+      const sp=sh?`<span class="bdg-sp s1"><svg viewBox="0 0 10 10"><path fill="currentColor" d="M5 0l1.2 3.8L10 5 6.2 6.2 5 10 3.8 6.2 0 5l3.8-1.2z"/></svg></span><span class="bdg-sp s2"><svg viewBox="0 0 10 10"><path fill="currentColor" d="M5 0l1.2 3.8L10 5 6.2 6.2 5 10 3.8 6.2 0 5l3.8-1.2z"/></svg></span><span class="bdg-sp s3"><svg viewBox="0 0 10 10"><path fill="currentColor" d="M5 0l1.2 3.8L10 5 6.2 6.2 5 10 3.8 6.2 0 5l3.8-1.2z"/></svg></span>`:'';
+      html+=`<div class="badge-card ${unlocked?'unlocked':'locked'}${sh?' shiny shiny-'+sh:''}"${sh?` style="--d:-${((bi*0.7)%3).toFixed(1)}s"`:''}>
+        ${sp}
         <span class="badge-tier-tag">T${tier.tier}</span>
         <div class="badge-icon">${emo(b.icon)}</div>
         <div class="badge-name">${b.name}</div>
@@ -10397,6 +10525,9 @@ function showNextAch(){
   document.getElementById('achPopupName').textContent=b.name;
   document.getElementById('achPopupDesc').textContent=b.desc;
   const popup=document.getElementById('achPopup');
+  const _shiny=!!BADGE_SHINY[b.id];
+  popup.classList.toggle('ach-shiny',_shiny);
+  const _hd=document.getElementById('achPopupHead');if(_hd)_hd.textContent=_shiny?'🌟 Pencapaian Langka!':'🎉 Pencapaian Baru!';
   popup.style.display='block';
   playSound('achPopup');
   addNotif(b.icon, `🏅 Badge Baru: ${b.name}`, b.desc);
@@ -10410,7 +10541,7 @@ function showNextAch(){
 // ========== BACKUP & PULIHKAN PROGRES ==========
 // Progres hanya ada di localStorage perangkat ini. Backup = salinan semua kunci progres
 // (bukan sesi login / cache kredensial) dalam satu file JSON atau satu kode teks.
-const BK_RE=/^(skor(TWK|TIU|TKP)_latihan\d+|bestScore_latihan\d+|evalData_latihan\d+|skorKat_(TWK|TIU|TKP)_latihan\d+|evalData_kat_(TWK|TIU|TKP)_\d+|latihanView|katTime_(TWK|TIU|TKP)|paketUlangi_\d+|riwayat_latihan\d+|simulasi_last|simulasiCount|simulasiLulusBerturut|materiOpened|menuVisited|qc(Best|SubBest|TotalSesi|StreakMax|NoWrong|Akurasi90)_\w+|achUnlocked|skd_wrongBank|skd_bookmarkBank|skd_aktivitas_log|skd_studyDays|soundEnabled|timerEnabled|fontScale_\w+|lineHeight_\w+|imgScale_\w+|pfAvatar_\w+|pfBg_\w+)$/;
+const BK_RE=/^(skor(TWK|TIU|TKP)_latihan\d+|bestScore_latihan\d+|evalData_latihan\d+|skorKat_(TWK|TIU|TKP)_latihan\d+|evalData_kat_(TWK|TIU|TKP)_\d+|latihanView|katTime_(TWK|TIU|TKP)|paketUlangi_\d+|riwayat_latihan\d+|simulasi_last|simulasiCount|simulasiLulusBerturut|materiOpened|menuVisited|qc(Best|SubBest|TotalSesi|StreakMax|NoWrong|Akurasi90)_\w+|achUnlocked|skd_wrongBank|skd_bookmarkBank|skd_aktivitas_log|skd_studyDays|skd_rank_best|soundEnabled|timerEnabled|fontScale_\w+|lineHeight_\w+|imgScale_\w+|pfAvatar_\w+|pfBg_\w+)$/;
 const BK_PREFIX='SKDBACKUP1:';
 const BK_LAST_KEY='skd_lastBackup';
 function bkCollect(){const d={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(BK_RE.test(k))d[k]=localStorage.getItem(k);}return d;}
@@ -10512,7 +10643,7 @@ function resetAllProgress(){
   ['twk','tiu','tkp'].forEach(cat=>{[1,3,5,10].forEach(m=>localStorage.removeItem(`qcBest_${cat}_${m}m`));localStorage.removeItem(`qcTotalSesi_${cat}`);localStorage.removeItem(`qcStreakMax_${cat}`);localStorage.removeItem(`qcNoWrong_${cat}`);localStorage.removeItem(`qcAkurasi90_${cat}`);});
   Object.keys(localStorage).filter(k=>k.indexOf('qcSubBest_')===0).forEach(k=>localStorage.removeItem(k));
   localStorage.removeItem('achUnlocked');achUnlocked=[];
-  localStorage.removeItem(WRONG_KEY);localStorage.removeItem(BOOKMARK_KEY);localStorage.removeItem(STUDY_KEY);
+  localStorage.removeItem(WRONG_KEY);localStorage.removeItem(BOOKMARK_KEY);localStorage.removeItem(STUDY_KEY);localStorage.removeItem(RK_BEST_KEY);
   syncProgressToServer();
   refreshQuizList();refreshHomeStats();closeResetModal();playSound('back');appAlert('Semua progress telah direset.',{tone:'success',title:'Progress Direset'});
 }
