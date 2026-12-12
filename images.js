@@ -303,7 +303,7 @@ function markSquareImg(img){
   if(!img||!img.naturalWidth||!img.naturalHeight)return;
   var r=img.naturalWidth/img.naturalHeight;
   img.classList.toggle('img-sq',r>=0.9&&r<=1.1);
-  img.style.setProperty('--iw',img.naturalWidth+'px');
+  img.style.setProperty('--iw',(parseFloat(img.getAttribute('data-iw'))||img.naturalWidth)+'px'); /* data-iw = lebar dasar manual (untuk gambar 2x) */
 }
 document.addEventListener('load',function(e){if(e.target&&e.target.tagName==='IMG')markSquareImg(e.target);},true);
 document.addEventListener('DOMContentLoaded',function(){
