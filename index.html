@@ -3953,7 +3953,6 @@ html.dark .to-note{background:#3A2F14;color:#FFE0B2;}
       <span class="big-icon" data-icon="icon_login_app" style="display:inline-flex;justify-content:center;color:#1565C0;"></span>
       <h1>Latihan SKD CPNS</h1>
       <p>Masuk dengan username & password Anda</p>
-       <p>(username: peserta01 | password: 12345)</p>
     </div>
     <div id="loginError" class="login-error">⚠️ Username & password tidak boleh kosong!</div>
     <div class="field-group">
@@ -7629,7 +7628,7 @@ function refreshAkunPage(){
   const u=getLoggedInUser()||'—';
   const $=id=>document.getElementById(id);
   const setEl=(id,val)=>{const e=$(id);if(e)e.textContent=val;};
-  setEl('akunUsername',u);
+  setEl('akunUsername',u==='—'?u:'@'+u);
   pfTampilNama_();pfTutupEdit_();
   try{const _id=getLoggedInId();if(_id&&!localStorage.getItem(RK_NAMA_KEY+'_'+_id)&&navigator.onLine!==false){rkPost_({aksi:'peringkatsaya',id:_id},20000).then(r=>{if(r&&r.ok&&r.nama){try{localStorage.setItem(RK_NAMA_KEY+'_'+_id,r.nama);}catch(e){}pfTampilNama_();}}).catch(()=>{});}}catch(e){}
   pfTampilAvatar_();
