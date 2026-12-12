@@ -3964,23 +3964,6 @@ html.dark .to-note{background:#3A2F14;color:#FFE0B2;}
   position:relative;overflow-x:clip;isolation:isolate;
   background:linear-gradient(180deg,#F3F6FF 0%,#EEF2FE 100%) !important;
 }
-:is(#tryoutPage,#materiPage,#pencapaianPage,#statistikPage,#petunjukPage,#tentangPage) > div:first-child::before,
-:is(#tryoutPage,#materiPage,#pencapaianPage,#statistikPage,#petunjukPage,#tentangPage) > div:first-child::after{
-  content:"";position:absolute;border-radius:50%;pointer-events:none;z-index:-1;
-}
-:is(#tryoutPage,#materiPage,#pencapaianPage,#statistikPage,#petunjukPage,#tentangPage) > div:first-child::before{
-  width:130%;aspect-ratio:1;right:-70%;top:-20%;background:linear-gradient(200deg,rgba(150,175,255,.30),rgba(150,175,255,.04) 70%);
-}
-:is(#tryoutPage,#materiPage,#pencapaianPage,#statistikPage,#petunjukPage,#tentangPage) > div:first-child::after{
-  width:110%;aspect-ratio:1;left:-60%;bottom:-30%;background:linear-gradient(20deg,rgba(150,175,255,.28),rgba(150,175,255,.04) 70%);
-}
-/* header: garis warna halaman di bawahnya */
-:is(#tryoutPage,#materiPage,#pencapaianPage,#statistikPage,#petunjukPage,#tentangPage) > div > div[style*="position:fixed"]{
-  border-bottom-color:transparent !important;box-shadow:0 6px 16px -10px color-mix(in srgb,var(--bar2) 55%,transparent) !important;
-}
-:is(#tryoutPage,#materiPage,#pencapaianPage,#statistikPage,#petunjukPage,#tentangPage) > div > div[style*="position:fixed"]::after{
-  content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--bar1),var(--bar2));
-}
 /* judul seksi: bilah merah + garis (sama dgn "Menu Utama") */
 :is(#tryoutPage,#materiPage,#pencapaianPage,#statistikPage,#petunjukPage,#tentangPage) :is(.ix-section,.stats-title){
   display:flex;align-items:center;gap:9px;font-size:16px;font-weight:800;letter-spacing:-.2px;color:#1B2A4E;
@@ -4030,11 +4013,6 @@ html.dark :is(#tryoutPage,#materiPage,#pencapaianPage,#statistikPage,#petunjukPa
   position:relative;overflow-x:clip;isolation:isolate;
   background:linear-gradient(180deg,#F3F6FF 0%,#EEF2FE 100%) !important;
 }
-#akunPage > div:first-child::before,#akunPage > div:first-child::after{content:"";position:absolute;border-radius:50%;pointer-events:none;z-index:-1;}
-#akunPage > div:first-child::before{width:130%;aspect-ratio:1;right:-70%;top:-20%;background:linear-gradient(200deg,rgba(150,175,255,.30),rgba(150,175,255,.04) 70%);}
-#akunPage > div:first-child::after{width:110%;aspect-ratio:1;left:-60%;bottom:-30%;background:linear-gradient(20deg,rgba(150,175,255,.28),rgba(150,175,255,.04) 70%);}
-#akunPage > div > div[style*="position:fixed"]{border-bottom-color:transparent !important;box-shadow:0 6px 16px -10px rgba(37,99,235,.55) !important;}
-#akunPage > div > div[style*="position:fixed"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--bar1),var(--bar2));}
 #akunPage :is(.pf-card,.pf-tile,.apk-card){
   position:relative;overflow:hidden;isolation:isolate;border-radius:14px;
   border:1px solid color-mix(in srgb,var(--bar1) 38%,#fff);
@@ -4093,12 +4071,6 @@ html.dark .choice-letter,html.dark #quizPage .choice-letter{background:#1E2338 !
 @media(max-width:899px){
   :is(#sidebar,#evalSidebar){
     background:linear-gradient(180deg,#F3F6FF 0%,#EEF2FE 100%);
-  }
-  :is(#sidebar,#evalSidebar) .sidebar-header{
-    background:linear-gradient(135deg,#2F6BFF 0%,#4C8DFF 60%,#6FA8FF 100%);position:relative;
-  }
-  :is(#sidebar,#evalSidebar) .sidebar-header::after{
-    content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#FF5470,#E11D48);
   }
   :is(#sidebar,#evalSidebar) .soal-grid + div{background:#fff;border-top:1px solid #E6ECF8 !important;}
   :is(#sidebar,#evalSidebar) .soal-grid + div > p:first-child{
