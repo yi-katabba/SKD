@@ -8437,6 +8437,11 @@ function setMateriTabsVisible(on){
   if(bar)bar.classList.toggle('show',!!on);
   if(sp)sp.style.display=on?'block':'none';
 }
+// Materi: proses rumus LaTeX ($...$, \\(...\\), $$...$$) lewat KaTeX yang sama dengan soal
+function materiMath(html){
+  if(!html||(html.indexOf('$')<0&&html.indexOf('\\(')<0&&html.indexOf('\\[')<0))return html;
+  try{const st=[];const w=_extractMath(String(html),st);return _restoreMath(w,st);}catch(e){return html;}
+}
 function selectMateriTab(k,i,initial){
   const m=getMateri(k);
   if(!m||!Array.isArray(m.kategori)||!m.kategori.length)return;
@@ -8448,7 +8453,7 @@ function selectMateriTab(k,i,initial){
     b.classList.toggle('active',on);
     b.setAttribute('aria-selected',on?'true':'false');
   });
-  cd.innerHTML=`<div class="mt-tema-head"><small>KATEGORI ${i+1} DARI ${m.kategori.length}</small><b>${_mtEsc(c.nama)}</b></div>`+c.konten+materiCatatan()+materiNavBottom(k);
+  cd.innerHTML=`<div class="mt-tema-head"><small>KATEGORI ${i+1} DARI ${m.kategori.length}</small><b>${_mtEsc(c.nama)}</b></div>`+materiMath(c.konten)+materiCatatan()+materiNavBottom(k);
   fillMateriIcons(cd);
   mwSyncChrome(k,m,c.nama);
   try{localStorage.setItem('materiTab_'+k,String(i));}catch(e){}
@@ -8500,7 +8505,7 @@ function showMateri(k){
     setTimeout(function(){centerActiveMateriTab(false);},60);
   } else {
     setMateriTabsVisible(false);
-    cd.innerHTML = m.konten + materiCatatan() + materiNavBottom(k);
+    cd.innerHTML = materiMath(m.konten) + materiCatatan() + materiNavBottom(k);
     fillMateriIcons(cd);
     mwSyncChrome(k,m,'');
     goTo('materiContentPage');

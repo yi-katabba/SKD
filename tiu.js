@@ -115,7 +115,7 @@ var materiTIU = {
 <blockquote>
 <p><strong>Tips susunan melingkar dan berbaris:</strong></p>
 <p>Jika semua duduk menghadap ke tengah, "sebelah kanan" seseorang berarti arah berlawanan jarum jam.</p>
-<p>Pada n kursi melingkar, orang yang berhadapan terpisah n ÷ 2 kursi.</p>
+<p>Pada n kursi melingkar, orang yang berhadapan terpisah $n \\div 2$ kursi.</p>
 <p>"Terpisah satu kursi" berarti ada satu kursi di antara keduanya.</p>
 <p>Mulai dari syarat yang menempatkan seseorang pada posisi tetap.</p>
 </blockquote>
@@ -260,31 +260,31 @@ var materiTIU = {
 <h3>1. PENARIKAN KESIMPULAN DARI PERNYATAAN MAJEMUK</h3>
 <p>Penarikan kesimpulan dilakukan dari beberapa pernyataan yang diketahui nilai kebenarannya yang disebut premis. Kemudian, dengan menggunakan prinsip-prinsip logika diperoleh pernyataan baru yang disebut kesimpulan/konklusi yang diturunkan dari premis yang ada.</p>
 <h3>A. MACAM-MACAM LOGIKA</h3>
-<h4>1. Disjungsi = atau (∨)</h4>
+<h4>1. Disjungsi = atau ($\\lor$)</h4>
 <p>Disjungsi adalah pernyataan majemuk dengan kata hubung “atau”. Digunakan untuk menentukan pilihan sehingga harus memilih salah satu saja.</p>
-<p>p ∨ q dibaca p atau q.</p>
+<p>$p \\lor q$ dibaca $p$ atau $q$.</p>
 <p>Contoh:</p>
 <blockquote>
 <p>Premis 1: Raka diterima kuliah di PKN STAN atau UGM.</p>
 <p>Premis 2: Ternyata tidak kuliah di UGM.</p>
 <p>Kesimpulan: Raka kuliah di PKN STAN.</p>
 </blockquote>
-<h4>2. Konjungsi = dan, tapi, tetapi, juga (∧)</h4>
+<h4>2. Konjungsi = dan, tapi, tetapi, juga ($\\land$)</h4>
 <p>Konjungsi adalah pernyataan majemuk dengan kata hubung “dan”. Konjungsi bernilai benar jika terpenuhi semuanya (kedua pernyataan benar).</p>
-<p>p ∧ q dibaca p dan q.</p>
+<p>$p \\land q$ dibaca $p$ dan $q$.</p>
 <p>Contoh:</p>
 <blockquote>
 <p>Premis 1: Semua pantai berpasir dan panas.</p>
 <p>Premis 2: Gita berada di tempat yang tidak berpasir dan tidak panas.</p>
 <p>Kesimpulan: Gita berada di bukan pantai.</p>
 </blockquote>
-<h4>3. Implikasi = jika…maka… (→)</h4>
+<h4>3. Implikasi = jika…maka… ($\\rightarrow$)</h4>
 <p>Implikasi adalah pernyataan majemuk dengan kata hubung “jika…maka…”.</p>
-<p>p → q dibaca jika p maka q. Juga bisa dibaca q jika p.</p>
+<p>$p \\rightarrow q$ dibaca jika $p$ maka $q$. Juga bisa dibaca $q$ jika $p$.</p>
 <p>Contoh: Jika aku makan maka aku kenyang.</p>
-<h4>4. Biimplikasi = jika dan hanya jika (↔︎)</h4>
+<h4>4. Biimplikasi = jika dan hanya jika ($\\leftrightarrow$)</h4>
 <p>Biimplikasi adalah pernyataan majemuk dengan kata hubung “…jika dan hanya jika…”.</p>
-<p>p ↔︎ q dibaca p jika dan hanya jika q.</p>
+<p>$p \\leftrightarrow q$ dibaca $p$ jika dan hanya jika $q$.</p>
 <p>Contoh: Manusia dapat hidup dengan sehat jika dan hanya jika asupan nutrisi terpenuhi.</p>
 
 <h4>5. NEGASI DAN EKUIVALENSI</h4>
@@ -303,8 +303,8 @@ var materiTIU = {
 <p><strong>Silogisme hipotetis:</strong> Jika p maka q; jika q maka r; maka jika p maka r.</p>
 </blockquote>
 <h3>TIDAK ADA DAN TIDAK SEMUA</h3>
-<p>Secara simbolis, tidak ada x yang memiliki sifat P(x) dapat ditulis sebagai: ~(∃x P(x))</p>
-<p>Ini setara dengan mengatakan bahwa semua anggota tidak memiliki sifat tersebut, atau dalam simbol: ∀x (~P(x))</p>
+<p>Secara simbolis, tidak ada $x$ yang memiliki sifat $P(x)$ dapat ditulis sebagai: $\\sim(\\exists x\\, P(x))$</p>
+<p>Ini setara dengan mengatakan bahwa semua anggota tidak memiliki sifat tersebut, atau dalam simbol: $\\forall x\\, (\\sim P(x))$</p>
 <p><strong>Contoh Tidak Ada:</strong></p>
 <blockquote>
 <p>Premis: Tidak ada buah di keranjang yang busuk.</p>
@@ -360,12 +360,12 @@ var materiTIU = {
 <p>Pilihan alternatif yang saling lepas: <strong>jumlahkan</strong>.</p>
 <p>Jalur terpendek: jumlahkan jarak tiap ruas, bandingkan semua alternatif.</p>
 </blockquote>
-<p><strong>Contoh 1:</strong> Dari kota A ke B ada 2 jalur, dari B ke C ada 3 jalur, dari C ke D ada 2 jalur. Banyak rute berbeda dari A ke D adalah 2 × 3 × 2 = 12 rute.</p>
+<p><strong>Contoh 1:</strong> Dari kota A ke B ada 2 jalur, dari B ke C ada 3 jalur, dari C ke D ada 2 jalur. Banyak rute berbeda dari A ke D adalah $2 \\times 3 \\times 2 = 12$ rute.</p>
 <p><strong>Contoh 2:</strong> Titik P, Q, R, S, T dihubungkan jalan: P–Q (4 km), P–R (3 km), Q–S (2 km), R–S (5 km), S–T (6 km). Jarak terpendek dari P ke T?</p>
 <p class="mt-pembahasan"><strong>Pembahasan:</strong></p>
 <blockquote>
-<p>P–Q–S–T = 4 + 2 + 6 = 12 km</p>
-<p>P–R–S–T = 3 + 5 + 6 = 14 km</p>
+<p>P–Q–S–T = $4 + 2 + 6 = 12$ km</p>
+<p>P–R–S–T = $3 + 5 + 6 = 14$ km</p>
 </blockquote>
 <p>Jarak terpendek adalah 12 km melalui Q dan S.</p>
 `
@@ -517,42 +517,42 @@ var materiTIU = {
 <h4>a. Operasi Penjumlahan</h4>
 <p>Penjumlahan bilangan bulat memiliki sifat-sifat berikut:</p>
 <ul>
-<li><p><strong>Komutatif:</strong> a + b = b + a</p></li>
+<li><p><strong>Komutatif:</strong> $a + b = b + a$</p></li>
 </ul>
 <blockquote>
-<p>Contoh: 3 + 2 = 2 + 3. Hasilnya sama-sama 5.</p>
+<p>Contoh: $3 + 2 = 2 + 3$. Hasilnya sama-sama 5.</p>
 </blockquote>
 <ul>
-<li><p><strong>Asosiatif:</strong> (a + b) + c = a + (b + c)</p></li>
+<li><p><strong>Asosiatif:</strong> $(a + b) + c = a + (b + c)$</p></li>
 </ul>
 <blockquote>
-<p>Contoh: (5 + 3) + 2 = 5 + (3 + 2). Hasilnya sama-sama 10.</p>
+<p>Contoh: $(5 + 3) + 2 = 5 + (3 + 2)$. Hasilnya sama-sama 10.</p>
 </blockquote>
 <h4>b. Operasi Pengurangan</h4>
 <p>Pengurangan bilangan bulat sering melibatkan bilangan positif dan negatif.</p>
-<p>Contoh: 3 − 5 = −2</p>
+<p>Contoh: $3 - 5 = -2$</p>
 <h4>c. Operasi Perkalian</h4>
 <p>Perkalian bilangan bulat memiliki sifat-sifat berikut:</p>
 <ul>
-<li><p><strong>Komutatif:</strong> a × b = b × a</p></li>
+<li><p><strong>Komutatif:</strong> $a \\times b = b \\times a$</p></li>
 </ul>
 <blockquote>
-<p>Contoh: 3 × 2 = 2 × 3. Hasilnya sama-sama 6.</p>
+<p>Contoh: $3 \\times 2 = 2 \\times 3$. Hasilnya sama-sama 6.</p>
 </blockquote>
 <ul>
-<li><p><strong>Distributif:</strong> a × (b + c) = (a × b) + (a × c)</p></li>
+<li><p><strong>Distributif:</strong> $a \\times (b + c) = (a \\times b) + (a \\times c)$</p></li>
 </ul>
 <blockquote>
-<p>Contoh: 5 × (3 + 2) = (5 × 3) + (5 × 2). Hasilnya sama-sama 25.</p>
+<p>Contoh: $5 \\times (3 + 2) = (5 \\times 3) + (5 \\times 2)$. Hasilnya sama-sama 25.</p>
 </blockquote>
 <h4>d. Operasi Pembagian</h4>
 <p>Pembagian bilangan bulat menghasilkan bilangan bulat lain atau bilangan desimal.</p>
-<p>Contoh: 20 ÷ 4 = 5 dan 10 ÷ 4 = 2,5</p>
+<p>Contoh: $20 \\div 4 = 5$ dan $10 \\div 4 = 2{,}5$</p>
 <h3>2. OPERASI BILANGAN PECAHAN</h3>
 <p>Bilangan pecahan adalah bilangan yang dinyatakan dalam bentuk a/b, dimana:</p>
 <ul>
 <li><p>a disebut pembilang</p></li>
-<li><p>b disebut penyebut (b ≠ 0)</p></li>
+<li><p>b disebut penyebut $(b \\neq 0)$</p></li>
 </ul>
 <h4>a. Penjumlahan dan Pengurangan Pecahan</h4>
 <p>Untuk melakukan operasi penjumlahan dan pengurangan pecahan bisa dengan langkah-langkah berikut:</p>
@@ -565,42 +565,42 @@ var materiTIU = {
 <li><p><strong>Pecahan biasa dengan pecahan biasa (penyebut sama)</strong></p></li>
 </ul>
 <blockquote>
-<p>2/5 + 1/5 = (2 + 1)/5 = 3/5</p>
+<p>$\\dfrac{2}{5} + \\dfrac{1}{5} = \\dfrac{2 + 1}{5} = \\dfrac{3}{5}$</p>
 </blockquote>
 <ul>
 <li><p><strong>Pecahan biasa dengan pecahan biasa (penyebut beda)</strong></p></li>
 </ul>
 <blockquote>
-<p>2/3 + 3/5 = …</p>
+<p>$\\dfrac{2}{3} + \\dfrac{3}{5} = \\ldots$</p>
 <p><em>Cara 1:</em> Samakan penyebutnya dengan mencari KPK dari 3 dan 5</p>
-<p>2/3 + 3/5 = (2×5)/15 + (3×3)/15 = 10/15 + 9/15 = 19/15</p>
+<p>$\\dfrac{2}{3} + \\dfrac{3}{5} = \\dfrac{2\\times 5}{15} + \\dfrac{3\\times 3}{15} = \\dfrac{10}{15} + \\dfrac{9}{15} = \\dfrac{19}{15}$</p>
 <p><em>Cara 2:</em> Khusus untuk penjumlahan dua pecahan, bisa dengan kali silang</p>
-<p>2/3 + 3/5 = ((2×5) + (3×3)) / (3×5) = (10 + 9)/15 = 19/15</p>
+<p>$\\dfrac{2}{3} + \\dfrac{3}{5} = \\dfrac{(2\\times 5) + (3\\times 3)}{3\\times 5} = \\dfrac{10 + 9}{15} = \\dfrac{19}{15}$</p>
 </blockquote>
 <ul>
 <li><p><strong>Pecahan biasa dengan bilangan bulat</strong></p></li>
 </ul>
 <blockquote>
-<p>a. 2/3 + 6 = …</p>
+<p>a. $\\dfrac{2}{3} + 6 = \\ldots$</p>
 <p><em>Cara 1:</em> Samakan penyebutnya</p>
-<p>2/3 + 6/1 = 2/3 + (6·3)/3 = 2/3 + 18/3 = 20/3</p>
+<p>$\\dfrac{2}{3} + \\dfrac{6}{1} = \\dfrac{2}{3} + \\dfrac{6\\cdot 3}{3} = \\dfrac{2}{3} + \\dfrac{18}{3} = \\dfrac{20}{3}$</p>
 <p><em>Cara 2:</em> Kalikan bilangan bulat (6) dengan penyebut 3.</p>
-<p>2/3 + 6 = (2 + 6·3)/3 = (2 + 18)/3 = 20/3</p>
-<p>b. 8/3 + 2 = …</p>
+<p>$\\dfrac{2}{3} + 6 = \\dfrac{2 + 6\\cdot 3}{3} = \\dfrac{2 + 18}{3} = \\dfrac{20}{3}$</p>
+<p>b. $\\dfrac{8}{3} + 2 = \\ldots$</p>
 <p><em>Cara 2:</em> Kalikan bilangan bulat (2) dengan penyebut 3.</p>
-<p>8/3 + 2 = (8 + 2·3)/3 = (8 + 6)/3 = 14/3</p>
-<p>c. 11/3 − 2 = (11 − 2·3)/3 = (11 − 6)/3 = 5/3</p>
-<p>d. 4 − 2/5 = (4·5 − 2)/5 = (20 − 2)/5 = 18/5</p>
+<p>$\\dfrac{8}{3} + 2 = \\dfrac{8 + 2\\cdot 3}{3} = \\dfrac{8 + 6}{3} = \\dfrac{14}{3}$</p>
+<p>c. $\\dfrac{11}{3} - 2 = \\dfrac{11 - 2\\cdot 3}{3} = \\dfrac{11 - 6}{3} = \\dfrac{5}{3}$</p>
+<p>d. $4 - \\dfrac{2}{5} = \\dfrac{4\\cdot 5 - 2}{5} = \\dfrac{20 - 2}{5} = \\dfrac{18}{5}$</p>
 </blockquote>
 <ul>
 <li><p><strong>Pecahan biasa dengan pecahan campuran</strong></p></li>
 </ul>
 <blockquote>
-<p>a. 8/3 + 2 1/3 = …</p>
+<p>a. $\\dfrac{8}{3} + 2\\dfrac{1}{3} = \\ldots$</p>
 <p>Ubah pecahan campuran menjadi pecahan biasa:</p>
-<p>8/3 + 2 1/3 = 8/3 + ((3×2) + 1)/3 = 8/3 + 7/3 = 15/3 = 5</p>
-<p>b. 2 2/3 − 1/2 = …</p>
-<p>2 2/3 − 1/2 = ((3×2) + 2)/3 − 1/2 = 8/3 − 1/2 = (2×8)/6 − (3×1)/6 = 16/6 − 3/6 = 13/6</p>
+<p>$\\dfrac{8}{3} + 2\\dfrac{1}{3} = \\dfrac{8}{3} + \\dfrac{(3\\times 2) + 1}{3} = \\dfrac{8}{3} + \\dfrac{7}{3} = \\dfrac{15}{3} = 5$</p>
+<p>b. $2\\dfrac{2}{3} - \\dfrac{1}{2} = \\ldots$</p>
+<p>$2\\dfrac{2}{3} - \\dfrac{1}{2} = \\dfrac{(3\\times 2) + 2}{3} - \\dfrac{1}{2} = \\dfrac{8}{3} - \\dfrac{1}{2} = \\dfrac{2\\times 8}{6} - \\dfrac{3\\times 1}{6} = \\dfrac{16}{6} - \\dfrac{3}{6} = \\dfrac{13}{6}$</p>
 </blockquote>
 <h4>b. Perkalian Pecahan</h4>
 <p>Untuk melakukan operasi perkalian pecahan bisa dengan langkah-langkah berikut:</p>
@@ -608,18 +608,18 @@ var materiTIU = {
 <p><strong>1) Kalikan Pembilang dan Penyebut</strong> – Operasikan langsung pembilang dengan pembilang dan penyebut dengan penyebut.</p>
 <p><strong>2) Sederhanakan Hasil</strong> – Jika memungkinkan, sederhanakan hasil akhir.</p>
 </blockquote>
-<p>Contoh: 2/3 × 4/5</p>
+<p>Contoh: $\\dfrac{2}{3} \\times \\dfrac{4}{5}$</p>
 <p class="mt-pembahasan"><strong>Pembahasan:</strong> Kalikan pembilang dan penyebut.</p>
-<p>(2 × 4)/(3 × 5) = 8/15</p>
+<p>$\\dfrac{2 \\times 4}{3 \\times 5} = \\dfrac{8}{15}$</p>
 <h4>c. Pembagian Pecahan</h4>
 <p>Untuk melakukan operasi pembagian pecahan bisa dengan langkah-langkah berikut:</p>
 <blockquote>
 <p><strong>1) Ubah Pembagian menjadi Perkalian dengan Invers</strong> – Invers atau kebalikan pecahan adalah menukar pembilang dan penyebut.</p>
 <p><strong>2) Kalikan seperti Operasi Perkalian Pecahan.</strong></p>
 </blockquote>
-<p>Contoh: 3/4 ÷ 5/6</p>
+<p>Contoh: $\\dfrac{3}{4} \\div \\dfrac{5}{6}$</p>
 <p class="mt-pembahasan"><strong>Pembahasan:</strong> Ubah pembagian menjadi perkalian dengan invers:</p>
-<p>3/4 ÷ 5/6 = 3/4 × 6/5 = 18/20</p>
+<p>$\\dfrac{3}{4} \\div \\dfrac{5}{6} = \\dfrac{3}{4} \\times \\dfrac{6}{5} = \\dfrac{18}{20}$</p>
 <h4>d. Tips Pengerjaan Operasi Pecahan</h4>
 <blockquote>
 <p><strong>1) Pahami KPK dan FPB</strong> – KPK sangat penting untuk menyamakan penyebut, sedangkan FPB untuk menyederhanakan hasil.</p>
@@ -629,15 +629,15 @@ var materiTIU = {
 <h3>3. TIPS PENTING PECAHAN</h3>
 <p>Pastikan penyebut sudah sama:</p>
 <blockquote>
-<p>a. 2/3 + 4/3 = (2 + 4)/3 = 6/3</p>
+<p>a. $\\dfrac{2}{3} + \\dfrac{4}{3} = \\dfrac{2 + 4}{3} = \\dfrac{6}{3}$</p>
 </blockquote>
 <p>Jika angka sudah sederhana bisa langsung dikalikan:</p>
 <blockquote>
-<p>b. 2/3 × 4/3 = (2×4)/(3×3) = 8/9</p>
+<p>b. $\\dfrac{2}{3} \\times \\dfrac{4}{3} = \\dfrac{2\\times 4}{3\\times 3} = \\dfrac{8}{9}$</p>
 </blockquote>
 <p>Jika pembagian pecahan maka pembagi dibalik dan tanda operasi berubah jadi kali:</p>
 <blockquote>
-<p>c. 2/3 ÷ 4/3 = 2/3 × 3/4 = (2×3)/(3×4) = 6/12</p>
+<p>c. $\\dfrac{2}{3} \\div \\dfrac{4}{3} = \\dfrac{2}{3} \\times \\dfrac{3}{4} = \\dfrac{2\\times 3}{3\\times 4} = \\dfrac{6}{12}$</p>
 </blockquote>
 <h4>Urutan Pengerjaan Operasi Hitung Campuran</h4>
 <blockquote>
@@ -649,34 +649,34 @@ var materiTIU = {
 <p>Catatan: Untuk perkalian dan pembagian dikerjakan dari paling kiri/depan.</p>
 <h3>4. DASAR PERSENTASE</h3>
 <blockquote>
-<p>a. % = 1/100</p>
-<p>b. 20% = 20 × 1/100 = 20/100</p>
-<p>c. 20% dari 35 = 20/100 × 35 = 1/5 × 35 = 7</p>
-<p>d. 25% dari 4/5 = 25/100 × 4/5 = 1/4 × 4/5 = 1/5</p>
+<p>a. $1\\% = \\dfrac{1}{100}$</p>
+<p>b. $20\\% = 20 \\times \\dfrac{1}{100} = \\dfrac{20}{100}$</p>
+<p>c. $20\\%$ dari $35 = \\dfrac{20}{100} \\times 35 = \\dfrac{1}{5} \\times 35 = 7$</p>
+<p>d. $25\\%$ dari $\\dfrac{4}{5} = \\dfrac{25}{100} \\times \\dfrac{4}{5} = \\dfrac{1}{4} \\times \\dfrac{4}{5} = \\dfrac{1}{5}$</p>
 </blockquote>
 <h3>5. PERKALIAN DESIMAL</h3>
 <p><strong>Tips perkalian desimal.</strong> Untuk menentukan letak koma perkalian desimal: jumlahkan banyak angka di belakang koma bilangan pertama dengan bilangan kedua.</p>
 <blockquote>
-<p>a. 0,05 × 0,03 = …</p>
-<p>Tinggal kalikan 5 × 3 = 15. Letak koma: 0,05 = 2 angka dan 0,03 = 2 angka. Jadi letak koma 2 + 2 = 4 angka di belakang koma sehingga menjadi <strong>0,0015</strong>.</p>
-<p>b. 0,24 × 0,2 = …</p>
-<p>Tinggal kalikan 24 × 2 = 48. Letak koma: 0,24 = 2 angka dan 0,2 = 1 angka. Jadi letak koma 2 + 1 = 3 angka di belakang koma sehingga menjadi <strong>0,048</strong>.</p>
-<p>c. 28 × 0,2 = …</p>
-<p>Tinggal kalikan 28 × 2 = 56. Letak koma: 28 = 0 angka dan 0,2 = 1 angka. Jadi letak koma 0 + 1 = 1 angka di belakang koma sehingga menjadi <strong>5,6</strong>.</p>
-<p>d. 250 × 0,02 = …</p>
-<p>Tinggal kalikan 250 × 2 = 500. Letak koma: 250 = 0 angka dan 0,02 = 2 angka. Jadi letak koma 0 + 2 = 2 angka di belakang koma sehingga menjadi <strong>5,00 atau 5</strong>.</p>
+<p>a. $0{,}05 \\times 0{,}03 = \\ldots$</p>
+<p>Tinggal kalikan $5 \\times 3 = 15$. Letak koma: $0{,}05 = 2$ angka dan $0{,}03 = 2$ angka. Jadi letak koma $2 + 2 = 4$ angka di belakang koma sehingga menjadi <strong>0,0015</strong>.</p>
+<p>b. $0{,}24 \\times 0{,}2 = \\ldots$</p>
+<p>Tinggal kalikan $24 \\times 2 = 48$. Letak koma: $0{,}24 = 2$ angka dan $0{,}2 = 1$ angka. Jadi letak koma $2 + 1 = 3$ angka di belakang koma sehingga menjadi <strong>0,048</strong>.</p>
+<p>c. $28 \\times 0{,}2 = \\ldots$</p>
+<p>Tinggal kalikan $28 \\times 2 = 56$. Letak koma: $28 = 0$ angka dan $0{,}2 = 1$ angka. Jadi letak koma $0 + 1 = 1$ angka di belakang koma sehingga menjadi <strong>5,6</strong>.</p>
+<p>d. $250 \\times 0{,}02 = \\ldots$</p>
+<p>Tinggal kalikan $250 \\times 2 = 500$. Letak koma: $250 = 0$ angka dan $0{,}02 = 2$ angka. Jadi letak koma $0 + 2 = 2$ angka di belakang koma sehingga menjadi <strong>5,00 atau 5</strong>.</p>
 </blockquote>
 <h3>6. PEMBAGIAN DESIMAL</h3>
 <p><strong>Tips pembagian desimal.</strong> Untuk menentukan letak koma pembagian desimal: kurangkan banyak angka di belakang koma bilangan pertama dengan bilangan kedua.</p>
 <blockquote>
-<p>a) 0,24 : 0,2 = …</p>
-<p>Tinggal bagi 24 dengan 2 = 12. Letak koma: 0,24 = 2 angka dan 0,2 = 1 angka. Jadi letak koma 2 − 1 = 1 angka di belakang koma sehingga menjadi <strong>1,2</strong>.</p>
-<p>b) 0,12 : 0,6 = …</p>
-<p>Tinggal bagi 12 dengan 6 = 2. Letak koma: 0,12 = 2 angka dan 0,6 = 1 angka. Jadi letak koma 2 − 1 = 1 angka di belakang koma sehingga menjadi <strong>0,2</strong>.</p>
-<p>c) 0,64 : 8 = …</p>
-<p>Tinggal bagi 64 dengan 8 = 8. Letak koma: 0,64 = 2 angka dan 8 = 0 angka. Jadi letak koma 2 − 0 = 2 angka di belakang koma sehingga menjadi <strong>0,08</strong>.</p>
-<p>d) 18 : 0,9 = …</p>
-<p>Tinggal bagi 18 dengan 9 = 2. Letak koma: 18 = 0 angka dan 0,9 = 1 angka. Jadi letak koma 0 − 1 = −1, didapat −1 maka hasil pembagian dikali 10. Sehingga hasilnya menjadi <strong>20</strong>.</p>
+<p>a) $0{,}24 : 0{,}2 = \\ldots$</p>
+<p>Tinggal bagi 24 dengan $2 = 12$. Letak koma: $0{,}24 = 2$ angka dan $0{,}2 = 1$ angka. Jadi letak koma $2 - 1 = 1$ angka di belakang koma sehingga menjadi <strong>1,2</strong>.</p>
+<p>b) $0{,}12 : 0{,}6 = \\ldots$</p>
+<p>Tinggal bagi 12 dengan $6 = 2$. Letak koma: $0{,}12 = 2$ angka dan $0{,}6 = 1$ angka. Jadi letak koma $2 - 1 = 1$ angka di belakang koma sehingga menjadi <strong>0,2</strong>.</p>
+<p>c) $0{,}64 : 8 = \\ldots$</p>
+<p>Tinggal bagi 64 dengan $8 = 8$. Letak koma: $0{,}64 = 2$ angka dan $8 = 0$ angka. Jadi letak koma $2 - 0 = 2$ angka di belakang koma sehingga menjadi <strong>0,08</strong>.</p>
+<p>d) $18 : 0{,}9 = \\ldots$</p>
+<p>Tinggal bagi 18 dengan $9 = 2$. Letak koma: $18 = 0$ angka dan $0{,}9 = 1$ angka. Jadi letak koma $0 - 1 = -1$, didapat −1 maka hasil pembagian dikali 10. Sehingga hasilnya menjadi <strong>20</strong>.</p>
 <p>Jika didapat −3 maka hasil pembagian dikali 1.000.</p>
 <p>Jika didapat −4 maka hasil pembagian dikali 10.000.</p>
 <p>Dan seterusnya.</p>
@@ -685,43 +685,43 @@ var materiTIU = {
 
 <p>Soal kesetaraan meminta Anda mencari pasangan operasi (perkalian atau pembagian) yang <strong>hasilnya sama</strong>, atau mencari nilai yang membuat dua operasi setara.</p>
 <blockquote>
-<p><strong>Perkalian setara:</strong> a × b = c × d. Jika salah satu bilangan hilang, gunakan pembagian: 24 × 15 = 18 × x, maka x = (24 × 15) ÷ 18 = 20.</p>
-<p><strong>Pembagian setara:</strong> a ÷ b = c ÷ d sama artinya dengan a × d = b × c (perkalian silang).</p>
+<p><strong>Perkalian setara:</strong> $a \\times b = c \\times d$. Jika salah satu bilangan hilang, gunakan pembagian: $24 \\times 15 = 18 \\times x$, maka $x = (24 \\times 15) \\div 18 = 20$.</p>
+<p><strong>Pembagian setara:</strong> $a \\div b = c \\div d$ sama artinya dengan $a \\times d = b \\times c$ (perkalian silang).</p>
 <p><strong>Sederhanakan dahulu</strong> dengan membagi pembilang dan penyebut dengan FPB agar mudah dibandingkan.</p>
 </blockquote>
 <p><strong>Contoh:</strong> Pasangan perhitungan yang hasilnya sama adalah ...</p>
 <blockquote>
-<p>A. 960 ÷ 24 dan 1.140 ÷ 30</p>
-<p>B. 840 ÷ 28 dan 930 ÷ 31</p>
-<p>C. 750 ÷ 25 dan 820 ÷ 20</p>
-<p>D. 1.200 ÷ 40 dan 1.300 ÷ 50</p>
-<p>E. 1.100 ÷ 25 dan 1.250 ÷ 25</p>
+<p>A. $960 \\div 24$ dan $1.140 \\div 30$</p>
+<p>B. $840 \\div 28$ dan $930 \\div 31$</p>
+<p>C. $750 \\div 25$ dan $820 \\div 20$</p>
+<p>D. $1.200 \\div 40$ dan $1.300 \\div 50$</p>
+<p>E. $1.100 \\div 25$ dan $1.250 \\div 25$</p>
 </blockquote>
 <p class="mt-pembahasan"><strong>Pembahasan:</strong></p>
 <p>Hitung hasil tiap pasangan: A) 40 dan 38; B) 30 dan 30 (sama); C) 30 dan 41; D) 30 dan 26; E) 44 dan 50. Hanya B yang hasilnya sama.</p>
 <p class="mt-jawaban"><strong>Jawaban: B</strong></p>
 <p><strong>Tips:</strong> jika hasil bagi pertama sudah sama pada beberapa pilihan, tetap periksa hasil bagi kedua sebelum menentukan jawaban.</p>
 <h3>HUBUNGAN RUAS (TEKNIK MENCORET)</h3>
-<h4>a. A × B = B × A (Sifat Komutatif Perkalian)</h4>
+<h4>a. $A \\times B = B \\times A$ (Sifat Komutatif Perkalian)</h4>
 <p>Ketika bilangan dikalikan kemudian ditukar posisinya akan tetap menghasilkan hasil yang sama.</p>
-<p>Contoh: 4 × 2 = 2 × 4</p>
+<p>Contoh: $4 \\times 2 = 2 \\times 4$</p>
 <h4>b. Mencoret Bilangan dalam 1 Ruas</h4>
 <p>Digunakan untuk menyederhanakan suatu bilangan. Jika satu ruas maka boleh mencoret atas dengan bawah.</p>
 <p>Contoh:</p>
 <blockquote>
-<p>8/10 = 12/x</p>
-<p>8/10 disederhanakan (sama-sama dibagi 2) menjadi 4/5, sehingga 4/5 = 12/x</p>
-<p>x = (12 × 5)/4</p>
-<p>x = 15</p>
+<p>$\\dfrac{8}{10} = \\dfrac{12}{x}$</p>
+<p>$\\dfrac{8}{10}$ disederhanakan (sama-sama dibagi 2) menjadi $\\dfrac{4}{5}$, sehingga $\\dfrac{4}{5} = \\dfrac{12}{x}$</p>
+<p>$x = \\dfrac{12 \\times 5}{4}$</p>
+<p>$x = 15$</p>
 </blockquote>
 <h4>c. Mencoret Bilangan Beda Ruas</h4>
 <p>Digunakan untuk menyederhanakan suatu bilangan. Jika beda ruas maka boleh coret atas dengan atas dan bawah dengan bawah.</p>
 <p>Contoh:</p>
 <blockquote>
-<p>8/10 = 12/x</p>
-<p>8 dan 12 (sama-sama dibagi 4) menjadi 2/10 = 3/x</p>
-<p>x = (3 × 10)/2</p>
-<p>x = 15</p>
+<p>$\\dfrac{8}{10} = \\dfrac{12}{x}$</p>
+<p>8 dan 12 (sama-sama dibagi 4) menjadi $\\dfrac{2}{10} = \\dfrac{3}{x}$</p>
+<p>$x = \\dfrac{3 \\times 10}{2}$</p>
+<p>$x = 15$</p>
 </blockquote>
 <h2>C. ESTIMASI</h2>
 
@@ -733,12 +733,12 @@ var materiTIU = {
 <p>3) Hitung, kemudian cocokkan dengan opsi terdekat.</p>
 <p>4) Jika opsi berdekatan, hitung lebih teliti.</p>
 </blockquote>
-<p><strong>Contoh:</strong> Estimasi terdekat dari hasil (1.204 × 4,9) ÷ 3,1 adalah ...</p>
+<p><strong>Contoh:</strong> Estimasi terdekat dari hasil $(1.204 \\times 4{,}9) \\div 3{,}1$ adalah ...</p>
 <blockquote>
 <p>A. 1.000 &nbsp; B. 1.500 &nbsp; C. 2.000 &nbsp; D. 2.500 &nbsp; E. 3.000</p>
 </blockquote>
 <p class="mt-pembahasan"><strong>Pembahasan:</strong></p>
-<p>Bulatkan: 1.204 menjadi 1.200, 4,9 menjadi 5, dan 3,1 menjadi 3. Maka (1.200 × 5) ÷ 3 = 2.000. Hasil sebenarnya sekitar 1.903, paling dekat dengan 2.000.</p>
+<p>Bulatkan: 1.204 menjadi 1.200, 4,9 menjadi 5, dan 3,1 menjadi 3. Maka $(1.200 \\times 5) \\div 3 = 2.000$. Hasil sebenarnya sekitar 1.903, paling dekat dengan 2.000.</p>
 <p class="mt-jawaban"><strong>Jawaban: C</strong></p>
 `
     },
@@ -757,12 +757,12 @@ var materiTIU = {
 <tr><td>Aritmetika (1 tingkat)</td><td>Selisih tetap</td><td>3, 7, 11, 15, 19 (+4)</td></tr>
 <tr><td>Selisih bertingkat 2</td><td>Selisih membentuk deret aritmetika</td><td>2, 3, 5, 8, 12, 17 (selisih 1, 2, 3, 4, 5)</td></tr>
 <tr><td>Selisih bertingkat 3</td><td>Selisih tingkat 2 membentuk deret aritmetika</td><td>1, 2, 5, 11, 21, 36 (selisih 1, 3, 6, 10, 15; lalu 2, 3, 4, 5)</td></tr>
-<tr><td>Geometri</td><td>Rasio tetap</td><td>3, 6, 12, 24, 48 (×2)</td></tr>
+<tr><td>Geometri</td><td>Rasio tetap</td><td>3, 6, 12, 24, 48 ($\\times 2$)</td></tr>
 <tr><td>Fibonacci</td><td>Suku = jumlah dua suku sebelumnya</td><td>1, 1, 2, 3, 5, 8, 13</td></tr>
 <tr><td>Kuadrat / kubik</td><td>Bilangan berpangkat</td><td>1, 4, 9, 16, 25 / 1, 8, 27, 64</td></tr>
-<tr><td>Kali lalu tambah/kurang</td><td>Suku = suku sebelumnya × a ± b</td><td>7, 13, 25, 49 (×2 − 1)</td></tr>
+<tr><td>Kali lalu tambah/kurang</td><td>Suku = suku sebelumnya $\\times a \\pm b$</td><td>7, 13, 25, 49 ($\\times 2 - 1$)</td></tr>
 <tr><td>Selang-seling (melompat)</td><td>Dua deret tergabung</td><td>64, 63, 65, 64, 66, 65 ...</td></tr>
-<tr><td>Campuran</td><td>Operasi berganti-ganti</td><td>2, 4, 6, 12, 14, 28 (×2, +2, ×2 ...)</td></tr>
+<tr><td>Campuran</td><td>Operasi berganti-ganti</td><td>2, 4, 6, 12, 14, 28 ($\\times 2$, $+2$, $\\times 2$ ...)</td></tr>
 </tbody></table></div>
 <p>Pola selisih bertingkat sering disebut dengan istilah 1 towew, 2 towew, dan 3 towew. Urutan pemeriksaan: cek selisih, cek rasio, cek pola melompat, lalu pola campuran.</p>
 <h2>B. POLA GESER DAN POLA MELOMPAT</h2>
@@ -831,7 +831,7 @@ var materiTIU = {
 </blockquote>
 <p><strong>Cara 2</strong></p>
 <blockquote>
-<p>7, 13, 25, 49, 97, 193 → setiap suku: ×2 −1</p>
+<p>7, 13, 25, 49, 97, 193 → setiap suku: $\\times 2 - 1$</p>
 </blockquote>
 <p class="mt-jawaban"><strong>Jawaban: B</strong></p>
 <p><strong>e.</strong> 31, 32, 36, 37, 46, 47, 66, 67, …, …</p>
@@ -874,27 +874,32 @@ var materiTIU = {
 <p>A. 20 &nbsp; B. 21 &nbsp; C. 22 &nbsp; D. 23 &nbsp; E. 24</p>
 </blockquote>
 <p class="mt-pembahasan"><strong>Pembahasan:</strong></p>
-<p>Pada tiap baris: (kolom 1)² + kolom 2 = kolom 3. Cek: 2² + 5 = 9 dan 3² + 4 = 13. Maka x = 4² + 6 = 22.</p>
+<p>Pada tiap baris: $(\\text{kolom 1})^2 + \\text{kolom 2} = \\text{kolom 3}$. Cek: $2^2 + 5 = 9$ dan $3^2 + 4 = 13$. Maka $x = 4^2 + 6 = 22$.</p>
 <p class="mt-jawaban"><strong>Jawaban: C</strong></p>
 <h2>D. POLA BILANGAN TABEL</h2>
 
 <p>Pada soal ini diberikan tabel "suku ke-n" dan nilainya. Anda diminta mencari nilai pada suku tertentu yang jauh.</p>
 <blockquote>
 <p><strong>Langkah:</strong></p>
-<p>1) Hitung selisih nilai dibagi selisih suku untuk mendapat beda (b).</p>
-<p>2) Rumus: nilai = b × (suku ke-n) + c. Cari c dari satu data.</p>
+<p>1) Hitung selisih nilai dibagi selisih suku untuk mendapat beda ($b$).</p>
+<p>2) Rumus: $\\text{nilai} = b \\times n + c$, dengan $n$ adalah nomor suku. Cari $c$ dari satu data.</p>
 <p>3) Uji rumus pada data lain, lalu hitung suku yang ditanyakan.</p>
 </blockquote>
 <p><strong>Contoh:</strong></p>
 <div class="mt-table-wrap"><table>
-<thead><tr><th><strong>Suku ke-</strong></th><th>1</th><th>4</th><th>7</th><th>12</th></tr></thead>
-<tbody><tr><td><strong>Nilai</strong></td><td>8</td><td>17</td><td>26</td><td>41</td></tr></tbody></table></div>
+<thead><tr><th style="text-align:center">Suku ke-</th><th style="text-align:center">Nilai</th></tr></thead>
+<tbody>
+<tr><td style="text-align:center">1</td><td style="text-align:center">8</td></tr>
+<tr><td style="text-align:center">4</td><td style="text-align:center">17</td></tr>
+<tr><td style="text-align:center">7</td><td style="text-align:center">26</td></tr>
+<tr><td style="text-align:center">12</td><td style="text-align:center">41</td></tr>
+</tbody></table></div>
 <p>Nilai pada suku ke-30 adalah ...</p>
 <blockquote>
 <p>A. 85 &nbsp; B. 90 &nbsp; C. 95 &nbsp; D. 98 &nbsp; E. 105</p>
 </blockquote>
 <p class="mt-pembahasan"><strong>Pembahasan:</strong></p>
-<p>Beda = (17 − 8) ÷ (4 − 1) = 3. Maka nilai = 3n + c; dari n = 1: 3 + c = 8, sehingga c = 5. Cek n = 7: 3(7) + 5 = 26 (cocok). Untuk n = 30: 3(30) + 5 = 95.</p>
+<p>Beda = $(17 - 8) \\div (4 - 1) = 3$. Maka $\\text{nilai} = 3n + c$; dari $n = 1$: $3 + c = 8$, sehingga $c = 5$. Cek $n = 7$: $3(7) + 5 = 26$ (cocok). Untuk $n = 30$: $3(30) + 5 = 95$.</p>
 <p class="mt-jawaban"><strong>Jawaban: C</strong></p>
 <p>Jika selisih antar nilai tidak tetap tetapi selisih berikutnya tetap, polanya kuadrat (selisih bertingkat 2).</p>
 `
@@ -926,17 +931,17 @@ var materiTIU = {
 </blockquote>
 <h2>B. KECUKUPAN DATA – ALJABAR</h2>
 <p>Untuk menentukan n variabel diperlukan n persamaan yang <strong>saling bebas</strong>. Waspadai dua persamaan yang sebenarnya sama.</p>
-<p><strong>Contoh 1:</strong> Berapakah nilai x + y?</p>
+<p><strong>Contoh 1:</strong> Berapakah nilai $x + y$?</p>
 <blockquote>
-<p>(1) x − y = 2</p>
-<p>(2) 2x + 2y = 18</p>
+<p>(1) $x - y = 2$</p>
+<p>(2) $2x + 2y = 18$</p>
 </blockquote>
-<p class="mt-pembahasan"><strong>Pembahasan:</strong> Pernyataan (1) tidak cukup (x + y bisa bermacam nilai). Pernyataan (2) dibagi 2 menjadi x + y = 9, cukup.</p>
+<p class="mt-pembahasan"><strong>Pembahasan:</strong> Pernyataan (1) tidak cukup ($x + y$ bisa bermacam nilai). Pernyataan (2) dibagi 2 menjadi $x + y = 9$, cukup.</p>
 <p class="mt-jawaban"><strong>Jawaban: B</strong></p>
 <p><strong>Contoh 2:</strong> Berapakah nilai x?</p>
 <blockquote>
-<p>(1) 2x + y = 10</p>
-<p>(2) 4x + 2y = 20</p>
+<p>(1) $2x + y = 10$</p>
+<p>(2) $4x + 2y = 20$</p>
 </blockquote>
 <p class="mt-pembahasan"><strong>Pembahasan:</strong> Persamaan (2) adalah (1) dikali 2, sehingga tidak memberi informasi baru. Bersama-sama pun nilai x tidak dapat ditentukan.</p>
 <p class="mt-jawaban"><strong>Jawaban: E</strong></p>
@@ -968,26 +973,26 @@ var materiTIU = {
 <p class="mt-jawaban"><strong>Jawaban: C</strong></p>
 <p><strong>Contoh 2:</strong> Apakah n bilangan ganjil?</p>
 <blockquote>
-<p>(1) n + 1 adalah bilangan genap.</p>
+<p>(1) $n + 1$ adalah bilangan genap.</p>
 <p>(2) n adalah bilangan prima.</p>
 </blockquote>
-<p class="mt-pembahasan"><strong>Pembahasan:</strong> (1) n + 1 genap, maka n pasti ganjil, cukup. (2) tidak cukup karena n bisa 2 (genap) atau 3 (ganjil).</p>
+<p class="mt-pembahasan"><strong>Pembahasan:</strong> (1) $n + 1$ genap, maka n pasti ganjil, cukup. (2) tidak cukup karena n bisa 2 (genap) atau 3 (ganjil).</p>
 <p class="mt-jawaban"><strong>Jawaban: A</strong></p>
 <h2>D. KECUKUPAN DATA – SOAL CERITA</h2>
-<p>Pada soal cerita, tentukan dahulu rumus yang menghubungkan besaran yang ditanya (mis. jarak = kecepatan × waktu). Hanya informasi yang membuat besaran itu dapat dihitung yang dianggap cukup. Informasi pelengkap (jam mulai, warna kendaraan) biasanya tidak relevan.</p>
+<p>Pada soal cerita, tentukan dahulu rumus yang menghubungkan besaran yang ditanya (mis. $\\text{jarak} = \\text{kecepatan} \\times \\text{waktu}$). Hanya informasi yang membuat besaran itu dapat dihitung yang dianggap cukup. Informasi pelengkap (jam mulai, warna kendaraan) biasanya tidak relevan.</p>
 <p><strong>Contoh 1:</strong> Berapa jarak kota A ke kota B yang ditempuh Budi dengan motor?</p>
 <blockquote>
 <p>(1) Kecepatan motor 40 km/jam.</p>
 <p>(2) Waktu tempuh 3 jam.</p>
 </blockquote>
-<p class="mt-pembahasan"><strong>Pembahasan:</strong> Jarak = kecepatan × waktu. Masing-masing sendirian tidak cukup, tetapi bersama-sama diperoleh 40 × 3 = 120 km.</p>
+<p class="mt-pembahasan"><strong>Pembahasan:</strong> $\\text{Jarak} = \\text{kecepatan} \\times \\text{waktu}$. Masing-masing sendirian tidak cukup, tetapi bersama-sama diperoleh $40 \\times 3 = 120$ km.</p>
 <p class="mt-jawaban"><strong>Jawaban: C</strong></p>
 <p><strong>Contoh 2:</strong> Berapa jumlah uang Rina?</p>
 <blockquote>
 <p>(1) Jika ia membeli 4 pensil seharga Rp3.000 per buah, uangnya tersisa Rp8.000.</p>
 <p>(2) Jika ia membeli 5 pensil seharga Rp3.000 per buah, uangnya tersisa Rp5.000.</p>
 </blockquote>
-<p class="mt-pembahasan"><strong>Pembahasan:</strong> (1) uang = 12.000 + 8.000 = Rp20.000, cukup. (2) uang = 15.000 + 5.000 = Rp20.000, juga cukup. Masing-masing cukup.</p>
+<p class="mt-pembahasan"><strong>Pembahasan:</strong> (1) uang = $12.000 + 8.000$ = Rp20.000, cukup. (2) uang = $15.000 + 5.000$ = Rp20.000, juga cukup. Masing-masing cukup.</p>
 <p class="mt-jawaban"><strong>Jawaban: D</strong></p>
 `
     },
@@ -1003,7 +1008,7 @@ var materiTIU = {
 <p>Langkah: (1) tulis yang diketahui dan ditanya, (2) ubah cerita menjadi persamaan atau perbandingan, (3) hitung, (4) cek kewajaran hasil. Kata kunci seperti "persen dari", "lebih dari", "sebanding", dan "rata-rata" menentukan operasi yang dipakai.</p>
 <p><strong>Contoh (persentase kapasitas):</strong> Sebuah bak terisi 25% dari kapasitasnya. Setelah ditambah air hingga 60%, volume air yang ditambahkan adalah 700 liter. Berapa liter air yang harus ditambahkan untuk mengisi dari 25% hingga 90%?</p>
 <p class="mt-pembahasan"><strong>Pembahasan:</strong></p>
-<p>Dari 25% ke 60% adalah tambahan 35% = 700 liter, sehingga 1% = 20 liter. Dari 25% ke 90% adalah tambahan 65%, yaitu 65 × 20 = 1.300 liter.</p>
+<p>Dari 25% ke 60% adalah tambahan $35\\% = 700$ liter, sehingga $1\\% = 20$ liter. Dari 25% ke 90% adalah tambahan 65%, yaitu $65 \\times 20 = 1.300$ liter.</p>
 <p class="mt-jawaban"><strong>Jawaban: 1.300 liter</strong></p>
 <h3>1. PERBANDINGAN SENILAI</h3>
 <p>Perbandingan senilai merupakan perbandingan dengan dua variabel atau lebih yang apabila suatu variabel bertambah maka variabel lainnya juga ikut bertambah dan berlaku sebaliknya.</p>
@@ -1025,9 +1030,9 @@ var materiTIU = {
 <p>4 mesin → x permen</p>
 </blockquote>
 <p>Semakin banyak mesin yang bekerja maka semakin banyak juga permen yang tercetak, sehingga perbandingan ini merupakan perbandingan senilai.</p>
-<p>1/4 = 3/x</p>
-<p>x = 3 · 4</p>
-<p>x = 12</p>
+<p>$\\dfrac{1}{4} = \\dfrac{3}{x}$</p>
+<p>$x = 3 \\cdot 4$</p>
+<p>$x = 12$</p>
 <p>Jadi, banyak permen yang tercetak jika yang bekerja ada 4 mesin adalah 12 permen.</p>
 <h3>2. PERBANDINGAN TAK SENILAI</h3>
 <p>Perbandingan tak senilai merupakan perbandingan dengan dua variabel atau lebih yang apabila suatu variabel bertambah maka variabel lainnya jadi berkurang dan berlaku sebaliknya.</p>
@@ -1049,10 +1054,10 @@ var materiTIU = {
 <p>x orang → 3 hari</p>
 </blockquote>
 <p>Semakin banyak orang yang bekerja maka semakin cepat pekerjaan akan selesai, sehingga waktu yang dibutuhkan semakin singkat atau sedikit. Perbandingan ini merupakan perbandingan tak senilai.</p>
-<p>12/x = 3/6</p>
-<p>12 · 6 = 3 · x</p>
-<p>x = (12 · 6)/3</p>
-<p>x = 24</p>
+<p>$\\dfrac{12}{x} = \\dfrac{3}{6}$</p>
+<p>$12 \\cdot 6 = 3 \\cdot x$</p>
+<p>$x = \\dfrac{12 \\cdot 6}{3}$</p>
+<p>$x = 24$</p>
 <p>Jadi, banyak orang yang dibutuhkan agar pekerjaan selesai dalam 3 hari adalah 24 orang.</p>
 <h2>B. TABEL PERNYATAAN</h2>
 <h3>TABEL</h3>
@@ -1097,12 +1102,12 @@ var materiTIU = {
 <p>(1) 120, 150, 180: naik tiap bulan, benar.</p>
 <p>(2) Total Januari 560, Februari 590, Maret 620. Tertinggi Maret, salah.</p>
 <p>(3) 90, 110, 130: naik 20 tiap bulan, benar.</p>
-<p>(4) Rata-rata Januari = 560 ÷ 4 = 140, salah.</p>
+<p>(4) Rata-rata Januari = $560 \\div 4 = 140$, salah.</p>
 </blockquote>
 <p class="mt-jawaban"><strong>Jawaban: B</strong></p>
 <h2>C. KOMBINASI PERNYATAAN</h2>
 
-<p>Pada tipe ini cerita memuat data, kemudian ada beberapa pernyataan (1), (2), (3), (4) yang harus dihitung dan dinilai. Jawabannya berupa kombinasi pernyataan yang benar. Untuk soal himpunan, gunakan rumus gabungan: n(A ∪ B) = n(A) + n(B) − n(A ∩ B).</p>
+<p>Pada tipe ini cerita memuat data, kemudian ada beberapa pernyataan (1), (2), (3), (4) yang harus dihitung dan dinilai. Jawabannya berupa kombinasi pernyataan yang benar. Untuk soal himpunan, gunakan rumus gabungan: $n(A \\cup B) = n(A) + n(B) - n(A \\cap B)$.</p>
 <p><strong>Contoh:</strong> Dalam sebuah kelas terdapat 30 siswa. Sebanyak 60% menyukai matematika, 40% menyukai bahasa, dan 10% tidak menyukai keduanya.</p>
 <blockquote>
 <p>(1) 3 siswa menyukai kedua pelajaran.</p>
@@ -1111,7 +1116,7 @@ var materiTIU = {
 <p>(4) 27 siswa menyukai paling sedikit satu pelajaran.</p>
 </blockquote>
 <p class="mt-pembahasan"><strong>Pembahasan:</strong></p>
-<p>Suka matematika = 18, suka bahasa = 12, tidak suka keduanya = 3 siswa. Suka paling sedikit satu = 30 − 3 = 27 (pernyataan 4 benar). Suka keduanya = 18 + 12 − 27 = 3 (pernyataan 1 benar). Hanya matematika = 18 − 3 = 15 (pernyataan 2 benar). Hanya bahasa = 12 − 3 = 9, bukan 11 (pernyataan 3 salah).</p>
+<p>Suka matematika = 18, suka bahasa = 12, tidak suka keduanya = 3 siswa. Suka paling sedikit satu = $30 - 3 = 27$ (pernyataan 4 benar). Suka keduanya = $18 + 12 - 27 = 3$ (pernyataan 1 benar). Hanya matematika = $18 - 3 = 15$ (pernyataan 2 benar). Hanya bahasa = $12 - 3 = 9$, bukan 11 (pernyataan 3 salah).</p>
 <p class="mt-jawaban"><strong>Jawaban: pernyataan (1), (2), dan (4) benar</strong></p>
 <h2>D. TABEL PERNYATAAN – KOMBINASI OPTIMAL</h2>
 
@@ -1134,11 +1139,11 @@ var materiTIU = {
 </blockquote>
 <p class="mt-pembahasan"><strong>Pembahasan:</strong></p>
 <blockquote>
-<p>A) 150 + 150 = 300 kg; biaya 1.200.000 + 1.100.000 = Rp2.300.000.</p>
+<p>A) $150 + 150 = 300$ kg; biaya $1.200.000 + 1.100.000$ = Rp2.300.000.</p>
 <p>B) 300 kg; biaya Rp2.200.000.</p>
 <p>C) 300 kg; biaya Rp2.100.000.</p>
-<p>D) 240 + 50 = 290 kg, kurang dari 300 kg sehingga gugur.</p>
-<p>E) 345 kg; biaya 400.000 + 550.000 + 700.000 + 900.000 = Rp2.550.000.</p>
+<p>D) $240 + 50 = 290$ kg, kurang dari 300 kg sehingga gugur.</p>
+<p>E) 345 kg; biaya $400.000 + 550.000 + 700.000 + 900.000$ = Rp2.550.000.</p>
 </blockquote>
 <p>Opsi yang memenuhi syarat adalah A, B, C, dan E. Termurah adalah opsi C (Rp2.100.000).</p>
 <p class="mt-jawaban"><strong>Jawaban: C</strong></p>
@@ -1224,7 +1229,7 @@ var materiTIU = {
 </blockquote>
 
 <h3>1. PENALARAN MATRIKS</h3>
-<p>Penalaran matriks (dikenal juga sebagai figural 9 kotak atau gambar berirama) mengukur kemampuan memahami pola dari berbagai arah. Gambar disusun dalam kotak 3 × 3 dan satu kotak kosong harus diisi.</p>
+<p>Penalaran matriks (dikenal juga sebagai figural 9 kotak atau gambar berirama) mengukur kemampuan memahami pola dari berbagai arah. Gambar disusun dalam kotak $3 \\times 3$ dan satu kotak kosong harus diisi.</p>
 <h3>2. KONSEP FIGURAL 9 KOTAK</h3>
 <p>Figural 9 kotak dikenal juga dengan nama gambar berirama. Pada tes ini, peserta diminta untuk menemukan pola atau irama yang menghubungkan gambar di kotak-kotak sebelumnya. Kemudian menggunakan pola tersebut untuk menentukan gambar yang belum diketahui.</p>
 <p><strong>Ciri-ciri:</strong></p>
