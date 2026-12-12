@@ -4059,8 +4059,10 @@ html.dark #akunPage .pf-card-title{color:#E6EAFB;}
 
 /* Huruf pilihan jawaban: lingkaran putih, tepi biru, huruf biru */
 .choice-letter,#quizPage .choice-letter{
-  background:#fff !important;color:#2563EB !important;
-  border:2.5px solid #2563EB;box-shadow:none !important;
+  /* warna biru sama persis dengan tombol Selanjutnya (#1565C0 -> #1E88E5) */
+  background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#1565C0,#1E88E5) border-box !important;
+  color:#1565C0 !important;
+  border:2.5px solid transparent;box-shadow:none !important;
 }
 #quizPage .option input:checked+.choice-letter,.option input:checked+.choice-letter{
   background:linear-gradient(135deg,#00796B,#4DB6AC) !important;color:#fff !important;border-color:#00796B;
