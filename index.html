@@ -3900,6 +3900,9 @@ html.dark .btn-finish,html.dark .btn-logout,html.dark .btn-masuk,html.dark .btn-
 /* ========== TRY OUT ========== */
 #tryoutPage .to-listwrap{grid-column:1 / -1;}
 #tryoutPage .to-sechead{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+#appDialog .ad-input{width:100%;box-sizing:border-box;margin:2px 0 16px;padding:12px 14px;border:1.5px solid #D0D9EE;border-radius:12px;font-size:17px;font-weight:800;text-align:center;font-family:inherit;color:#1A237E;background:#fff;outline:none;}
+#appDialog .ad-input:focus{border-color:var(--ac,#1565C0);box-shadow:0 0 0 3px rgba(21,101,192,.15);}
+html.dark #appDialog .ad-input{background:#1E2338;color:#E8EAF6;border-color:rgba(255,255,255,.14);}
 #tryoutPage .to-refresh{border:1px solid #E6ECF8;background:#fff;color:var(--ac);font-weight:800;font-size:12px;padding:6px 12px;border-radius:999px;cursor:pointer;}
 .to-note{background:#FFF8E1;border-left:4px solid #F57C00;padding:12px 14px;border-radius:0 14px 14px 0;font-size:13px;line-height:1.6;margin-bottom:12px;color:#5D4037;}
 .to-note a{color:#BF360C;font-weight:800;text-decoration:underline;cursor:pointer;}
@@ -4907,7 +4910,7 @@ html.dark .to-note{background:#3A2F14;color:#FFE0B2;}
       <div class="ix-card ix-list">
         <div class="ix-li"><span class="ix-dot">🔒</span><span>Try Out <strong>terkunci</strong> sampai dibuka oleh <strong>admin</strong>.</span></div>
         <div class="ix-li"><span class="ix-dot">☝️</span><span>Hanya bisa dikerjakan <strong>satu kali</strong>. Setelah selesai, <strong>evaluasi</strong> tetap bisa dibuka kapan saja.</span></div>
-        <div class="ix-li"><span class="ix-dot">⏱</span><span>Waktu <strong>100 menit</strong>, <strong>tidak bisa dijeda</strong>, dan tetap berjalan walau aplikasi ditutup.</span></div>
+        <div class="ix-li"><span class="ix-dot">⏱</span><span>Waktu <strong>sesuai kartu Try Out</strong> (diatur admin), <strong>tidak bisa dijeda</strong>, dan tetap berjalan walau aplikasi ditutup.</span></div>
         <div class="ix-li"><span class="ix-dot">📶</span><span>Butuh <strong>internet</strong> saat memulai. Skor otomatis masuk <strong>Peringkat</strong>.</span></div>
       </div>
       <div class="to-listwrap">
@@ -5503,6 +5506,7 @@ html.dark .to-note{background:#3A2F14;color:#FFE0B2;}
 <script src="paket6.js"></script>
 <script src="paket7.js"></script>
 <script src="TryOut1.js"></script>
+<script src="TryOut-TIU.js"></script>
 <script src="quiztwk.js"></script>
 <script src="quiztiu.js"></script>
 <script src="quiztkp.js"></script>
@@ -5777,6 +5781,8 @@ function _adRun(){
   ico.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${T.ic}</svg>`;
   const h=document.createElement('h3');h.textContent=job.title||T.t;
   const p=document.createElement('p');p.textContent=job.msg;
+  let inp=null;
+  if(job.input){inp=document.createElement('input');inp.className='ad-input';inp.type=job.input.type||'text';inp.value=job.input.value==null?'':String(job.input.value);inp.placeholder=job.input.placeholder||'';if(job.input.min!=null)inp.min=job.input.min;if(job.input.max!=null)inp.max=job.input.max;if(inp.type==='number')inp.inputMode='numeric';inp.setAttribute('aria-label',job.title||'Isi');}
   const btns=document.createElement('div');btns.className='modal-btns';
   let okBtn;
   if(job.confirm){
@@ -5785,12 +5791,12 @@ function _adRun(){
   }
   okBtn=document.createElement('button');okBtn.type='button';okBtn.className='ad-ok';okBtn.textContent=job.ok||(job.confirm?'Ya':'OK');
   okBtn.onclick=()=>_adClose(true);btns.appendChild(okBtn);
-  box.appendChild(ico);box.appendChild(h);box.appendChild(p);box.appendChild(btns);
+  box.appendChild(ico);box.appendChild(h);box.appendChild(p);if(inp)box.appendChild(inp);box.appendChild(btns);
   el.innerHTML='';el.appendChild(box);
   h.id='adTitle';el.setAttribute('aria-labelledby','adTitle');
-  _adCur={resolve:job.resolve,dismiss:job.dismiss,dismissVal:job.confirm?false:true,confirm:job.confirm};
+  _adCur={resolve:job.resolve,dismiss:job.dismiss,dismissVal:job.confirm?false:true,confirm:job.confirm,inp:inp};
   el.classList.add('show');
-  setTimeout(()=>{try{okBtn.focus();}catch(e){}},30);
+  setTimeout(()=>{try{(inp||okBtn).focus();if(inp)inp.select();}catch(e){}},30);
 }
 function _adClose(val){
   const el=document.getElementById('appDialog'),cur=_adCur;
@@ -5798,7 +5804,7 @@ function _adClose(val){
   _adCur=null;
   if(el)el.classList.remove('show');
   _adBusy=false;
-  try{cur.resolve(val);}catch(e){}
+  try{cur.resolve(cur.inp?(val===true?cur.inp.value:null):val);}catch(e){}
   setTimeout(_adRun,60);
 }
 document.addEventListener('keydown',function(e){
@@ -5809,6 +5815,11 @@ document.addEventListener('keydown',function(e){
 function appAlert(msg,o){
   const r=_adParse(msg,o);o=o||{};
   return new Promise(res=>{_adQueue.push({msg:r.msg,tone:r.tone,title:o.title,ok:o.ok,confirm:false,dismiss:true,resolve:res});_adRun();});
+}
+// appPrompt(pesan,{title,ok,cancel,value,placeholder,type,min,max}) -> Promise<string|null>  (null = dibatalkan)
+function appPrompt(msg,o){
+  o=o||{};const r=_adParse(msg,Object.assign({tone:'question'},o));
+  return new Promise(res=>{_adQueue.push({msg:r.msg,tone:r.tone,title:o.title,ok:o.ok,cancel:o.cancel,confirm:true,dismiss:true,input:{type:o.type,value:o.value,placeholder:o.placeholder,min:o.min,max:o.max},resolve:res});_adRun();});
 }
 function appConfirm(msg,o){
   o=o||{};const r=_adParse(msg,Object.assign({tone:'question'},o));
@@ -6229,7 +6240,7 @@ function setRandomQuote(){
 // PENTING: ini backend TERPISAH khusus app Latihan SKD ini, BUKAN backend
 // "Pengantar Statistika / Kelas Digital". Isi URL deployment Web App dari
 // project Backend_Login_LatihanSKD.gs (Sheet & project sendiri).
-const GAS_LOGIN_URL = 'https://script.google.com/macros/s/AKfycbyFJk8CuYIBHvEdC1f4bu5LeDM51XNSLGcB6v5CIM7P6UUTzPnb9CZm_LeiWSK4qsLSyQ/exec';
+const GAS_LOGIN_URL = 'https://script.google.com/macros/s/AKfycbyaO2H7BWpaMcLBChv-l5-lsZCcfu6N7lf1lY5Vg6VxwxG3c0OoDb_33hJF7V-UyijCTg/exec';
 
 // ========== SESSION ==========
 const SESSION_KEY='skd_logged_in_user';
@@ -7178,7 +7189,7 @@ function rkSubBySlug_(cat,slug){try{const f=getQCSubs(cat).find(x=>rkSlug_(x.sub
 function rkLabelKey_(key){
   const p=String(key).split(':');
   if(p[0]==='paket')return p[2]?`${p[2].toUpperCase()} · Paket ${p[1]}`:`Paket ${p[1]} (Total)`;
-  if(p[0]==='tryout')return `Try Out ${parseInt(p[1])||1}`;
+  if(p[0]==='tryout')return toNama_(parseInt(p[1])||1);
   if(p[0]==='qc'){
     const cat=String(p[1]).toUpperCase();
     if(p.length===3)return `Latihan Cepat ${cat} · ${parseInt(p[2])} menit`;
@@ -7214,7 +7225,10 @@ function rkRenderControls_(){
   document.getElementById('rkQcOpts').style.display=s.jenis==='qc'?'':'none';
   document.getElementById('rkToOpts').style.display=s.jenis==='tryout'?'':'none';
   if(s.jenis==='tryout'){
-    const nTo=Math.max(toJumlah_(),1);let o='';for(let i=1;i<=nTo;i++)o+=`<option value="${i}"${s.tryout===i?' selected':''}>Try Out ${i}</option>`;
+    const asc=toDaftar_().slice().sort((a,b)=>a-b);let o='';
+    if(asc.length&&!asc.includes(s.tryout))s.tryout=asc[0];
+    asc.forEach(i=>{o+=`<option value="${i}"${s.tryout===i?' selected':''}>${rkEsc_(toNama_(i))}</option>`;});
+    if(!asc.length)o='<option value="1">Belum ada Try Out</option>';
     document.getElementById('rkToSel').innerHTML=o;
   }else if(s.jenis==='paket'){
     let o='';for(let i=1;i<=JUMLAH_PAKET;i++)o+=`<option value="${i}"${s.paket===i?' selected':''}>Paket ${i}</option>`;
@@ -7231,7 +7245,7 @@ function rkRenderControls_(){
 function rkRowHtml_(x,isQc){
   const pos=x.rank===1?emo('🥇'):x.rank===2?emo('🥈'):x.rank===3?emo('🥉'):'#'+x.rank;
   const sub=isQc?`dari ${x.max} soal`:(x.waktu>=999999?'tanpa timer':rkFmtWaktu_(x.waktu));
-  const ada=!isQc&&x.twk!=null&&x.tiu!=null&&x.tkp!=null;
+  const ada=!isQc&&x.twk!=null&&x.tiu!=null&&x.tkp!=null&&!(x.twk===0&&x.tkp===0);   // Try Out khusus TIU: rincian kategori disembunyikan
   const rinci=ada?`<div class="rk-kat"><span class="twk">TWK <b>${x.twk}</b></span><span class="tiu">TIU <b>${x.tiu}</b></span><span class="tkp">TKP <b>${x.tkp}</b></span></div>`:'';
   return `<div class="rk-row${x.me?' me':''}"><div class="rk-pos">${pos}</div><div class="rk-nm">${rkEsc_(x.nama)}${x.me?' (kamu)':''}${rinci}</div><div class="rk-sc">${x.skor}<small>${sub}</small></div></div>`;
 }
@@ -9128,11 +9142,32 @@ function refreshStatistik(){
 // - Tiap peserta hanya bisa mengerjakan SEKALI. Waktu mulai dicatat server, jadi ditutup/dibuka ulang aplikasi
 //   tidak memberi waktu tambahan: selama 100 menit pertama boleh dilanjutkan, lewat itu otomatis diselesaikan.
 // - Setelah selesai: skor masuk Peringkat (key "tryout:N") dan evaluasi tetap bisa dibuka (jawaban disimpan di server + lokal).
-const TO_DURASI=6000;   // detik (100 menit)
+const TO_DURASI=6000;   // detik (100 menit): cadangan terakhir bila server & file Try Out tidak menyebut durasi
 const TO_QUEUE_KEY='skd_to_queue';
-let toStatus=null,toOffset=0,toGagal=false,toMemuat=false,_toFlushing=false;
-function toJumlah_(){let n=0;while(typeof window['tryout'+(n+1)]!=='undefined')n++;return n;}
-function toBank_(no){const v=window['tryout'+no];return v||{twk:[],tiu:[],tkp:[]};}
+let toStatus=null,toOffset=0,toGagal=false,toMemuat=false,_toFlushing=false,toDurAktif=TO_DURASI;
+// Daftar Try Out: tiap file Try Out mendaftar sendiri lewat TRYOUT_REG[no] = {nama, durasi, label, urut, twk, tiu, tkp}
+// (lihat TryOut-TIU.js). File lama dengan format "var tryoutN = {...}" tetap terbaca otomatis.
+window.TRYOUT_REG=window.TRYOUT_REG||{};
+function toDef_(no){return (window.TRYOUT_REG&&window.TRYOUT_REG[no])||window['tryout'+no]||null;}
+function toDaftar_(){
+  const st=new Set();
+  Object.keys(window.TRYOUT_REG||{}).forEach(k=>{const n=parseInt(k,10);if(n>=1&&n<=999)st.add(n);});
+  for(let n=1;n<=99;n++)if(typeof window['tryout'+n]!=='undefined')st.add(n);
+  const u=n=>{const d=toDef_(n)||{};return Number(d.urut)||n;};
+  return [...st].sort((a,b)=>(u(b)-u(a))||(b-a));   // terbaru di atas
+}
+function toJumlah_(){return toDaftar_().length;}
+function toBank_(no){const v=toDef_(no);return {twk:(v&&v.twk)||[],tiu:(v&&v.tiu)||[],tkp:(v&&v.tkp)||[]};}
+function toNama_(no){const d=toDef_(no);return (d&&d.nama)?String(d.nama):('Try Out '+no);}
+function toKategori_(no){const b=toBank_(no);return {twk:b.twk.length>0,tiu:b.tiu.length>0,tkp:b.tkp.length>0};}
+// Durasi bawaan dari file Try Out (menit -> detik)
+function toDurDef_(no){const d=toDef_(no),m=d?Math.round(Number(d.durasi)):0;return (m>=1&&m<=600?m:100)*60;}
+// Durasi efektif (detik): snapshot saat peserta mulai > pengaturan admin > bawaan file
+function toDurasi_(no,me){
+  const sv=me?Number(me.durasi):0;if(sv>0)return sv;
+  const adm=(toStatus&&toStatus.durasi)?Number(toStatus.durasi[no]):0;if(adm>0)return adm*60;
+  return toDurDef_(no);
+}
 function toBuildOriginals_(no){
   const bank=toBank_(no),orig=[];
   bank.twk.forEach(d=>orig.push({question:d.q,options:[...d.opt],answer:d.a,isTKP:false,optionScores:null,pembahasan:d.pembahasan||'',sub:d.sub||'',kategori:'TWK'}));
@@ -9197,19 +9232,21 @@ async function toMuat_(){
   toMemuat=false;toRender_();
   toFlush_();
 }
-function toSisaDetik_(me){return Math.floor((me.mulai+TO_DURASI*1000-(Date.now()+toOffset))/1000);}
+function toSisaDetik_(me,no){return Math.floor((me.mulai+toDurasi_(no,me)*1000-(Date.now()+toOffset))/1000);}
 function toCardHtml_(no){
   const st=toStatus,buka=!!(st&&st.kunci&&st.kunci[no]),me=st&&st.saya&&st.saya[no],adm=!!(st&&st.admin);
   const bank=toBank_(no),jml=bank.twk.length+bank.tiu.length+bank.tkp.length;
+  const def=toDef_(no)||{},nama=toNama_(no),kat=toKategori_(no),menit=Math.round(toDurasi_(no,me)/60);
+  const penuh=kat.twk&&kat.tiu&&kat.tkp,tag=[kat.twk?'TWK':'',kat.tiu?'TIU':'',kat.tkp?'TKP':''].filter(Boolean).join(' · ');
   const dataSelesai=(me&&me.selesai)?me:(toSelesaiLokal_(no)?toHasilLokal_(no):null);
   let pill='',sub='',skor='',btns='';
   if(dataSelesai){
     pill='<span class="to-st done">✅ Sudah dikerjakan</span>';
     sub='Tidak bisa dikerjakan lagi, evaluasi tetap tersedia';
-    skor=`<div class="to-skor"><span class="twk">TWK <b>${dataSelesai.twk}</b></span><span class="tiu">TIU <b>${dataSelesai.tiu}</b></span><span class="tkp">TKP <b>${dataSelesai.tkp}</b></span><span class="tot">Total <b>${dataSelesai.skor}</b>/${dataSelesai.max}</span></div>`;
+    skor=`<div class="to-skor">${kat.twk?`<span class="twk">TWK <b>${dataSelesai.twk}</b></span>`:''}${kat.tiu?`<span class="tiu">TIU <b>${dataSelesai.tiu}</b></span>`:''}${kat.tkp?`<span class="tkp">TKP <b>${dataSelesai.tkp}</b></span>`:''}<span class="tot">Total <b>${dataSelesai.skor}</b>/${dataSelesai.max}</span></div>`;
     btns=`<button class="to-btn light" onclick="playSound('menu');toEvaluasi_(${no})">📖 Evaluasi</button><button class="to-btn light" onclick="rkBukaDari_('tryout:${no}')">🏅 Peringkat</button>`;
   }else if(me&&me.mulai){
-    const sisa=toSisaDetik_(me);
+    const sisa=toSisaDetik_(me,no);
     if(sisa>0){
       pill='<span class="to-st prog">⏳ Sedang berjalan</span>';
       sub=`Sisa waktu sekitar ${Math.max(1,Math.ceil(sisa/60))} menit`;
@@ -9232,17 +9269,18 @@ function toCardHtml_(no){
     sub='Menunggu dibuka oleh admin';
     btns='<button class="to-btn pri" disabled>🔒 Belum dibuka</button>';
   }
-  if(adm)btns+=`<button class="to-btn adm" onclick="toToggleKunci_(${no})">${buka?'🔒 Kunci Try Out':'🔓 Buka Try Out'}</button>`;
-  return `<div class="to-card"><div class="to-top"><div class="to-no">${no}</div><div class="to-ttl"><b>Try Out ${no}</b><small>${jml} soal · 100 menit · ${sub}</small></div>${pill}</div>${skor}<div class="to-act">${btns}</div></div>`;
+  if(adm)btns+=`<button class="to-btn adm" onclick="toToggleKunci_(${no})">${buka?'🔒 Kunci Try Out':'🔓 Buka Try Out'}</button><button class="to-btn adm" onclick="toAturWaktu_(${no})">⏱ Atur Waktu</button>`;
+  const lbl=String(def.label||no),lblSt=lbl.length>3?'font-size:12px;':(lbl.length>2?'font-size:15px;':'');
+  return `<div class="to-card"><div class="to-top"><div class="to-no" style="${lblSt}">${rkEsc_(lbl)}</div><div class="to-ttl"><b>${rkEsc_(nama)}</b><small>${penuh?'':tag+' · '}${jml} soal · ${menit} menit · ${sub}</small></div>${pill}</div>${skor}<div class="to-act">${btns}</div></div>`;
 }
 function toRender_(){
   const box=document.getElementById('toList');if(!box)return;
-  const n=toJumlah_();
-  if(!n){box.innerHTML='<div class="to-empty">Belum ada Try Out.</div>';return;}
+  const daftar=toDaftar_();
+  if(!daftar.length){box.innerHTML='<div class="to-empty">Belum ada Try Out.</div>';return;}
   let h='';
   if(!toStatus)h+=toMemuat?'':'<div class="to-note">Status Try Out belum bisa dimuat. Periksa koneksi internet, lalu <a onclick="toMuat_()">muat ulang</a>.</div>';
   else if(toGagal)h+='<div class="to-note">Tidak bisa terhubung ke server, yang tampil adalah status terakhir yang tersimpan. <a onclick="toMuat_()">Coba lagi</a>.</div>';
-  for(let no=n;no>=1;no--)h+=toCardHtml_(no);
+  daftar.forEach(no=>{h+=toCardHtml_(no);});
   box.innerHTML=h;
 }
 // Kembali ke aplikasi/tab saat sedang di halaman Try Out: ambil status terbaru (maks. sekali per 15 detik).
@@ -9256,12 +9294,28 @@ document.addEventListener('visibilitychange',()=>{
 async function toToggleKunci_(no){
   const st=toStatus;if(!st||!st.admin)return;
   const buka=!!(st.kunci&&st.kunci[no]);
-  const ok=await appConfirm(buka?`Kunci Try Out ${no}?\n\nPeserta yang belum memulai tidak bisa mengerjakannya. Peserta yang sudah memulai tetap bisa menyelesaikan.`:`Buka Try Out ${no} untuk SEMUA peserta?`,{tone:'question',title:buka?'Kunci Try Out?':'Buka Try Out?',ok:buka?'Ya, Kunci':'Ya, Buka',cancel:'Batal',esc:true});
+  const ok=await appConfirm(buka?`Kunci ${toNama_(no)}?\n\nPeserta yang belum memulai tidak bisa mengerjakannya. Peserta yang sudah memulai tetap bisa menyelesaikan.`:`Buka ${toNama_(no)} untuk SEMUA peserta?`,{tone:'question',title:buka?'Kunci Try Out?':'Buka Try Out?',ok:buka?'Ya, Kunci':'Ya, Buka',cancel:'Batal',esc:true});
   if(!ok)return;
   let r=null;
   try{r=await rkPost_({aksi:'tryoutkunci',id:getLoggedInId(),no:no,terbuka:!buka},20000);}catch(e){}
   if(r&&r.ok){st.kunci=st.kunci||{};st.kunci[no]=!!r.terbuka;toLsSet_(toKey_('status'),st);playSound('select');toRender_();}
   else appAlert(r&&r.error==='HANYA_ADMIN'?'Hanya admin yang bisa membuka atau mengunci Try Out.':'Gagal menyimpan status Try Out. Periksa koneksi lalu coba lagi.',{tone:'warn',title:'Gagal'});
+}
+// ---- admin: atur waktu pengerjaan (menit) ----
+async function toAturWaktu_(no){
+  const st=toStatus;if(!st||!st.admin)return;
+  const cur=(st.durasi&&Number(st.durasi[no])>0)?Number(st.durasi[no]):0;
+  const def=Math.round(toDurDef_(no)/60);
+  const v=await appPrompt(`Atur waktu pengerjaan ${toNama_(no)} (menit, 1–600).\n\nKosongkan untuk memakai waktu bawaan (${def} menit). Perubahan hanya berlaku untuk peserta yang BELUM memulai; yang sedang mengerjakan tetap memakai waktu awalnya.`,{title:'Atur Waktu Try Out',ok:'Simpan',cancel:'Batal',value:cur||'',placeholder:String(def),type:'number',min:1,max:600});
+  if(v===null)return;
+  const txt=String(v).trim();let menit=0;
+  if(txt!==''){menit=Math.round(Number(txt));if(!(menit>=1&&menit<=600)){appAlert('Masukkan angka antara 1 dan 600 menit.',{tone:'warn',title:'Waktu Tidak Valid'});return;}}
+  let r=null;
+  try{r=await rkPost_({aksi:'tryoutdurasi',id:getLoggedInId(),no:no,menit:menit},20000);}catch(e){}
+  if(r&&r.ok){
+    st.durasi=st.durasi||{};if(Number(r.menit)>0)st.durasi[no]=Number(r.menit);else delete st.durasi[no];
+    toLsSet_(toKey_('status'),st);playSound('select');toRender_();
+  }else appAlert(r&&r.error==='HANYA_ADMIN'?'Hanya admin yang bisa mengatur waktu Try Out.':'Gagal menyimpan waktu Try Out. Periksa koneksi lalu coba lagi.',{tone:'warn',title:'Gagal'});
 }
 // ---- mulai / lanjutkan ----
 async function toMulai_(no){
@@ -9271,13 +9325,13 @@ async function toMulai_(no){
   const me=toStatus&&toStatus.saya&&toStatus.saya[no];
   const lanjut=!!(me&&me.mulai&&!me.selesai);
   if(!lanjut){
-    const ok=await appConfirm(`Try Out ${no} hanya bisa dikerjakan SATU KALI.\n\nWaktu 100 menit tidak bisa dijeda dan tetap berjalan walau aplikasi ditutup. Mulai sekarang?`,{tone:'warn',title:`Mulai Try Out ${no}?`,ok:'Ya, Mulai',cancel:'Batal',esc:true});
+    const ok=await appConfirm(`${toNama_(no)} hanya bisa dikerjakan SATU KALI.\n\nWaktu ${Math.round(toDurasi_(no,me)/60)} menit tidak bisa dijeda dan tetap berjalan walau aplikasi ditutup. Mulai sekarang?`,{tone:'warn',title:`Mulai ${toNama_(no)}?`,ok:'Ya, Mulai',cancel:'Batal',esc:true});
     if(!ok)return;
   }
   if(navigator.onLine===false){appAlert('Perlu koneksi internet untuk memulai Try Out.',{tone:'warn',title:'Tidak Ada Internet'});return;}
   playSound('start');
   let r=null;
-  try{r=await rkPost_({aksi:'tryoutmulai',id:getLoggedInId(),no:no},20000);}catch(e){}
+  try{r=await rkPost_({aksi:'tryoutmulai',id:getLoggedInId(),no:no,durasiDef:Math.round(toDurDef_(no)/60)},20000);}catch(e){}
   if(!r){appAlert('Server tidak merespons. Coba lagi sebentar.',{tone:'warn',title:'Gagal Memulai'});return;}
   if(!r.ok){
     if(r.error==='TERKUNCI')appAlert('Try Out ini masih terkunci. Tunggu sampai dibuka oleh admin.',{tone:'warn',title:'Try Out Terkunci'});
@@ -9286,10 +9340,13 @@ async function toMulai_(no){
     toMuat_();return;
   }
   toOffset=(Number(r.now)||Date.now())-Date.now();
-  toMulaiQuiz_(no,Number(r.mulai));
+  const durSv=Number(r.durasi)>0?Number(r.durasi):toDurasi_(no,me);
+  if(toStatus){toStatus.saya=toStatus.saya||{};toStatus.saya[no]=Object.assign({},toStatus.saya[no],{mulai:Number(r.mulai),selesai:false,durasi:durSv});}
+  toMulaiQuiz_(no,Number(r.mulai),durSv);
 }
-function toMulaiQuiz_(no,mulai){
-  const sisa=Math.floor((mulai+TO_DURASI*1000-(Date.now()+toOffset))/1000);
+function toMulaiQuiz_(no,mulai,durasi){
+  const dur=Number(durasi)>0?Number(durasi):toDurasi_(no);toDurAktif=dur;
+  const sisa=Math.floor((mulai+dur*1000-(Date.now()+toOffset))/1000);
   if(timerInterval){clearInterval(timerInterval);timerInterval=null;}
   originals=toBuildOriginals_(no);
   questions=originals.map(q=>({question:q.question,options:[...q.options],answer:q.answer,isTKP:q.isTKP,optionScores:q.optionScores?[...q.optionScores]:null,pembahasan:q.pembahasan,sub:q.sub,kategori:q.kategori}));
@@ -9303,7 +9360,7 @@ function toMulaiQuiz_(no,mulai){
   tryoutNo=no;toMulaiTs=mulai;toDeadline=Date.now()+Math.max(0,sisa)*1000;
   timeLeft=Math.max(0,sisa);simulasiMode=true;activeSet=0;quizSource='tryout';katMode=null;reviewMode=null;lastReviewMode=null;lastReviewKat=null;
   document.getElementById('evaluasiPanel').style.display='none';document.getElementById('btnCloseEval').style.display='none';
-  document.getElementById('quizTitle').textContent=`⏰ Try Out ${no}`;
+  document.getElementById('quizTitle').textContent=`⏰ ${toNama_(no)}`;
   goTo('quizPage');loadQuestion();updateGrid();
   const td=document.getElementById('timerDisplay'),tb=document.getElementById('timerBadge');
   td.style.display='';tb.style.display='none';
@@ -9320,7 +9377,7 @@ function toJawabArr_(){
   });
 }
 function toSelesai_(no,s){
-  const waktu=Math.min(TO_DURASI,Math.max(0,Math.round((Date.now()+toOffset-toMulaiTs)/1000)));
+  const waktu=Math.min(toDurAktif||TO_DURASI,Math.max(0,Math.round((Date.now()+toOffset-toMulaiTs)/1000)));
   const h={no:no,skor:s.total,max:s.mTot,twk:s.twk,tiu:s.tiu,tkp:s.tkp,jawab:toJawabArr_(),waktu:waktu,t:Date.now()};
   toLsSet_(toKey_('hasil',no),h);
   try{localStorage.setItem(toKey_('selesai',no),'1');localStorage.removeItem(toKey_('prog',no));}catch(e){}
@@ -9365,7 +9422,7 @@ function toTampilHasil_(boxId,h){
       if(r.rank){
         const ic=emo(r.rank===1?'🥇':r.rank===2?'🥈':r.rank===3?'🥉':'🏅');
         box.className='rk-res';
-        box.innerHTML=`${ic} Peringkat kamu <b>#${r.rank}</b> dari <b>${r.total}</b> peserta<br><span style="font-weight:600;">Skor Try Out ${h.no}: ${h.skor}</span> · <a onclick="rkBukaDari_('tryout:${h.no}')">Lihat papan peringkat</a>`;
+        box.innerHTML=`${ic} Peringkat kamu <b>#${r.rank}</b> dari <b>${r.total}</b> peserta<br><span style="font-weight:600;">Skor ${rkEsc_(toNama_(h.no))}: ${h.skor}</span> · <a onclick="rkBukaDari_('tryout:${h.no}')">Lihat papan peringkat</a>`;
       }else box.textContent='✅ Hasil tersimpan.';
     }else{
       box.className='rk-res off';
@@ -9390,8 +9447,10 @@ function toEvaluasi_(no){
     else{answers.push(j);scores.push(null);}
   });
   const bank=toBank_(no);
-  const summary=`<div class="score-summary-row"><span class="score-pill twk"><span class="ic-inline">${IMAGES.icon_twkm}</span> ${src.twk}/${bank.twk.length*5}</span><span class="score-pill tiu"><span class="ic-inline">${IMAGES.icon_tium}</span> ${src.tiu}/${bank.tiu.length*5}</span><span class="score-pill tkp"><span class="ic-inline">${IMAGES.icon_tkpm}</span> ${src.tkp}/${src.max-bank.twk.length*5-bank.tiu.length*5}</span><span class="score-pill total">✅ Total ${src.skor}/${src.max}</span></div>`;
-  showEvaluasiFromList(no,null,{eq:eq,answers:answers,scores:scores,title:`📖 Evaluasi Try Out ${no}`,summary:summary,back:'tryoutPage'});
+  const kt=toKategori_(no);
+  const pill=(c,ic,txt)=>`<span class="score-pill ${c}"><span class="ic-inline">${ic}</span> ${txt}</span>`;
+  const summary=`<div class="score-summary-row">${kt.twk?pill('twk',IMAGES.icon_twkm,`${src.twk}/${bank.twk.length*5}`):''}${kt.tiu?pill('tiu',IMAGES.icon_tium,`${src.tiu}/${bank.tiu.length*5}`):''}${kt.tkp?pill('tkp',IMAGES.icon_tkpm,`${src.tkp}/${src.max-bank.twk.length*5-bank.tiu.length*5}`):''}<span class="score-pill total">✅ Total ${src.skor}/${src.max}</span></div>`;
+  showEvaluasiFromList(no,null,{eq:eq,answers:answers,scores:scores,title:`📖 Evaluasi ${toNama_(no)}`,summary:summary,back:'tryoutPage'});
 }
 
 function fmtTime(t){return `${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`;}
@@ -9749,6 +9808,9 @@ function finishQuiz(){
   const toNo=(wasSimulasi&&tryoutNo)?tryoutNo:0;
   let hasilTO=null;
   resultFromTO=!!toNo;
+  const toKat=toNo?toKategori_(toNo):{twk:true,tiu:true,tkp:true};   // kategori yang ada di Try Out ini (Try Out khusus TIU dsb.)
+  const toPartial=!!toNo&&!(toKat.twk&&toKat.tiu&&toKat.tkp);
+  const PG=toNo?Object.assign({},PASSING,(toDef_(toNo)||{}).passing||{}):PASSING;   // passing grade bisa diganti per Try Out (opsi "passing" di file soal)
   const isReview=!!reviewMode;
   const isKat=!!katMode&&!wasSimulasi&&!isReview;
   const curKat=katMode;
@@ -9772,9 +9834,10 @@ function finishQuiz(){
     reviewMode=null;
   } else if(wasSimulasi){
     const simuCount=(parseInt(localStorage.getItem('simulasiCount')||'0'))+1;localStorage.setItem('simulasiCount',simuCount);
-    const simuLulus=s.twk>=PASSING.TWK&&s.tiu>=PASSING.TIU&&s.tkp>=PASSING.TKP;
-    localStorage.setItem('simulasi_last',JSON.stringify({twk:s.twk,tiu:s.tiu,tkp:s.tkp,total:s.total,lulus:simuLulus}));
-    if(simuLulus){const b=(parseInt(localStorage.getItem('simulasiLulusBerturut')||'0'))+1;localStorage.setItem('simulasiLulusBerturut',b);}
+    const simuLulus=(!toKat.twk||s.twk>=PG.TWK)&&(!toKat.tiu||s.tiu>=PG.TIU)&&(!toKat.tkp||s.tkp>=PG.TKP);
+    if(!toPartial)localStorage.setItem('simulasi_last',JSON.stringify({twk:s.twk,tiu:s.tiu,tkp:s.tkp,total:s.total,lulus:simuLulus}));
+    if(toPartial){/* Try Out parsial tidak memengaruhi statistik simulasi penuh */}
+    else if(simuLulus){const b=(parseInt(localStorage.getItem('simulasiLulusBerturut')||'0'))+1;localStorage.setItem('simulasiLulusBerturut',b);}
     else{localStorage.setItem('simulasiLulusBerturut','0');}
     simulasiMode=false;
     if(toNo){hasilTO=toSelesai_(toNo,s);tryoutNo=0;toDeadline=0;}
@@ -9793,11 +9856,11 @@ function finishQuiz(){
   }
   scheduleProgressSync();
   const mTWK=s.mTWK||150,mTIU=s.mTIU||175,mTKP=s.mTKP||225,mTot=s.mTot||(mTWK+mTIU+mTKP);
-  document.getElementById('resultSubtitle').textContent=isReview?(curReviewMode==='wrong'?'🔁 Latihan Ulang - Soal Salah':'🔖 Latihan Ulang - Bookmark'):(wasSimulasi?(toNo?`⏰ Hasil Try Out ${toNo}`:'⏰ Hasil Try Out'):(isKat?`📝 ${curKat.kat} - Paket ${curKat.id}`:`📝 Latihan SKD Paket ${activeSet}`));
+  document.getElementById('resultSubtitle').textContent=isReview?(curReviewMode==='wrong'?'🔁 Latihan Ulang - Soal Salah':'🔖 Latihan Ulang - Bookmark'):(wasSimulasi?(toNo?`⏰ Hasil ${toNama_(toNo)}`:'⏰ Hasil Try Out'):(isKat?`📝 ${curKat.kat} - Paket ${curKat.id}`:`📝 Latihan SKD Paket ${activeSet}`));
   document.getElementById('resTotalScore').textContent=s.total;
   document.getElementById('resPct').textContent=`dari ${mTot} poin (${s.persen}%)`;
-  document.getElementById('scoreDetail').innerHTML=isKat?`<h3>📊 Detail Skor</h3><table class="result-table"><tr><td><span class="ic-inline">${IMAGES['icon_'+curKat.kat.toLowerCase()+'m']}${curKat.kat}</span></td><td><strong>${s[curKat.kat.toLowerCase()]}</strong> / ${s['m'+curKat.kat]}</td></tr></table>`:`<h3>📊 Detail Skor</h3><table class="result-table"><tr><td><span class="ic-inline">${IMAGES.icon_twkm}TWK</span></td><td><strong>${s.twk}</strong> / ${mTWK}</td></tr><tr><td><span class="ic-inline">${IMAGES.icon_tium}TIU</span></td><td><strong>${s.tiu}</strong> / ${mTIU}</td></tr><tr><td><span class="ic-inline">${IMAGES.icon_tkpm}TKP</span></td><td><strong>${s.tkp}</strong> / ${mTKP}</td></tr><tr><td><strong>✅ TOTAL</strong></td><td><strong>${s.total}</strong> / ${mTot}</td></tr></table>`;
-  const pass={twk:s.twk>=PASSING.TWK,tiu:s.tiu>=PASSING.TIU,tkp:s.tkp>=PASSING.TKP};pass.all=isKat?pass[curKat.kat.toLowerCase()]:(pass.twk&&pass.tiu&&pass.tkp);
+  document.getElementById('scoreDetail').innerHTML=isKat?`<h3>📊 Detail Skor</h3><table class="result-table"><tr><td><span class="ic-inline">${IMAGES['icon_'+curKat.kat.toLowerCase()+'m']}${curKat.kat}</span></td><td><strong>${s[curKat.kat.toLowerCase()]}</strong> / ${s['m'+curKat.kat]}</td></tr></table>`:`<h3>📊 Detail Skor</h3><table class="result-table">${toKat.twk?`<tr><td><span class="ic-inline">${IMAGES.icon_twkm}TWK</span></td><td><strong>${s.twk}</strong> / ${mTWK}</td></tr>`:''}${toKat.tiu?`<tr><td><span class="ic-inline">${IMAGES.icon_tium}TIU</span></td><td><strong>${s.tiu}</strong> / ${mTIU}</td></tr>`:''}${toKat.tkp?`<tr><td><span class="ic-inline">${IMAGES.icon_tkpm}TKP</span></td><td><strong>${s.tkp}</strong> / ${mTKP}</td></tr>`:''}<tr><td><strong>✅ TOTAL</strong></td><td><strong>${s.total}</strong> / ${mTot}</td></tr></table>`;
+  const pass={twk:s.twk>=PG.TWK,tiu:s.tiu>=PG.TIU,tkp:s.tkp>=PG.TKP};pass.all=isKat?pass[curKat.kat.toLowerCase()]:((!toKat.twk||pass.twk)&&(!toKat.tiu||pass.tiu)&&(!toKat.tkp||pass.tkp));
   const bannerEl=document.getElementById('passBanner');
   if(isReview){
     document.getElementById('pgGrid').innerHTML=`<div class="pg-card pass" style="grid-column:1/-1;"><span class="ic-inline">${curReviewMode==='wrong'?'🔁':'🔖'}</span><span class="pg-score">${curReviewMode==='wrong'?(masteredCount>0?`${masteredCount} soal dikuasai & dihapus dari daftar!`:'Terus berlatih sampai semua soal dikuasai.'):'Sesi review bookmark selesai.'}<strong></strong></span></div>`;
@@ -9813,11 +9876,11 @@ function finishQuiz(){
     setTimeout(()=>playSound(pass.all?'skor_lulus':'skor_gagal'),600);
   } else {
     document.getElementById('pgGrid').innerHTML=`
-      <div class="pg-card ${pass.twk?'pass':'fail'}"><span class="ic-inline">${IMAGES.icon_twkm}TWK</span><span class="pg-score">${s.twk}/${PASSING.TWK}<strong>${pass.twk?'✅ Lulus':'❌ Gagal'}</strong></span></div>
-      <div class="pg-card ${pass.tiu?'pass':'fail'}"><span class="ic-inline">${IMAGES.icon_tium}TIU</span><span class="pg-score">${s.tiu}/${PASSING.TIU}<strong>${pass.tiu?'✅ Lulus':'❌ Gagal'}</strong></span></div>
-      <div class="pg-card ${pass.tkp?'pass':'fail'}"><span class="ic-inline">${IMAGES.icon_tkpm}TKP</span><span class="pg-score">${s.tkp}/${PASSING.TKP}<strong>${pass.tkp?'✅ Lulus':'❌ Gagal'}</strong></span></div>`;
+      ${toKat.twk?`<div class="pg-card ${pass.twk?'pass':'fail'}"><span class="ic-inline">${IMAGES.icon_twkm}TWK</span><span class="pg-score">${s.twk}/${PG.TWK}<strong>${pass.twk?'✅ Lulus':'❌ Gagal'}</strong></span></div>`:''}
+      ${toKat.tiu?`<div class="pg-card ${pass.tiu?'pass':'fail'}"><span class="ic-inline">${IMAGES.icon_tium}TIU</span><span class="pg-score">${s.tiu}/${PG.TIU}<strong>${pass.tiu?'✅ Lulus':'❌ Gagal'}</strong></span></div>`:''}
+      ${toKat.tkp?`<div class="pg-card ${pass.tkp?'pass':'fail'}"><span class="ic-inline">${IMAGES.icon_tkpm}TKP</span><span class="pg-score">${s.tkp}/${PG.TKP}<strong>${pass.tkp?'✅ Lulus':'❌ Gagal'}</strong></span></div>`:''}`;
     bannerEl.className=`pass-banner ${pass.all?'pass':'fail'}`;
-    bannerEl.textContent=pass.all?'🎉 SELAMAT! Anda LULUS Passing Grade SKD!':'⚠️ Belum lulus passing grade. Terus semangat berlatih!';
+    bannerEl.textContent=toPartial?(pass.all?'🎉 Bagus! Skor sudah di atas passing grade.':'⚠️ Skor belum mencapai passing grade. Terus semangat berlatih!'):(pass.all?'🎉 SELAMAT! Anda LULUS Passing Grade SKD!':'⚠️ Belum lulus passing grade. Terus semangat berlatih!');
     playSound(pass.all?'finish':'wrong');
     setTimeout(()=>playSound(pass.all?'skor_lulus':'skor_gagal'),600);
   }
@@ -9840,7 +9903,7 @@ if(isReview){
   addNotif('📝', `Paket ${activeSet} Selesai`,
     `Skor: ${s.total}/${s.mTot} · TWK:${s.twk} TIU:${s.tiu} TKP:${s.tkp}`);
 } else {
-  addNotif('⏰', toNo?`Try Out ${toNo} Selesai`:'Try Out Selesai',
+  addNotif('⏰', toNo?`${toNama_(toNo)} Selesai`:'Try Out Selesai',
     `Skor: ${s.total} · ${pass.all?'✅ Lulus PG':'❌ Belum lulus PG'}`);
 }
   checkNewAchievements();

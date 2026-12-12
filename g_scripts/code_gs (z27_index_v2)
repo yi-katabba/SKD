@@ -103,7 +103,7 @@ function doPost(e) {
   // tabrakan pas update baris yang sama). Operasi baca (login) SENGAJA tidak
   // pakai lock -- biar login peserta lain tidak ikut ngantre gara-gara ada
   // yang lain sedang ganti akun.
-  const AKSI_PERLU_LOCK = ['gantiakun', 'kirimskor', 'setnama', 'tryoutkunci', 'tryoutmulai', 'tryoutselesai'];
+  const AKSI_PERLU_LOCK = ['gantiakun', 'kirimskor', 'setnama', 'tryoutkunci', 'tryoutdurasi', 'tryoutmulai', 'tryoutselesai'];
 
   if (AKSI_PERLU_LOCK.includes(aksi)) {
     const lock = LockService.getScriptLock();
@@ -133,6 +133,7 @@ function routeAksi_(aksi, body) {
   if (aksi === 'setnama') return setNama_(body);
   if (aksi === 'tryoutstatus') return tryoutStatus_(body);
   if (aksi === 'tryoutkunci') return tryoutKunci_(body);
+  if (aksi === 'tryoutdurasi') return tryoutDurasi_(body);
   if (aksi === 'tryoutmulai') return tryoutMulai_(body);
   if (aksi === 'tryoutselesai') return tryoutSelesai_(body);
   return jsonOut_({ ok: false, error: 'Aksi tidak dikenal.' });
@@ -463,19 +464,25 @@ function simpanSkorPeringkat_(baru) {
    - Setelah selesai peserta tidak bisa mulai lagi, tetapi jawabannya tetap
      tersimpan di sheet "TryOutPeserta" sehingga evaluasi bisa dibuka lagi
      dari perangkat mana pun.
-   Sheet "TryOutKunci"   : no | terbuka | updatedAt | oleh
-   Sheet "TryOutPeserta" : no | id | mulai | selesai | skor | max | twk | tiu | tkp | waktu | jawab
+   - Waktu pengerjaan bisa diatur admin per Try Out (aksi "tryoutdurasi", menit).
+     Kalau admin tidak mengatur, dipakai durasi bawaan dari file Try Out di
+     aplikasi (dikirim klien sebagai "durasiDef"), dan kalau itu pun tidak ada: 100 menit.
+     Durasi di-SNAPSHOT ke baris peserta saat ia mulai, jadi mengubah waktu
+     hanya berlaku untuk peserta yang belum memulai.
+   Sheet "TryOutKunci"   : no | terbuka | updatedAt | oleh | durasi (menit; kosong = bawaan)
+   Sheet "TryOutPeserta" : no | id | mulai | selesai | skor | max | twk | tiu | tkp | waktu | jawab | durasi (detik)
    (Kedua sheet dibuat otomatis saat pertama dipakai.)
 ============================================================ */
 const ID_ADMIN_ = ['p01', 'p02'];   // samakan dengan akun admin di daftar-pengguna.js
-const TO_DURASI_DETIK_ = 6000;      // 100 menit
+const TO_DURASI_DETIK_ = 6000;      // 100 menit = durasi cadangan terakhir
 
 function adminTO_(id) { return ID_ADMIN_.indexOf(String(id).trim()) !== -1; }
 
 function getTOKunciSheet_() {
   const ss = SpreadsheetApp.openById(SHEET_ID_USERS);
   let sh = ss.getSheetByName(SHEET_NAME_TO_KUNCI);
-  if (!sh) { sh = ss.insertSheet(SHEET_NAME_TO_KUNCI); sh.appendRow(['no', 'terbuka', 'updatedAt', 'oleh']); }
+  if (!sh) { sh = ss.insertSheet(SHEET_NAME_TO_KUNCI); sh.appendRow(['no', 'terbuka', 'updatedAt', 'oleh', 'durasi']); }
+  else if (!String(sh.getRange(1, 5).getValue() || '')) sh.getRange(1, 5).setValue('durasi');   // upgrade sheet lama
   return sh;
 }
 function getTOPesertaSheet_() {
@@ -483,8 +490,8 @@ function getTOPesertaSheet_() {
   let sh = ss.getSheetByName(SHEET_NAME_TO_PESERTA);
   if (!sh) {
     sh = ss.insertSheet(SHEET_NAME_TO_PESERTA);
-    sh.appendRow(['no', 'id', 'mulai', 'selesai', 'skor', 'max', 'twk', 'tiu', 'tkp', 'waktu', 'jawab']);
-  }
+    sh.appendRow(['no', 'id', 'mulai', 'selesai', 'skor', 'max', 'twk', 'tiu', 'tkp', 'waktu', 'jawab', 'durasi']);
+  } else if (!String(sh.getRange(1, 12).getValue() || '')) sh.getRange(1, 12).setValue('durasi');   // upgrade sheet lama
   return sh;
 }
 function noTO_(v) {
@@ -497,6 +504,17 @@ function bacaKunciTO_() {
   for (let i = 1; i < data.length; i++) {
     const no = noTO_(data[i][0]);
     if (no) map[no] = (data[i][1] === true || String(data[i][1]).toLowerCase() === 'true');
+  }
+  return map;
+}
+// Durasi yang diatur admin per Try Out: { no: menit } (hanya yang diisi)
+function bacaDurasiTO_() {
+  const data = getTOKunciSheet_().getDataRange().getValues();
+  const map = {};
+  for (let i = 1; i < data.length; i++) {
+    const no = noTO_(data[i][0]);
+    const m = Number(data[i][4]);
+    if (no && isFinite(m) && m >= 1 && m <= 600) map[no] = Math.round(m);
   }
   return map;
 }
@@ -514,7 +532,9 @@ function ringkasTO_(row, termasukJawaban) {
     selesai: !!selesai,
     skor: Number(row[4]) || 0, max: Number(row[5]) || 0,
     twk: Number(row[6]) || 0, tiu: Number(row[7]) || 0, tkp: Number(row[8]) || 0,
-    waktu: Number(row[9]) || 0
+    waktu: Number(row[9]) || 0,
+    // durasi (detik) yang berlaku untuk peserta ini; baris lama tanpa snapshot = 100 menit (aturan awal)
+    durasi: Number(row[11]) || TO_DURASI_DETIK_
   };
   if (termasukJawaban && selesai) {
     try { o.jawab = JSON.parse(String(row[10] || '[]')); } catch (e) { o.jawab = []; }
@@ -533,7 +553,7 @@ function tryoutStatus_(body) {
     if (String(data[i][1]).trim() !== id) continue;
     saya[Number(data[i][0])] = ringkasTO_(data[i], true);
   }
-  return jsonOut_({ ok: true, admin: adminTO_(id), kunci: kunci, saya: saya, now: Date.now() });
+  return jsonOut_({ ok: true, admin: adminTO_(id), kunci: kunci, durasi: bacaDurasiTO_(), saya: saya, now: Date.now() });
 }
 
 // Admin membuka / mengunci Try Out.
@@ -553,6 +573,25 @@ function tryoutKunci_(body) {
   return jsonOut_({ ok: true, no: no, terbuka: buka });
 }
 
+// Admin mengatur waktu pengerjaan (menit). menit = 0 / kosong -> kembali ke durasi bawaan.
+function tryoutDurasi_(body) {
+  const id = String(body.id || '').trim();
+  const no = noTO_(body.no);
+  if (!adminTO_(id)) return jsonOut_({ ok: false, error: 'HANYA_ADMIN' });
+  if (!no) return jsonOut_({ ok: false, error: 'Nomor Try Out tidak valid.' });
+  let menit = Math.round(Number(body.menit));
+  if (!isFinite(menit) || menit < 0 || menit > 600) return jsonOut_({ ok: false, error: 'Waktu harus 1 sampai 600 menit.' });
+  if (menit < 1) menit = 0;   // 0 = hapus pengaturan
+  const sh = getTOKunciSheet_();
+  const data = sh.getDataRange().getValues();
+  const now = new Date().toISOString();
+  let baris = -1;
+  for (let i = 1; i < data.length; i++) { if (Number(data[i][0]) === no) { baris = i + 1; break; } }
+  if (baris === -1) sh.appendRow([no, false, now, id, menit || '']);   // baru: tetap TERKUNCI sampai admin membukanya
+  else { sh.getRange(baris, 3, 1, 2).setValues([[now, id]]); sh.getRange(baris, 5).setValue(menit || ''); }
+  return jsonOut_({ ok: true, no: no, menit: menit });
+}
+
 // Peserta mulai mengerjakan. Hanya sekali per Try Out.
 function tryoutMulai_(body) {
   const id = String(body.id || '').trim();
@@ -567,12 +606,19 @@ function tryoutMulai_(body) {
   if (baris !== -1) {
     const r = ringkasTO_(data[baris - 1], false);
     if (r.selesai) return jsonOut_({ ok: false, error: 'SUDAH_SELESAI' });
-    // sudah mulai tapi belum selesai -> lanjutkan dengan waktu mulai yang sama
-    return jsonOut_({ ok: true, mulai: r.mulai, now: now, lanjut: true });
+    // sudah mulai tapi belum selesai -> lanjutkan dengan waktu mulai & durasi yang sama
+    return jsonOut_({ ok: true, mulai: r.mulai, now: now, lanjut: true, durasi: r.durasi });
   }
   if (!bacaKunciTO_()[no]) return jsonOut_({ ok: false, error: 'TERKUNCI' });
-  sh.appendRow([no, id, now, '', '', '', '', '', '', '', '']);
-  return jsonOut_({ ok: true, mulai: now, now: now, lanjut: false });
+  // durasi: pengaturan admin > bawaan dari file Try Out (dikirim klien) > 100 menit
+  let durMenit = bacaDurasiTO_()[no];
+  if (!durMenit) {
+    const d = Math.round(Number(body.durasiDef));
+    durMenit = (isFinite(d) && d >= 1 && d <= 600) ? d : (TO_DURASI_DETIK_ / 60);
+  }
+  const durasi = durMenit * 60;
+  sh.appendRow([no, id, now, '', '', '', '', '', '', '', '', durasi]);
+  return jsonOut_({ ok: true, mulai: now, now: now, lanjut: false, durasi: durasi });
 }
 
 // Peserta selesai: simpan jawaban + skor, lalu masukkan ke peringkat (key "tryout:N").
@@ -598,7 +644,7 @@ function tryoutSelesai_(body) {
   const twk = angka_(body.twk, 0, 100000, 0), tiu = angka_(body.tiu, 0, 100000, 0), tkp = angka_(body.tkp, 0, 100000, 0);
   const skor = angka_(body.skor, 0, max || 100000, 0);
   // waktu pengerjaan dihitung di server (bukan dari klien), maksimal sama dengan durasi ujian
-  const waktu = Math.round(Math.min(TO_DURASI_DETIK_, Math.max(0, (Date.now() - lama.mulai) / 1000)));
+  const waktu = Math.round(Math.min(lama.durasi, Math.max(0, (Date.now() - lama.mulai) / 1000)));
   let jawab = [];
   if (Array.isArray(body.jawab)) {
     jawab = body.jawab.slice(0, 400).map(function (v) {

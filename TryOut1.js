@@ -1,8 +1,8 @@
-// TryOut1.js - Soal Try Out 1
-// Cara menambah Try Out baru: salin file ini jadi TryOut2.js, ganti nama variabel di bawah jadi "tryout2",
-// isi soalnya, lalu tambahkan <script src="TryOut2.js"></script> di index.html (setelah TryOut1.js).
-// Struktur isi sama persis dengan paketN.js (twk / tiu / tkp). Nomor Try Out dihitung otomatis.
-// Try Out dikunci/dibuka lewat menu Try Out oleh akun admin (default: terkunci untuk semua peserta).
+// TryOut1.js - Soal Try Out 1 (Try Out lengkap TWK + TIU + TKP)
+// Format "var tryoutN = {...}" ini tetap dikenali otomatis: nomor = N, nama "Try Out N", waktu bawaan 100 menit.
+// Untuk Try Out khusus (mis. TIU saja), nama kustom, atau waktu bawaan lain, lihat petunjuk lengkap di TryOut-TIU.js.
+// Struktur isi sama persis dengan paketN.js (twk / tiu / tkp).
+// Try Out dikunci/dibuka dan waktunya diatur lewat menu Try Out oleh akun admin (default: terkunci untuk semua peserta).
 var tryout1 = {
   twk: [
   { // No 1
