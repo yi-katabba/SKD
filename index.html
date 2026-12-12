@@ -2559,12 +2559,18 @@ html.dark #quizCepatPage .qc-cat-card,html.dark #quizCepatSubPage .qcs-row,html.
 #akunPage .pf-ranknote{background:#E2ECFF;color:var(--blue-dark);border-radius:16px;padding:10px 14px;font-size:12.5px;font-weight:600;}
 #akunPage .pf-ranknote b{color:var(--blue);}
 /* modal ubah profil */
-.modal-box.pf-edit-box{max-width:340px;text-align:left;padding:22px 20px 20px;overflow:visible;}
+.modal-box.pf-edit-box{max-width:340px;text-align:left;padding:0 20px 20px;overflow-x:hidden;overflow-y:auto;max-height:90vh;max-height:90dvh;overscroll-behavior:contain;scrollbar-width:thin;-webkit-overflow-scrolling:touch;}
+.modal-box.pf-edit-box{padding-bottom:0;}
+/* tombol Simpan/Batal tetap di bawah saat isi di-scroll */
+.pf-edit-box.modal-box div.modal-btns{position:sticky;bottom:0;z-index:5;background:#fff;margin:12px -20px 0;width:calc(100% + 40px);padding:12px 20px 20px;border-top:1px solid #EEF2F8;box-sizing:border-box;}
+/* judul "Ubah Profil" tetap di atas saat isi di-scroll */
+.pf-edit-box.modal-box h3:first-child{position:sticky;top:0;z-index:5;background:#fff;margin:0 -20px 4px;width:calc(100% + 40px);padding:22px 20px 12px;border-bottom:1px solid #EEF2F8;}
 .modal-box.pf-edit-box h3,.modal-box.pf-edit-box .modal-btns{padding-left:0;padding-right:0;margin-left:0;margin-right:0;width:100%;}
 .modal-box.pf-edit-box > input{width:100% !important;margin-left:0 !important;margin-right:0 !important;}
 .pf-edit-box .btn-modal-danger{box-shadow:0 6px 16px -6px rgba(21,101,192,.6);}
 .pf-edit-box h3{text-align:center;}
 .pf-edit-lbl{font-size:12px;font-weight:800;color:var(--dark);margin:10px 0 8px;text-transform:uppercase;letter-spacing:.4px;}
+.pf-edit-msg:empty{display:none;}
 .pf-av-grid,.pf-bg-grid,.pf-sh-grid{--pf-vis:5;display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);gap:8px;grid-auto-columns:calc((100% - (var(--pf-vis) - 1)*8px)/var(--pf-vis));
   overflow-x:auto;overflow-y:hidden;position:relative;padding:3px;margin:-3px;scroll-snap-type:x mandatory;scroll-padding:0 3px;
   scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y;user-select:none;-webkit-user-select:none;}
@@ -3871,6 +3877,28 @@ body.on-eval .eval-fab{
 .tm-size.active{border-color:var(--blue-mid);background:#EAF3FE;color:var(--blue);box-shadow:0 0 0 2px rgba(25,118,210,.12);}
 .tm-size:active{transform:scale(.96);}
 .tm-preview{margin-top:12px;padding:14px 16px;border-radius:14px;background:#F8FAFC;color:#334155;font-size:calc(15px * var(--fs-scale-soal));line-height:var(--lh-soal);}
+/* 4 tab pengaturan: Teks | Jarak | Gambar | Lainnya */
+.tm-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:16px;}
+.tm-tab{border:1.5px solid var(--border);background:#fff;border-radius:14px;padding:10px 2px 8px;cursor:pointer;text-align:center;color:#64748b;font-family:inherit;transition:.15s;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;}
+.tm-tab svg{width:22px;height:22px;display:block;}
+.tm-tab span{font-size:11.5px;font-weight:700;line-height:1.1;}
+.tm-tab.on{border-color:var(--blue-mid);background:#EAF3FE;color:var(--blue);box-shadow:0 0 0 2px rgba(25,118,210,.12);}
+.tm-tab:active{transform:scale(.96);}
+.tm-pane{display:none;}
+.tm-pane.on{display:block;animation:tmPaneIn .2s ease;}
+@keyframes tmPaneIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.tm-sec + .tm-sec{margin-top:14px;}
+.tm-sec b.sm{font-size:14.5px;}
+.tm-sec small.sm{margin:2px 0 9px;font-size:12px;}
+.tm-size .ln{display:flex;flex-direction:column;align-items:center;justify-content:center;height:22px;}
+.tm-size .ln i{display:block;width:18px;height:2px;border-radius:1px;background:currentColor;}
+.tm-size .sqi{display:flex;align-items:center;justify-content:center;height:22px;}
+.tm-size .sqi i{display:block;box-sizing:border-box;border:2px solid currentColor;border-radius:3px;}
+.tm-preview.img{display:flex;align-items:flex-end;justify-content:center;gap:14px;text-align:center;}
+.tm-preview.img .imgsz-box.sq{margin:0;width:calc(86px * var(--img-s-soal));}
+.tm-preview.img .imgsz-box.ans{margin:0;}
+.tm-preview.img small{display:block;font-size:10.5px;font-weight:700;color:#64748b;margin-top:4px;}
+.tm-preview.img .imgsz-box{font-size:11px;}
 .tm-done{width:100%;margin-top:16px;padding:15px;border:none;border-radius:16px;background:linear-gradient(135deg,var(--blue),var(--blue-mid));color:#fff;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;}
 .tm-done:active{transform:scale(.98);}
 /* Mode gelap: membalik warna halaman, gambar & ikon berwarna dikembalikan */
@@ -5489,15 +5517,15 @@ html.dark .choice-letter,html.dark #quizPage .choice-letter{background:#1E2338 !
 <div id="pfEditModal" class="modal-backdrop" onclick="if(event.target===this)pfTutupEdit_()">
   <div class="modal-box pf-edit-box">
     <h3>Ubah Profil</h3>
+    <div class="pf-edit-lbl">Nama default</div>
+    <input type="text" class="pf-edit-input" id="pfNamaInput" maxlength="20" placeholder="Ganti Peserta 01" autocomplete="off" onkeydown="if(event.key==='Enter')pfSimpanEdit_()">
+    <div class="pf-edit-msg" id="pfNamaMsg"></div>
     <div class="pf-edit-lbl">Pilih avatar <span class="pf-hint">‹ geser ›</span></div>
     <div class="pf-av-grid" id="pfAvGrid"></div><div class="pf-dots" id="pfAvDots"></div>
     <div class="pf-edit-lbl">Pilih background <span class="pf-hint">‹ geser ›</span></div>
     <div class="pf-bg-grid" id="pfBgGrid"></div><div class="pf-dots" id="pfBgDots"></div>
     <div class="pf-edit-lbl">Bentuk potongan banner <span class="pf-hint">‹ geser ›</span></div>
     <div class="pf-sh-grid" id="pfShGrid"></div><div class="pf-dots" id="pfShDots"></div>
-    <div class="pf-edit-lbl">Nama default</div>
-    <input type="text" class="pf-edit-input" id="pfNamaInput" maxlength="20" placeholder="Ganti Peserta 01" autocomplete="off" onkeydown="if(event.key==='Enter')pfSimpanEdit_()">
-    <div class="pf-edit-msg" id="pfNamaMsg"></div>
     <div class="modal-btns">
       <button class="btn-modal-danger" style="background:var(--blue);" onclick="pfSimpanEdit_()">Simpan</button>
       <button class="btn-modal-cancel" onclick="pfTutupEdit_()">Batal</button>
@@ -5530,7 +5558,7 @@ html.dark .choice-letter,html.dark #quizPage .choice-letter{background:#1E2338 !
 <div id="tampilanModal" class="modal-backdrop" onclick="if(event.target===this)closeTampilan()">
   <div class="tm-box" role="dialog" aria-modal="true" aria-labelledby="tmTitle">
     <div class="tm-head">
-      <div><h3 id="tmTitle">Pengaturan Tampilan</h3><p>Sesuaikan tema dan ukuran teks soal agar nyaman dibaca.</p></div>
+      <div><h3 id="tmTitle">Pengaturan Tampilan</h3><p>Atur tema, teks, jarak, dan gambar soal agar nyaman dibaca.</p></div>
       <button type="button" class="tm-x" onclick="closeTampilan()" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <div class="tm-dark">
@@ -5538,11 +5566,35 @@ html.dark .choice-letter,html.dark #quizPage .choice-letter{background:#1E2338 !
       <div class="tm-dark-t"><b>Mode gelap</b><small id="tmDarkState">Nonaktif</small></div>
       <button type="button" class="tm-switch" id="tmDarkSwitch" role="switch" aria-checked="false" aria-label="Mode gelap" onclick="toggleDarkMode()"><i></i></button>
     </div>
-    <div class="tm-sec">
-      <b>Ukuran teks soal</b>
-      <small>Berlaku untuk teks soal dan pilihan jawaban.</small>
-      <div class="tm-sizes" id="tmSizeRow"><button type="button" class="tm-size" data-scale="0.7"><span class="aa">Aa</span><span class="lb">Sangat Kecil</span></button><button type="button" class="tm-size" data-scale="0.85"><span class="aa">Aa</span><span class="lb">Kecil</span></button><button type="button" class="tm-size" data-scale="1"><span class="aa">Aa</span><span class="lb">Normal</span></button><button type="button" class="tm-size" data-scale="1.15"><span class="aa">Aa</span><span class="lb">Besar</span></button><button type="button" class="tm-size" data-scale="1.3"><span class="aa">Aa</span><span class="lb">Sangat Besar</span></button></div>
-      <div class="tm-preview">Contoh teks soal dengan ukuran ini.</div>
+    <div class="tm-tabs" id="tmTabs" role="tablist"><button type="button" class="tm-tab on" data-tab="teks" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 10 5l6 15M6.2 15h7.6"/></svg><span>Teks</span></button><button type="button" class="tm-tab" data-tab="jarak" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8.5 6.5 12 3l3.5 3.5M8.5 17.5 12 21l3.5-3.5"/><path d="M4 8h2M4 12h2M4 16h2M18 8h2M18 12h2M18 16h2"/></svg><span>Jarak</span></button><button type="button" class="tm-tab" data-tab="gambar" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m4 17 5-5 4 4 2.5-2.5L20 17"/></svg><span>Gambar</span></button></div>
+    <div class="tm-pane on" id="tmPane-teks">
+      <div class="tm-sec">
+        <b>Ukuran teks soal</b>
+        <small>Berlaku untuk teks soal dan pilihan jawaban.</small>
+        <div class="tm-sizes" id="tmSizeRow"><button type="button" class="tm-size" data-scale="0.7"><span class="aa">Aa</span><span class="lb">Sangat Kecil</span></button><button type="button" class="tm-size" data-scale="0.85"><span class="aa">Aa</span><span class="lb">Kecil</span></button><button type="button" class="tm-size" data-scale="1"><span class="aa">Aa</span><span class="lb">Normal</span></button><button type="button" class="tm-size" data-scale="1.15"><span class="aa">Aa</span><span class="lb">Besar</span></button><button type="button" class="tm-size" data-scale="1.3"><span class="aa">Aa</span><span class="lb">Sangat Besar</span></button></div>
+        <div class="tm-preview">Contoh teks soal dengan ukuran ini.</div>
+      </div>
+    </div>
+    <div class="tm-pane" id="tmPane-jarak">
+      <div class="tm-sec">
+        <b>Jarak antar baris</b>
+        <small>Atur kerapatan baris pada teks soal dan pilihan jawaban.</small>
+        <div class="tm-sizes" id="tmLhRow"><button type="button" class="tm-size" data-lh="1.2"><span class="ln" style="gap:1px"><i></i><i></i><i></i></span><span class="lb">Rapat</span></button><button type="button" class="tm-size" data-lh="1.4"><span class="ln" style="gap:2.5px"><i></i><i></i><i></i></span><span class="lb">Agak Rapat</span></button><button type="button" class="tm-size" data-lh="1.65"><span class="ln" style="gap:4px"><i></i><i></i><i></i></span><span class="lb">Normal</span></button><button type="button" class="tm-size" data-lh="1.85"><span class="ln" style="gap:5.5px"><i></i><i></i><i></i></span><span class="lb">Longgar</span></button><button type="button" class="tm-size" data-lh="2.05"><span class="ln" style="gap:7px"><i></i><i></i><i></i></span><span class="lb">X-Longgar</span></button></div>
+        <div class="tm-preview">Contoh teks soal yang cukup panjang agar terlihat beberapa baris. Jarak antar baris mengikuti pilihan di atas supaya nyaman dibaca.</div>
+      </div>
+    </div>
+    <div class="tm-pane" id="tmPane-gambar">
+      <div class="tm-sec">
+        <b class="sm">Ukuran gambar soal</b>
+        <small class="sm">Gambar yang ada di dalam soal.</small>
+        <div class="tm-sizes" id="tmImgSoalRow"><button type="button" class="tm-size" data-scale="0.5"><span class="sqi"><i style="width:7px;height:7px"></i></span><span class="lb">X-Kecil</span></button><button type="button" class="tm-size" data-scale="0.7"><span class="sqi"><i style="width:10px;height:10px"></i></span><span class="lb">Kecil</span></button><button type="button" class="tm-size" data-scale="1"><span class="sqi"><i style="width:13px;height:13px"></i></span><span class="lb">Normal</span></button><button type="button" class="tm-size" data-scale="1.25"><span class="sqi"><i style="width:16px;height:16px"></i></span><span class="lb">Besar</span></button><button type="button" class="tm-size" data-scale="1.5"><span class="sqi"><i style="width:19px;height:19px"></i></span><span class="lb">X-Besar</span></button></div>
+      </div>
+      <div class="tm-sec">
+        <b class="sm">Ukuran gambar jawaban</b>
+        <small class="sm">Gambar yang ada di pilihan jawaban.</small>
+        <div class="tm-sizes" id="tmImgJawabRow"><button type="button" class="tm-size" data-scale="0.5"><span class="sqi"><i style="width:7px;height:7px"></i></span><span class="lb">X-Kecil</span></button><button type="button" class="tm-size" data-scale="0.7"><span class="sqi"><i style="width:10px;height:10px"></i></span><span class="lb">Kecil</span></button><button type="button" class="tm-size" data-scale="1"><span class="sqi"><i style="width:13px;height:13px"></i></span><span class="lb">Normal</span></button><button type="button" class="tm-size" data-scale="1.25"><span class="sqi"><i style="width:16px;height:16px"></i></span><span class="lb">Besar</span></button><button type="button" class="tm-size" data-scale="1.5"><span class="sqi"><i style="width:19px;height:19px"></i></span><span class="lb">X-Besar</span></button></div>
+      </div>
+      <div class="tm-preview img"><div><div class="imgsz-box sq">Soal</div><small>Gambar soal</small></div><div><div class="imgsz-box ans">Jawab</div><small>Gambar jawaban</small></div></div>
     </div>
     <button type="button" class="tm-done" onclick="closeTampilan()">Selesai</button>
   </div>
@@ -8081,6 +8133,7 @@ function syncTampilanUI(){
   if(ntb){const t=on?'Ganti ke mode terang':'Ganti ke mode gelap';ntb.title=t;ntb.setAttribute('aria-label',t);}
   const cur=String(getFontScale('soal'));
   document.querySelectorAll('#tmSizeRow .tm-size').forEach(b=>b.classList.toggle('active',b.dataset.scale===cur));
+  if(typeof window.tmSyncExtra_==='function')window.tmSyncExtra_();
 }
 function applyDarkMode(on){document.documentElement.classList.toggle('dark',!!on);syncTampilanUI();}
 function toggleDarkMode(){
@@ -8148,6 +8201,27 @@ function initLineHeightControls(){
   }
 }
 initLineHeightControls();
+
+// ---- Popup Tampilan: tab Teks | Jarak | Gambar | Lainnya ----
+window.tmSyncExtra_=function(){
+  const mark=function(sel,attr,cur){document.querySelectorAll(sel+' .tm-size').forEach(function(b){b.classList.toggle('active',b.dataset[attr]===String(cur));});};
+  mark('#tmLhRow','lh',getLineHeight());
+  mark('#tmImgSoalRow','scale',getImgScale('soal'));
+  mark('#tmImgJawabRow','scale',getImgScale('jawab'));
+};
+function tmShowTab_(k){
+  document.querySelectorAll('#tmTabs .tm-tab').forEach(function(b){const on=b.dataset.tab===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');});
+  document.querySelectorAll('.tm-pane').forEach(function(p){p.classList.toggle('on',p.id==='tmPane-'+k);});
+}
+(function(){
+  const sv=function(k,v){try{localStorage.setItem(k,v);}catch(e){}};
+  const bind=function(sel,attr,fn){document.querySelectorAll(sel+' .tm-size').forEach(function(btn){btn.addEventListener('click',function(){playSound('select');fn(btn.dataset[attr]);window.tmSyncExtra_();});});};
+  document.querySelectorAll('#tmTabs .tm-tab').forEach(function(b){b.addEventListener('click',function(){playSound('select');tmShowTab_(b.dataset.tab);});});
+  bind('#tmLhRow','lh',function(v){sv('lineHeight_soal',v);applyLineHeight(v);syncLineHeightUI(v);});
+  bind('#tmImgSoalRow','scale',function(v){sv('imgScale_soal',v);applyImgScale('soal',v);syncImgScaleUI('soal',v);});
+  bind('#tmImgJawabRow','scale',function(v){sv('imgScale_jawab',v);applyImgScale('jawab',v);syncImgScaleUI('jawab',v);});
+  window.tmSyncExtra_();
+})();
   
 // ========== TIMER TOGGLE ==========
 function getTimerEnabled(){const v=localStorage.getItem('timerEnabled');return v===null?true:v==='true';}
@@ -10336,7 +10410,7 @@ function showNextAch(){
 // ========== BACKUP & PULIHKAN PROGRES ==========
 // Progres hanya ada di localStorage perangkat ini. Backup = salinan semua kunci progres
 // (bukan sesi login / cache kredensial) dalam satu file JSON atau satu kode teks.
-const BK_RE=/^(skor(TWK|TIU|TKP)_latihan\d+|bestScore_latihan\d+|evalData_latihan\d+|skorKat_(TWK|TIU|TKP)_latihan\d+|evalData_kat_(TWK|TIU|TKP)_\d+|latihanView|katTime_(TWK|TIU|TKP)|paketUlangi_\d+|riwayat_latihan\d+|simulasi_last|simulasiCount|simulasiLulusBerturut|materiOpened|menuVisited|qc(Best|SubBest|TotalSesi|StreakMax|NoWrong|Akurasi90)_\w+|achUnlocked|skd_wrongBank|skd_bookmarkBank|skd_aktivitas_log|skd_studyDays|soundEnabled|timerEnabled|fontScale_\w+|lineHeight_\w+|pfAvatar_\w+|pfBg_\w+)$/;
+const BK_RE=/^(skor(TWK|TIU|TKP)_latihan\d+|bestScore_latihan\d+|evalData_latihan\d+|skorKat_(TWK|TIU|TKP)_latihan\d+|evalData_kat_(TWK|TIU|TKP)_\d+|latihanView|katTime_(TWK|TIU|TKP)|paketUlangi_\d+|riwayat_latihan\d+|simulasi_last|simulasiCount|simulasiLulusBerturut|materiOpened|menuVisited|qc(Best|SubBest|TotalSesi|StreakMax|NoWrong|Akurasi90)_\w+|achUnlocked|skd_wrongBank|skd_bookmarkBank|skd_aktivitas_log|skd_studyDays|soundEnabled|timerEnabled|fontScale_\w+|lineHeight_\w+|imgScale_\w+|pfAvatar_\w+|pfBg_\w+)$/;
 const BK_PREFIX='SKDBACKUP1:';
 const BK_LAST_KEY='skd_lastBackup';
 function bkCollect(){const d={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(BK_RE.test(k))d[k]=localStorage.getItem(k);}return d;}
