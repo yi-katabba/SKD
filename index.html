@@ -4100,29 +4100,6 @@ html.dark .choice-letter,html.dark #quizPage .choice-letter{background:#1E2338 !
   :is(#sidebar,#evalSidebar) .sidebar-header::after{
     content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#FF5470,#E11D48);
   }
-  :is(#sidebar,#evalSidebar) .soal-grid{gap:10px;padding:16px 14px;}
-  :is(#sidebar,#evalSidebar) .grid-soal{
-    --bar1:#FB7185;--bar2:#E11D48;
-    position:relative;overflow:hidden;isolation:isolate;border-radius:14px;
-    border:1px solid color-mix(in srgb,var(--bar1) 38%,#fff) !important;
-    background:linear-gradient(180deg,color-mix(in srgb,var(--bar1) 9%,#fff),color-mix(in srgb,var(--bar1) 3%,#fff)) !important;
-    color:var(--bar2) !important;font-weight:800;
-    box-shadow:0 6px 14px -8px color-mix(in srgb,var(--bar2) 45%,transparent),0 1px 2px rgba(30,41,80,.05);
-  }
-  :is(#sidebar,#evalSidebar) .grid-soal::before{
-    content:"";position:absolute;left:-60%;top:-80%;width:125%;height:125%;border-radius:50%;z-index:-1;pointer-events:none;
-    background:linear-gradient(150deg,color-mix(in srgb,var(--bar1) 55%,#fff),color-mix(in srgb,var(--bar1) 16%,#fff) 72%,transparent);
-  }
-  :is(#sidebar,#evalSidebar) .grid-soal.answered{--bar1:#4ADE9C;--bar2:#16A877;color:#0E7C5A !important;}
-  :is(#sidebar,#evalSidebar) .grid-soal.active{
-    --bar1:#3B82F6;--bar2:#2563EB;
-    background:linear-gradient(135deg,#2F6BFF,#5AA2FF) !important;border-color:transparent !important;color:#fff !important;
-    box-shadow:0 0 0 3px rgba(37,99,235,.25),0 10px 18px -8px rgba(37,99,235,.7);
-  }
-  :is(#sidebar,#evalSidebar) .grid-soal.active::before{display:none;}
-  :is(#sidebar,#evalSidebar) .grid-soal::after{bottom:5px;width:16px;height:4px;}
-  :is(#sidebar,#evalSidebar) .grid-soal.answered::after{background:currentColor;opacity:.55;}
-  :is(#sidebar,#evalSidebar) .grid-soal.active::after{background:rgba(255,255,255,.8);}
   :is(#sidebar,#evalSidebar) .soal-grid + div{background:#fff;border-top:1px solid #E6ECF8 !important;}
   :is(#sidebar,#evalSidebar) .soal-grid + div > p:first-child{
     display:flex;align-items:center;gap:8px;color:#1B2A4E !important;font-size:13px;
@@ -4131,7 +4108,6 @@ html.dark .choice-letter,html.dark #quizPage .choice-letter{background:#1E2338 !
     content:"";width:5px;height:16px;border-radius:5px;background:linear-gradient(180deg,#FF5470,#E11D48);
   }
   html.dark :is(#sidebar,#evalSidebar){background:linear-gradient(180deg,#171B2E,#141829);}
-  html.dark :is(#sidebar,#evalSidebar) .grid-soal:not(.active){background:#1E2338 !important;border-color:rgba(255,255,255,.08) !important;}
   html.dark :is(#sidebar,#evalSidebar) .soal-grid + div{background:#1E2338;}
 }
 
