@@ -227,25 +227,25 @@ var paket2 = {
     pembahasan: "Jika semua pemilik motor di Bandung harus mempunyai surat izin mengemudi dan Rocky memiliki 2 motor mewah di Bandung, maka Rocky wajib memiliki surat izin mengemudi."
   },
   { // No 38
-    sub: "Verbal (Analistis)", q: "Tabungan Ica lebih banyak daripada tabungan Ihsan dan Ijal. Tabungan Ijal lebih sedikit daripada tabungan Ihsan. Tabungan Ida lebih banyak daripada jumlah tabungan Ica, Ihsan dan Ijal. Pernyataan yang tepat adalah...",
+    sub: "Verbal (Analitis-old)", q: "Tabungan Ica lebih banyak daripada tabungan Ihsan dan Ijal. Tabungan Ijal lebih sedikit daripada tabungan Ihsan. Tabungan Ida lebih banyak daripada jumlah tabungan Ica, Ihsan dan Ijal. Pernyataan yang tepat adalah...",
     opt: ["Tabungan Ida lebih sedikit daripada tabungan Ica", "Jumlah tabungan Ida dan Ijal sama dengan jumlah tabungan Ica dan Ihsan", "Tabungan Ida merupakan jumlah tabungan Ica, Ihsan dan Ijal", "Ica mempunyai tabungan yang paling banyak", "Ijal yang mempunyai tabungan yang paling sedikit"],
     a: 4,
     pembahasan: "Diketahui: Ica > Ihsan; Ica > Ijal; Ihsan > Ijal; Ida > Ica + Ihsan + Ijal. Maka urutan dari yang terbesar: Ida > Ica > Ihsan > Ijal. Pernyataan yang benar adalah Ijal yang mempunyai tabungan paling sedikit."
   },
   { // No 39
-    sub: "Verbal (Analistis)", q: "Nilai Ujian Ihsan termasuk dalam urutan 14 dari atas dan bawah. Ada berapa siswa di dalam kelas tersebut?",
+    sub: "Verbal (Analitis-old)", q: "Nilai Ujian Ihsan termasuk dalam urutan 14 dari atas dan bawah. Ada berapa siswa di dalam kelas tersebut?",
     opt: ["23", "31", "29", "27", "25"],
     a: 3,
     pembahasan: "Nilai ujian Ihsan termasuk dalam urutan 14 dari atas dan bawah. Hal ini berarti siswa yang ada di atas Ihsan ada 13 dan siswa yang nilainya di bawah Ihsan ada 13 siswa. Jumlah siswa = 13 + 1 + 13 = 27 siswa."
   },
   { // No 40
-    sub: "Verbal (Analistis)", q: "Rian agak kurang tinggi dibandingkan Rani, Sony sama tingginya dengan Rani tetapi kalah tinggi dibandingkan Yono, sedangkan Yono lebih tinggi daripada Rani akan tetapi tinggi badan Yono lebih rendah dibandingkan Santos yang lebih tinggi dibandingkan Dian. Yang paling pendek adalah...",
+    sub: "Verbal (Analitis-old)", q: "Rian agak kurang tinggi dibandingkan Rani, Sony sama tingginya dengan Rani tetapi kalah tinggi dibandingkan Yono, sedangkan Yono lebih tinggi daripada Rani akan tetapi tinggi badan Yono lebih rendah dibandingkan Santos yang lebih tinggi dibandingkan Dian. Yang paling pendek adalah...",
     opt: ["Yono", "Santos", "Rian", "Sony", "Rani"],
     a: 2,
     pembahasan: "Keterangan: Rian < Rani; Sony = Rani; Sony < Yono; Yono > Rani; Yono < Santos; Santos > Dian. Urutan dari yang paling tinggi: Santos > Yono > Rani & Sony > Rian. Yang paling pendek adalah Rian."
   },
   { // No 41
-    sub: "Verbal (Analistis)", q: "A lebih tinggi dari pada B. B lebih tinggi dari pada C dan D. E lebih tinggi dari pada B dan F. Tidak ada yang tingginya sama. Pernyataan yang benar adalah...",
+    sub: "Verbal (Analitis-old)", q: "A lebih tinggi dari pada B. B lebih tinggi dari pada C dan D. E lebih tinggi dari pada B dan F. Tidak ada yang tingginya sama. Pernyataan yang benar adalah...",
     opt: ["D lebih tinggi dari pada F", "F lebih tinggi dari pada C", "E lebih tinggi dari pada D", "F lebih tinggi dari pada B", "A lebih tinggi dari pada F"],
     a: 2,
     pembahasan: "Dari keterangan diketahui: A > B > C; A > B > D; E > B > C; E > B > D; E > F. Karena E > B dan B > D, maka E > D (terbukti benar)."

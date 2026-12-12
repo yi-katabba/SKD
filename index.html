@@ -2573,6 +2573,7 @@ html.dark #quizCepatPage .qc-cat-card,html.dark #quizCepatSubPage .qcs-row,html.
 #akunPage .pf-streak-main b{font-size:26px;}
 #akunPage .pf-streak-best{background:#fff;border:1px solid #FFE0B2;color:#BF360C;font-weight:800;}
 #akunPage .pf-dot{background:#F8FAFC;}
+#akunPage .pf-day.on .pf-dot{background:#F57C00;border-color:#F57C00;color:#fff;font-weight:900;}
 #akunPage .pf-ready-bar{height:12px;background:#EEF2F9;border:none;}
 #akunPage .pf-grid{gap:10px;margin-bottom:14px;}
 #akunPage .pf-tile{
@@ -3909,6 +3910,7 @@ html.dark #appDialog .ad-input{background:#1E2338;color:#E8EAF6;border-color:rgb
 .to-empty{text-align:center;color:#64748b;font-weight:700;font-size:13px;padding:22px 10px;}
 .to-card{background:#fff;border:1px solid #E6ECF8;border-radius:20px;padding:14px;margin-bottom:12px;box-shadow:0 10px 24px -16px rgba(106,27,154,.55);}
 .to-top{display:flex;align-items:center;gap:12px;}
+.to-no-ic{display:flex;align-items:center;justify-content:center;}.to-no-ic svg{width:28px;height:28px;}
 .to-no{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#7B1FA2,#BA68C8);color:#fff;font-weight:900;font-size:19px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .to-ttl{flex:1;min-width:0;}
 .to-ttl b{display:block;font-size:15.5px;font-weight:800;color:var(--dark);}
@@ -3941,6 +3943,217 @@ html.dark .to-btn.adm{background:#3A2A1C;color:#FFB74D;}
 html.dark .to-btn:disabled{background:#2A3050;color:#64748B;}
 html.dark #tryoutPage .to-refresh{background:#1E2338;border-color:rgba(255,255,255,.08);}
 html.dark .to-note{background:#3A2F14;color:#FFE0B2;}
+
+/* =====================================================================
+   GAYA "MENU UTAMA" UNTUK: Try Out, Materi, Pencapaian, Statistik, Petunjuk, Tentang
+   (disamakan dengan kartu .menu-item v3 di Beranda: latar lavender + sudut melengkung,
+    kartu 14px bertepi warna, sudut kiri-atas bergradasi, judul seksi bergaris merah)
+   Ubah warna tiap halaman lewat --bar1 / --bar2 di bawah ini.
+   ===================================================================== */
+#tryoutPage{--bar1:#A06BFF;--bar2:#7B3FE4;}
+#materiPage{--bar1:#4ADE9C;--bar2:#16A877;}
+#pencapaianPage{--bar1:#7C83F5;--bar2:#4F46E5;}
+#statistikPage{--bar1:#FB7185;--bar2:#E11D48;}
+#petunjukPage{--bar1:#38BDF8;--bar2:#0EA5C8;}
+#tentangPage{--bar1:#8EA0BE;--bar2:#52627F;}
+:is(#tryoutPage,#materiPage,#pencapaianPage,#statistikPage,#petunjukPage,#tentangPage){
+  --ac:var(--bar2);--ac-l:var(--bar1);--ac-bg:color-mix(in srgb,var(--bar1) 16%,#fff);
+}
+/* latar halaman: lavender + dua lingkaran gradasi (sama dgn .menu-sec) */
+:is(#tryoutPage,#materiPage,#pencapaianPage,#statistikPage,#petunjukPage,#tentangPage) > div:first-child{
+  position:relative;overflow-x:clip;isolation:isolate;
+  background:linear-gradient(180deg,#F3F6FF 0%,#EEF2FE 100%) !important;
+}
+:is(#tryoutPage,#materiPage,#pencapaianPage,#statistikPage,#petunjukPage,#tentangPage) > div:first-child::before,
+:is(#tryoutPage,#materiPage,#pencapaianPage,#statistikPage,#petunjukPage,#tentangPage) > div:first-child::after{
+  content:"";position:absolute;border-radius:50%;pointer-events:none;z-index:-1;
+}
+:is(#tryoutPage,#materiPage,#pencapaianPage,#statistikPage,#petunjukPage,#tentangPage) > div:first-child::before{
+  width:130%;aspect-ratio:1;right:-70%;top:-20%;background:linear-gradient(200deg,rgba(150,175,255,.30),rgba(150,175,255,.04) 70%);
+}
+:is(#tryoutPage,#materiPage,#pencapaianPage,#statistikPage,#petunjukPage,#tentangPage) > div:first-child::after{
+  width:110%;aspect-ratio:1;left:-60%;bottom:-30%;background:linear-gradient(20deg,rgba(150,175,255,.28),rgba(150,175,255,.04) 70%);
+}
+/* header: garis warna halaman di bawahnya */
+:is(#tryoutPage,#materiPage,#pencapaianPage,#statistikPage,#petunjukPage,#tentangPage) > div > div[style*="position:fixed"]{
+  border-bottom-color:transparent !important;box-shadow:0 6px 16px -10px color-mix(in srgb,var(--bar2) 55%,transparent) !important;
+}
+:is(#tryoutPage,#materiPage,#pencapaianPage,#statistikPage,#petunjukPage,#tentangPage) > div > div[style*="position:fixed"]::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--bar1),var(--bar2));
+}
+/* judul seksi: bilah merah + garis (sama dgn "Menu Utama") */
+:is(#tryoutPage,#materiPage,#pencapaianPage,#statistikPage,#petunjukPage,#tentangPage) :is(.ix-section,.stats-title){
+  display:flex;align-items:center;gap:9px;font-size:16px;font-weight:800;letter-spacing:-.2px;color:#1B2A4E;
+}
+:is(#tryoutPage,#materiPage,#pencapaianPage,#statistikPage,#petunjukPage,#tentangPage) :is(.ix-section,.stats-title)::before{
+  content:"";flex:none;width:6px;height:22px;border-radius:6px;
+  background:linear-gradient(180deg,#FF5470,#E11D48);box-shadow:0 4px 10px -3px rgba(225,29,72,.55);
+}
+:is(#tryoutPage,#materiPage,#pencapaianPage,#statistikPage,#petunjukPage,#tentangPage) .ix-section:not(.to-sechead)::after{
+  content:"";flex:1;height:1px;margin-left:6px;background:linear-gradient(90deg,rgba(80,120,230,.55),transparent);
+}
+/* kartu: tepi berwarna, gradasi lembut, sudut kiri-atas melengkung */
+:is(#tryoutPage,#materiPage,#pencapaianPage,#statistikPage,#petunjukPage,#tentangPage) :is(.ix-card,.materi-cat-card,.to-card,.stats-mini){
+  position:relative;overflow:hidden;isolation:isolate;border-radius:14px;
+  border:1px solid color-mix(in srgb,var(--bar1) 38%,#fff);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--bar1) 9%,#fff),color-mix(in srgb,var(--bar1) 3%,#fff));
+  box-shadow:0 6px 14px -8px color-mix(in srgb,var(--bar2) 45%,transparent),0 1px 2px rgba(30,41,80,.05);
+}
+:is(#tryoutPage,#materiPage,#pencapaianPage,#statistikPage,#petunjukPage,#tentangPage) :is(.ix-card,.materi-cat-card,.to-card,.stats-mini)::before{
+  content:"";position:absolute;left:-70px;top:-105px;width:170px;height:170px;border-radius:50%;z-index:-1;pointer-events:none;
+  background:linear-gradient(150deg,color-mix(in srgb,var(--bar1) 55%,#fff) 0%,color-mix(in srgb,var(--bar1) 16%,#fff) 72%,transparent 100%);
+}
+:is(#tryoutPage,#materiPage,#pencapaianPage,#statistikPage,#petunjukPage,#tentangPage) :is(.ix-card,.materi-cat-card,.to-card,.stats-mini)::after{
+  content:"";position:absolute;left:-40px;top:-85px;width:170px;height:140px;border-radius:50%;z-index:-1;pointer-events:none;
+  background:linear-gradient(150deg,rgba(255,255,255,.55),rgba(255,255,255,0) 65%);
+}
+/* kartu Materi memakai warna kategorinya (TWK ungu, TIU oranye, TKP hijau) */
+#materiPage .materi-cat-card{--bar1:var(--ac-l);--bar2:var(--ac);}
+:is(#tryoutPage,#materiPage,#pencapaianPage,#statistikPage,#petunjukPage,#tentangPage) :is(.ix-head,.mcc-head){background:none;}
+:is(#tryoutPage,#materiPage,#pencapaianPage,#statistikPage,#petunjukPage,#tentangPage) :is(.ix-stat,.ix-badges .qci-badge){background-color:#fff;}
+:is(#tryoutPage,#materiPage,#pencapaianPage,#statistikPage,#petunjukPage,#tentangPage) .badge-card{border-radius:14px;box-shadow:0 6px 14px -8px color-mix(in srgb,var(--bar2) 45%,transparent);}
+:is(#tryoutPage,#materiPage,#pencapaianPage,#statistikPage,#petunjukPage,#tentangPage) .stats-mini .mi-val{color:var(--bar2);}
+:is(#tryoutPage,#materiPage,#pencapaianPage,#statistikPage,#petunjukPage,#tentangPage) .ix-tile{box-shadow:0 8px 14px -6px color-mix(in srgb,var(--bar2) 70%,transparent);}
+#tryoutPage .to-sechead{justify-content:flex-start;}
+#tryoutPage .to-sechead .to-refresh{margin-left:auto;}
+#tryoutPage .to-sechead::before{align-self:center;}
+/* mode gelap */
+html.dark :is(#tryoutPage,#materiPage,#pencapaianPage,#statistikPage,#petunjukPage,#tentangPage) > div:first-child{background:linear-gradient(180deg,#171B2E,#141829) !important;}
+html.dark :is(#tryoutPage,#materiPage,#pencapaianPage,#statistikPage,#petunjukPage,#tentangPage) :is(.ix-card,.materi-cat-card,.to-card,.stats-mini){background:#1E2338;border-color:rgba(255,255,255,.08);}
+html.dark :is(#tryoutPage,#materiPage,#pencapaianPage,#statistikPage,#petunjukPage,#tentangPage) :is(.ix-card,.materi-cat-card,.to-card,.stats-mini)::before,
+html.dark :is(#tryoutPage,#materiPage,#pencapaianPage,#statistikPage,#petunjukPage,#tentangPage) :is(.ix-card,.materi-cat-card,.to-card,.stats-mini)::after{opacity:.22;}
+html.dark :is(#tryoutPage,#materiPage,#pencapaianPage,#statistikPage,#petunjukPage,#tentangPage) :is(.ix-section,.stats-title){color:#E6EAFB;}
+
+/* ===== Profil Saya + Aktivitas Terkini: gaya Menu Utama ===== */
+#akunPage{--bar1:#3B82F6;--bar2:#2563EB;--ac:#2563EB;--ac-l:#3B82F6;--ac-bg:#E3F2FD;}
+#akunPage > div:first-child{
+  position:relative;overflow-x:clip;isolation:isolate;
+  background:linear-gradient(180deg,#F3F6FF 0%,#EEF2FE 100%) !important;
+}
+#akunPage > div:first-child::before,#akunPage > div:first-child::after{content:"";position:absolute;border-radius:50%;pointer-events:none;z-index:-1;}
+#akunPage > div:first-child::before{width:130%;aspect-ratio:1;right:-70%;top:-20%;background:linear-gradient(200deg,rgba(150,175,255,.30),rgba(150,175,255,.04) 70%);}
+#akunPage > div:first-child::after{width:110%;aspect-ratio:1;left:-60%;bottom:-30%;background:linear-gradient(20deg,rgba(150,175,255,.28),rgba(150,175,255,.04) 70%);}
+#akunPage > div > div[style*="position:fixed"]{border-bottom-color:transparent !important;box-shadow:0 6px 16px -10px rgba(37,99,235,.55) !important;}
+#akunPage > div > div[style*="position:fixed"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--bar1),var(--bar2));}
+#akunPage :is(.pf-card,.pf-tile,.apk-card){
+  position:relative;overflow:hidden;isolation:isolate;border-radius:14px;
+  border:1px solid color-mix(in srgb,var(--bar1) 38%,#fff);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--bar1) 9%,#fff),color-mix(in srgb,var(--bar1) 3%,#fff));
+  box-shadow:0 6px 14px -8px color-mix(in srgb,var(--bar2) 45%,transparent),0 1px 2px rgba(30,41,80,.05);
+}
+#akunPage :is(.pf-card,.pf-tile,.apk-card)::before{
+  content:"";position:absolute;left:-70px;top:-105px;width:170px;height:170px;border-radius:50%;z-index:-1;pointer-events:none;
+  background:linear-gradient(150deg,color-mix(in srgb,var(--bar1) 55%,#fff) 0%,color-mix(in srgb,var(--bar1) 16%,#fff) 72%,transparent 100%);
+}
+#akunPage :is(.pf-card,.pf-tile,.apk-card)::after{
+  content:"";position:absolute;left:-40px;top:-85px;width:170px;height:140px;border-radius:50%;z-index:-1;pointer-events:none;
+  background:linear-gradient(150deg,rgba(255,255,255,.55),rgba(255,255,255,0) 65%);
+}
+#akunPage .pf-tile:nth-child(2){--bar1:#4ADE9C;--bar2:#16A877;}
+#akunPage .pf-tile:nth-child(3){--bar1:#FFC83D;--bar2:#F59E0B;}
+#akunPage .pf-tile:nth-child(4){--bar1:#FFA24A;--bar2:#F2701B;}
+#akunPage .pf-tile:nth-child(5){--bar1:#FB7185;--bar2:#E11D48;}
+#akunPage .pf-tile:nth-child(6){--bar1:#A06BFF;--bar2:#7B3FE4;}
+#akunPage .pf-tile-val{color:var(--bar2);}
+#akunPage .pf-card-title{display:flex;align-items:center;gap:9px;font-size:15px;color:#1B2A4E;}
+#akunPage .pf-card-title::before{content:"";flex:none;width:5px;height:18px;border-radius:5px;background:linear-gradient(180deg,#FF5470,#E11D48);}
+#akunPage .pf-hero{border-radius:20px;box-shadow:0 14px 26px -14px rgba(37,99,235,.7);}
+/* panel Aktivitas Terkini */
+.notif-panel{background:linear-gradient(180deg,#F3F6FF,#EEF2FE);}
+.notif-panel-header{background:linear-gradient(135deg,#2F6BFF,#4C8DFF 60%,#6FA8FF);position:relative;}
+.notif-panel-header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#FF5470,#E11D48);}
+.notif-item{
+  --bar1:#3B82F6;--bar2:#2563EB;position:relative;overflow:hidden;isolation:isolate;border-radius:14px;
+  border:1px solid color-mix(in srgb,var(--bar1) 38%,#fff);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--bar1) 5%,#fff),#fff);
+  box-shadow:0 6px 14px -8px color-mix(in srgb,var(--bar2) 45%,transparent),0 1px 2px rgba(30,41,80,.05);
+}
+.notif-item::before{content:"";position:absolute;left:-60px;top:-90px;width:140px;height:140px;border-radius:50%;z-index:-1;pointer-events:none;
+  background:linear-gradient(150deg,color-mix(in srgb,var(--bar1) 45%,#fff),color-mix(in srgb,var(--bar1) 10%,#fff) 72%,transparent);}
+.notif-item.unread{--bar1:#FB7185;--bar2:#E11D48;background:linear-gradient(180deg,#FFF5F7,#fff);border-color:color-mix(in srgb,var(--bar1) 38%,#fff);}
+#akunPage .pf-ach .pf-card-title{justify-content:flex-start !important;}
+#akunPage .pf-ach .pf-ach-count{margin-left:auto;}
+html.dark .notif-panel{background:linear-gradient(180deg,#171B2E,#141829);}
+html.dark .notif-item{background:#1E2338;border-color:rgba(255,255,255,.08);}
+html.dark #akunPage > div:first-child{background:linear-gradient(180deg,#171B2E,#141829) !important;}
+html.dark #akunPage :is(.pf-card,.pf-tile,.apk-card){background:#1E2338;border-color:rgba(255,255,255,.08);}
+html.dark #akunPage .pf-card-title{color:#E6EAFB;}
+
+/* Huruf pilihan jawaban: lingkaran putih, tepi biru, huruf biru */
+.choice-letter,#quizPage .choice-letter{
+  background:#fff !important;color:#2563EB !important;
+  border:2.5px solid #2563EB;box-shadow:none !important;
+}
+#quizPage .option input:checked+.choice-letter,.option input:checked+.choice-letter{
+  background:linear-gradient(135deg,#00796B,#4DB6AC) !important;color:#fff !important;border-color:#00796B;
+}
+html.dark .choice-letter,html.dark #quizPage .choice-letter{background:#1E2338 !important;color:#7FB0FF !important;border-color:#5B9BFF;}
+
+/* ===== Daftar Soal (mobile): gaya Menu Utama ===== */
+@media(max-width:899px){
+  :is(#sidebar,#evalSidebar){
+    background:linear-gradient(180deg,#F3F6FF 0%,#EEF2FE 100%);
+  }
+  :is(#sidebar,#evalSidebar) .sidebar-header{
+    background:linear-gradient(135deg,#2F6BFF 0%,#4C8DFF 60%,#6FA8FF 100%);position:relative;
+  }
+  :is(#sidebar,#evalSidebar) .sidebar-header::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#FF5470,#E11D48);
+  }
+  :is(#sidebar,#evalSidebar) .soal-grid{gap:10px;padding:16px 14px;}
+  :is(#sidebar,#evalSidebar) .grid-soal{
+    --bar1:#FB7185;--bar2:#E11D48;
+    position:relative;overflow:hidden;isolation:isolate;border-radius:14px;
+    border:1px solid color-mix(in srgb,var(--bar1) 38%,#fff) !important;
+    background:linear-gradient(180deg,color-mix(in srgb,var(--bar1) 9%,#fff),color-mix(in srgb,var(--bar1) 3%,#fff)) !important;
+    color:var(--bar2) !important;font-weight:800;
+    box-shadow:0 6px 14px -8px color-mix(in srgb,var(--bar2) 45%,transparent),0 1px 2px rgba(30,41,80,.05);
+  }
+  :is(#sidebar,#evalSidebar) .grid-soal::before{
+    content:"";position:absolute;left:-60%;top:-80%;width:125%;height:125%;border-radius:50%;z-index:-1;pointer-events:none;
+    background:linear-gradient(150deg,color-mix(in srgb,var(--bar1) 55%,#fff),color-mix(in srgb,var(--bar1) 16%,#fff) 72%,transparent);
+  }
+  :is(#sidebar,#evalSidebar) .grid-soal.answered{--bar1:#4ADE9C;--bar2:#16A877;color:#0E7C5A !important;}
+  :is(#sidebar,#evalSidebar) .grid-soal.active{
+    --bar1:#3B82F6;--bar2:#2563EB;
+    background:linear-gradient(135deg,#2F6BFF,#5AA2FF) !important;border-color:transparent !important;color:#fff !important;
+    box-shadow:0 0 0 3px rgba(37,99,235,.25),0 10px 18px -8px rgba(37,99,235,.7);
+  }
+  :is(#sidebar,#evalSidebar) .grid-soal.active::before{display:none;}
+  :is(#sidebar,#evalSidebar) .grid-soal::after{bottom:5px;width:16px;height:4px;}
+  :is(#sidebar,#evalSidebar) .grid-soal.answered::after{background:currentColor;opacity:.55;}
+  :is(#sidebar,#evalSidebar) .grid-soal.active::after{background:rgba(255,255,255,.8);}
+  :is(#sidebar,#evalSidebar) .soal-grid + div{background:#fff;border-top:1px solid #E6ECF8 !important;}
+  :is(#sidebar,#evalSidebar) .soal-grid + div > p:first-child{
+    display:flex;align-items:center;gap:8px;color:#1B2A4E !important;font-size:13px;
+  }
+  :is(#sidebar,#evalSidebar) .soal-grid + div > p:first-child::before{
+    content:"";width:5px;height:16px;border-radius:5px;background:linear-gradient(180deg,#FF5470,#E11D48);
+  }
+  html.dark :is(#sidebar,#evalSidebar){background:linear-gradient(180deg,#171B2E,#141829);}
+  html.dark :is(#sidebar,#evalSidebar) .grid-soal:not(.active){background:#1E2338 !important;border-color:rgba(255,255,255,.08) !important;}
+  html.dark :is(#sidebar,#evalSidebar) .soal-grid + div{background:#1E2338;}
+}
+
+/* ===== Tombol Selesai (mobile): kartu hijau lembut ala Menu Utama ===== */
+@media (max-width:899px), (hover:none), (pointer:coarse){
+  #quizPage .quiz-nav2 .btn-finish{
+    --bar1:#4ADE9C;--bar2:#16A877;
+    position:relative;overflow:hidden;isolation:isolate;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    border:1.5px solid color-mix(in srgb,var(--bar1) 55%,#fff) !important;border-radius:14px;
+    background:linear-gradient(180deg,color-mix(in srgb,var(--bar1) 14%,#fff),#fff) !important;
+    color:#0E7C5A !important;
+    box-shadow:0 6px 14px -8px color-mix(in srgb,var(--bar2) 55%,transparent) !important;
+  }
+  #quizPage .quiz-nav2 .btn-finish::before{
+    content:"";position:absolute;left:-30px;top:-45px;width:90px;height:90px;border-radius:50%;z-index:-1;
+    background:linear-gradient(150deg,color-mix(in srgb,var(--bar1) 50%,#fff),transparent 75%);
+  }
+  #quizPage .quiz-nav2 .btn-finish .nb-ico{width:22px;height:22px;stroke-width:3;}
+  #quizPage .quiz-nav2 .btn-finish::after{content:"Selesai";font-size:10.5px;font-weight:800;letter-spacing:.1px;line-height:1;}
+  html.dark #quizPage .quiz-nav2 .btn-finish{background:#1E2338 !important;color:#6EE7B7 !important;}
+}
 </style>
 </head>
 <body>
@@ -4264,7 +4477,7 @@ html.dark .to-note{background:#3A2F14;color:#FFE0B2;}
         <div class="hw-row"><span class="hw-ic sm" data-icon="icon_menu_latihan"></span><div class="hw-info"><b id="hwAkTitle">—</b><small id="hwAkSub">Belum ada aktivitas</small></div><span class="hw-chev" data-icon="icon_chevron"></span></div>
         <button class="hw-btn light" onclick="playSound('menu');goTo('statistikPage')">☰ Lihat Riwayat</button></div>
       <div class="hw-card"><h4 class="b3">⭐ Rekomendasi Hari Ini</h4>
-        <div class="hw-row"><span class="hw-ic sm pur" data-icon="icon_menu_simulasi"></span><div class="hw-info"><b>Try Out</b><small>Ujian resmi sekali kerja, masuk peringkat</small></div><span class="hw-chev" data-icon="icon_chevron"></span></div>
+        <div class="hw-row"><span class="hw-ic sm pur" data-icon="icon_tryout"></span><div class="hw-info"><b>Try Out</b><small>Ujian resmi sekali kerja, masuk peringkat</small></div><span class="hw-chev" data-icon="icon_chevron"></span></div>
         <button class="hw-btn purple" onclick="playSound('start');goTo('tryoutPage')">▶ Buka Try Out</button></div>
     </div>
     <div class="hw-target"><span class="hw-emo2">🎯</span><div class="hw-tt"><b>Target Belajar</b><small>Selesaikan 50 soal hari ini untuk mencapai target!</small></div><div class="hw-tbar"><i id="hwTBar"></i></div><b class="hw-tn" id="hwTN">0 / 50</b><button class="hw-btn light sm" onclick="playSound('menu');goTo('statistikPage')">📊 Lihat Detail</button></div>
@@ -4882,7 +5095,7 @@ html.dark .to-note{background:#3A2F14;color:#FFE0B2;}
     <!-- HEADER FIXED -->
     <div style="position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:50;background:#fff;display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.05);">
       <button class="btn-back" data-icon="icon_back" onclick="playSound('back');goTo('homePage')"></button>
-      <h2 style="font-size:17px;font-weight:800;color:var(--dark);flex:1;margin:0;"><span data-icon="icon_menu_simulasi" class="ic-sm"></span> Try Out SKD</h2>
+      <h2 style="font-size:17px;font-weight:800;color:var(--dark);flex:1;margin:0;"><span data-icon="icon_tryout" class="ic-sm"></span> Try Out SKD</h2>
     </div>
     
     <!-- SPACER -->
@@ -4892,7 +5105,7 @@ html.dark .to-note{background:#3A2F14;color:#FFE0B2;}
     <div style="padding:16px;" class="sim-wrap">
       <div class="ix-card sim-hero">
         <div class="ix-head">
-          <span class="ix-tile" data-icon="icon_menu_simulasi"></span>
+          <span class="ix-tile" data-icon="icon_tryout"></span>
           <span class="ix-title"><b>Try Out</b><small>Ujian SKD sekali kerja, masuk peringkat</small></span>
           <span class="status-pill ix-pill">Mode Ujian</span>
         </div>
@@ -7652,8 +7865,9 @@ function refreshAkunPage(){
   const week=$('pfWeek');
   if(week){
     const nm=['Mg','Sn','Sl','Rb','Km','Jm','Sb'];let h='';
-    for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const on=set.has(dayKey(d));
-      h+=`<div class="pf-day${on?' on':''}${i===0?' today':''}"><div class="pf-dot">${on?'✓':''}</div>${nm[d.getDay()]}</div>`;}
+    const dow=(new Date().getDay()+6)%7;   // 0 = Senin ... 6 = Minggu; pekan ditampilkan Senin -> Minggu
+    for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-dow+i);const on=set.has(dayKey(d));
+      h+=`<div class="pf-day${on?' on':''}${i===dow?' today':''}"><div class="pf-dot">${on?'✓':''}</div>${nm[d.getDay()]}</div>`;}
     week.innerHTML=h;
   }
   setEl('pfStreakNote',set.has(dayKey())?'Mantap! Hari ini sudah belajar.':(sk.cur>0?`Selesaikan 1 latihan hari ini untuk menjaga streak ${sk.cur} harimu.`:'Selesaikan 1 latihan hari ini untuk memulai streak.'));
@@ -9273,7 +9487,7 @@ function toCardHtml_(no){
   }
   if(adm)btns+=`<button class="to-btn adm" onclick="toToggleKunci_(${no})">${buka?'🔒 Kunci Try Out':'🔓 Buka Try Out'}</button>${tw?'':`<button class="to-btn adm" onclick="toAturWaktu_(${no})">⏱ Atur Waktu</button>`}`;
   const lbl=String(def.label||no),lblSt=lbl.length>3?'font-size:12px;':(lbl.length>2?'font-size:15px;':'');
-  return `<div class="to-card"><div class="to-top"><div class="to-no" style="${lblSt}">${rkEsc_(lbl)}</div><div class="to-ttl"><b>${rkEsc_(nama)}</b><small>${penuh?'':tag+' · '}${jml} soal · ${tw?'tanpa batas waktu':menit+' menit'} · ${sub}</small></div>${pill}</div>${skor}<div class="to-act">${btns}</div></div>`;
+  return `<div class="to-card"><div class="to-top"><div class="to-no" style="${lblSt}">${{TWK:IMAGES.icon_twkm,TIU:IMAGES.icon_tium,TKP:IMAGES.icon_tkpm}[lbl.toUpperCase()]?`<span class="to-no-ic">${{TWK:IMAGES.icon_twkm,TIU:IMAGES.icon_tium,TKP:IMAGES.icon_tkpm}[lbl.toUpperCase()]}</span>`:rkEsc_(lbl)}</div><div class="to-ttl"><b>${rkEsc_(nama)}</b><small>${penuh?'':tag+' · '}${jml} soal · ${tw?'tanpa batas waktu':menit+' menit'} · ${sub}</small></div>${pill}</div>${skor}<div class="to-act">${btns}</div></div>`;
 }
 function toRender_(){
   const box=document.getElementById('toList');if(!box)return;

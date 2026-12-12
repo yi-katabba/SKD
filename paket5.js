@@ -223,25 +223,25 @@ var paket5 = {
     pembahasan: "Ini adalah modus tollens: p → q, ¬q, maka ¬p. Jalanan tidak basah sehingga pasti hujan tidak turun."
   },
   { // No 8
-    sub: "Verbal (Analistis)", q: "Lima orang (P, Q, R, S, T) duduk berjajar menghadap utara.\n• P duduk di ujung paling kiri.\n• T duduk tepat di sebelah kanan P.\n• R duduk di ujung paling kanan.\n• Q duduk tepat di sebelah kiri S.\n\nSiapa yang duduk di antara T dan S?",
+    sub: "Verbal (Analitis-old)", q: "Lima orang (P, Q, R, S, T) duduk berjajar menghadap utara.\n• P duduk di ujung paling kiri.\n• T duduk tepat di sebelah kanan P.\n• R duduk di ujung paling kanan.\n• Q duduk tepat di sebelah kiri S.\n\nSiapa yang duduk di antara T dan S?",
     opt: ["P","R","Tidak ada","Q","T"],
     a: 3,
     pembahasan: "Urutan dari kiri: P (kiri ujung), T, ?, ?, R (kanan ujung). Dua posisi sisa untuk Q dan S, dan Q di sebelah kiri S sehingga urutannya P – T – Q – S – R. Jadi di antara T dan S adalah Q."
   },
   { // No 9
-    sub: "Verbal (Analistis)", q: "Empat pegawai (Ani, Budi, Cici, Dedi) masing-masing bertugas pada satu shift berbeda: pagi, siang, sore, malam (berurutan).\n• Ani tidak bertugas pagi maupun malam.\n• Budi bertugas tepat sebelum shift Ani.\n• Cici bertugas malam.\n• Dedi tidak bertugas pagi.\n\nSiapa yang bertugas pada shift sore?",
+    sub: "Verbal (Analitis-old)", q: "Empat pegawai (Ani, Budi, Cici, Dedi) masing-masing bertugas pada satu shift berbeda: pagi, siang, sore, malam (berurutan).\n• Ani tidak bertugas pagi maupun malam.\n• Budi bertugas tepat sebelum shift Ani.\n• Cici bertugas malam.\n• Dedi tidak bertugas pagi.\n\nSiapa yang bertugas pada shift sore?",
     opt: ["Ani","Dedi","Budi","Cici","Tidak dapat ditentukan"],
     a: 1,
     pembahasan: "Cici malam. Ani siang atau sore. Jika Ani sore maka Budi siang dan Dedi pagi (bertentangan). Maka Ani siang, Budi pagi, Dedi sore."
   },
   { // No 10
-    sub: "Verbal (Analistis)", q: "Lima pelari (A, B, C, D, E) mengikuti lomba.\n• A finis sebelum B.\n• C finis setelah D tetapi sebelum A.\n• E finis paling akhir.\n\nSiapa yang finis ketiga?",
+    sub: "Verbal (Analitis-old)", q: "Lima pelari (A, B, C, D, E) mengikuti lomba.\n• A finis sebelum B.\n• C finis setelah D tetapi sebelum A.\n• E finis paling akhir.\n\nSiapa yang finis ketiga?",
     opt: ["B","C","A","D","E"],
     a: 2,
     pembahasan: "D mendahului C, C mendahului A, A mendahului B, dan E terakhir. Urutan: D – C – A – B – E. Finis ketiga adalah A."
   },
   { // No 11
-    sub: "Verbal (Analistis)", q: "Jika Rina datang, maka Sinta tidak datang.\nSinta datang atau Tono datang.\nTono tidak datang.\n\nPernyataan yang pasti benar adalah ...",
+    sub: "Verbal (Analitis-old)", q: "Jika Rina datang, maka Sinta tidak datang.\nSinta datang atau Tono datang.\nTono tidak datang.\n\nPernyataan yang pasti benar adalah ...",
     opt: ["Rina tidak datang","Rina datang","Sinta tidak datang","Rina dan Sinta datang","Tono datang setelah Sinta"],
     a: 0,
     pembahasan: "Tono tidak datang maka Sinta datang (premis kedua). Karena Sinta datang, berdasarkan premis pertama (kontraposisi) Rina tidak datang."
