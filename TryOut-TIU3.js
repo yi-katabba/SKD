@@ -2,7 +2,7 @@
 // Sumber: Bank 100 Soal TIU Verbal dan Figural SKD 2026 + Kunci dan Pembahasan Lengkap.
 var tryoutTIU3 = {
   no: 103,
-  nama: "Try Out TIU 3",
+  nama: "Try Out TIU 3 (Verbal dan Figural)",
   label: "TIU",
   durasi: 100,   // menit; bisa diubah admin lewat "Atur Waktu"
   passing: { TIU: 230 },   // proporsi 80/175 dari skor maks. 500
