@@ -5812,6 +5812,7 @@ html.dark .choice-letter,html.dark #quizPage .choice-letter{background:#1E2338 !
 <script src="TryOut-TIU.js"></script>
 <script src="TryOut-TIU2.js"></script>
 <script src="TryOut-TIU3.js"></script>
+<script src="latihan-tiu.js"></script>
 <script src="quiztwk.js"></script>
 <script src="quiztiu.js"></script>
 <script src="quiztkp.js"></script>
@@ -7508,6 +7509,7 @@ function rkKeyDariState_(){
 function rkSubBySlug_(cat,slug){try{const f=getQCSubs(cat).find(x=>rkSlug_(x.sub)===slug);return f?f.sub:null;}catch(e){return null;}}
 function rkLabelKey_(key){
   const p=String(key).split(':');
+  if(p[0]==='paket'&&latihanExtra_(p[1]))return judulKat_(latihanExtra_(p[1]).kat,p[1]);
   if(p[0]==='paket')return p[2]?`${p[2].toUpperCase()} · Paket ${p[1]}`:`Paket ${p[1]} (Total)`;
   if(p[0]==='tryout')return toNama_(parseInt(p[1])||1);
   if(p[0]==='qc'){
@@ -7938,7 +7940,7 @@ function refreshHomeWeb_(){
     const L=getLearnTarget_(),ljEl=$('hwLjBtn');
     let ljT='Latihan',ljS='',ljB=0,ljC='',ljTxt='▶ Lanjutkan';
     if(L.type==='resume'){
-      ljT=L.kat?L.kat+' · Paket '+L.set:'Latihan '+L.set;
+      ljT=L.kat?judulKat_(L.kat,L.set):'Latihan '+L.set;
       ljS='Soal '+Math.min(L.cur+1,L.n)+' dari '+L.n+(L.timer&&L.tl>0?' · sisa '+fmtTime(L.tl):'');
       ljB=L.n?Math.round(L.done/L.n*100):0;ljC=L.done+' / '+L.n+' soal dijawab';ljTxt='▶ Lanjutkan';
     }else if(L.type==='next'){
@@ -9233,6 +9235,12 @@ function getKatFilter(){try{const v=localStorage.getItem('latihanKatFilter');ret
 function setKatFilter(v){playSound('menu');try{localStorage.setItem('latihanKatFilter',v);}catch(e){}refreshQuizList();}
 // Urutan daftar paket: terbaru di atas
 function quizMetaTerbaru_(){return quizMeta.slice().reverse();}
+// Latihan khusus per kategori (latihan-tiu.js): menit, passing grade, dan judul sendiri
+function latihanExtra_(id){return (typeof LATIHAN_EXTRA!=='undefined'&&LATIHAN_EXTRA.find(x=>x.id===Number(id)))||null;}
+function metaKategori_(kat){return (typeof LATIHAN_EXTRA!=='undefined'?LATIHAN_EXTRA.filter(x=>x.kat===kat):[]).concat(quizMetaTerbaru_());}
+function judulKat_(kat,id){const x=latihanExtra_(id);return kat+' - '+(x?x.name:'Paket '+id);}
+function menitLatihan_(kat,id){const x=latihanExtra_(id);return x?x.menit:getKatMinutes(kat);}
+function pgLatihan_(kat,id){const x=latihanExtra_(id);return x?x.passing:PASSING[kat];}
 function renderQuizListKategori(c){
   c.classList.add('kat-view');
   const kf=getKatFilter();
@@ -9240,21 +9248,21 @@ function renderQuizListKategori(c){
   (kf==='Semua'?['TWK','TIU','TKP']:[kf]).forEach(kat=>{
     const km=KAT_META[kat];
     html+=`<div class="kat-sec-head"><span class="cat-pill ${km.key}">${kat}</span><small>${km.full}</small></div>`;
-    quizMetaTerbaru_().forEach(m=>{
+    metaKategori_(kat).forEach(m=>{
       const arr=getSoalBank(m.id)[km.poolKey]||[];
       if(arr.length===0)return;
       const mx=kat==='TKP'?arr.reduce((a,d)=>a+Math.max(...d.scores),0):arr.length*5;
       const raw=localStorage.getItem(`skorKat_${kat}_latihan${m.id}`);
       const done=raw!==null;
       const sc=done?(parseInt(raw)||0):0;
-      const passing=PASSING[kat];
+      const passing=pgLatihan_(kat,m.id);
       const pctBar=mx>0?Math.round(sc/mx*100):0;
       const subs=[];arr.forEach(d=>{if(d.sub&&!subs.includes(d.sub))subs.push(d.sub);});
       const subHtml=subs.length?`<div class="qci-subs">${subs.map(x=>`<span class="sub-pill ${km.key}">${x}</span>`).join('')}</div>`:'';
       const badge=done?`<span class="qci-badge ${km.key}">${kat}: ${sc}/${mx} · ${sc>=passing?'✅ Lulus PG':'❌ Belum PG'}</span>`:`<span class="qci-badge belum">${kat}: -</span>`;
       html+=`<div class="quiz-card-item" style="--ac:${km.ac};--ac-l:${km.acl};--ac-bg:${km.bg};">
         <div onclick="playSound('start');startQuizKategori(${m.id},'${kat}')">
-          <div class="qci-header"><div class="qci-header-left"><span class="qci-no">${m.id}</span><span class="qci-title"><b>${kat} - ${m.name}${(m.tag&&kat==='TIU')?` <span class="qci-new">${m.tag}</span>`:''}</b><small>${arr.length} soal · ${km.full}</small></span></div><span class="status-pill ${done?'done':'pending'}">${done?'✅ Selesai':'⏳ Belum'}</span></div>
+          <div class="qci-header"><div class="qci-header-left"><span class="qci-no">${latihanExtra_(m.id)?'★':m.id}</span><span class="qci-title"><b>${kat} - ${m.name}${(m.tag&&kat==='TIU')?` <span class="qci-new">${m.tag}</span>`:''}</b><small>${arr.length} soal · ${km.full}</small></span></div><span class="status-pill ${done?'done':'pending'}">${done?'✅ Selesai':'⏳ Belum'}</span></div>
           ${subHtml}
           <div class="qci-badges" style="grid-template-columns:1fr;">${badge}</div>
           <div class="qci-footer">
@@ -9310,12 +9318,12 @@ function renderQuizListWeb_(){
     (kf==='Semua'?['TWK','TIU','TKP']:[kf]).forEach(function(kat){
       const km=KAT_META[kat];
       h+='<div class="ql-sec">'+kat+' — '+km.full+'</div>';
-      quizMetaTerbaru_().forEach(function(m){
+      metaKategori_(kat).forEach(function(m){
         const arr=getSoalBank(m.id)[km.poolKey]||[];if(!arr.length)return;
         const mx=kat==='TKP'?arr.reduce(function(s2,d){return s2+Math.max.apply(null,d.scores);},0):arr.length*5;
         const raw=localStorage.getItem('skorKat_'+kat+'_latihan'+m.id),done=raw!==null,sc=done?(parseInt(raw)||0):0;
-        const lulus=done&&sc>=PASSING[kat];
-        h+=row({c:km.ac,no:m.id,lbl:kat,title:kat+' - '+m.name,sub:arr.length+' soal &nbsp;•&nbsp; '+getKatMinutes(kat)+' menit',tags:km.full,
+        const lulus=done&&sc>=pgLatihan_(kat,m.id);
+        h+=row({c:km.ac,no:latihanExtra_(m.id)?'★':m.id,lbl:kat,title:kat+' - '+m.name,sub:arr.length+' soal &nbsp;•&nbsp; '+menitLatihan_(kat,m.id)+' menit',tags:km.full,
           pct:mx>0?Math.round(sc/mx*100):0,sc:sc,mx:mx,done:done,pc:!done?'':lulus?'ok':'mid',pt:!done?'Belum Selesai':lulus?'✅ Lulus PG':'❌ Belum PG',
           go:"startQuizKategori("+m.id+",'"+kat+"')",ev:"showEvaluasiFromList("+m.id+",'"+kat+"')"});
       });
@@ -9416,7 +9424,7 @@ function showEvaluasiFromList(setId,kat,ovr){
   const sTKP=kat?(kat==='TKP'?parseInt(localStorage.getItem(`skorKat_TKP_latihan${setId}`))||0:0):parseInt(localStorage.getItem(`skorTKP_latihan${setId}`))||0;
   const sTot=sTWK+sTIU+sTKP;
   const mTWK=bank.twk.length*5,mTIU=bank.tiu.length*5,mTKP=bank.tkp.length*5,mTot=kat?(kat==='TWK'?mTWK:kat==='TIU'?mTIU:mTKP):(mTWK+mTIU+mTKP);
-  document.getElementById('evalListTitle').textContent=kat?`📖 ${kat} - Paket ${setId}`:`📖 Latihan SKD Paket ${setId}`;
+  document.getElementById('evalListTitle').textContent=kat?`📖 ${judulKat_(kat,setId)}`:`📖 Latihan SKD Paket ${setId}`;
   if(kat){const kl=kat.toLowerCase(),sv=kat==='TWK'?sTWK:kat==='TIU'?sTIU:sTKP,mv=kat==='TWK'?mTWK:kat==='TIU'?mTIU:mTKP;
     document.getElementById('evalListScoreSummary').innerHTML=`<div class="score-summary-row"><span class="score-pill ${kl}"><span class="ic-inline">${IMAGES['icon_'+kl+'m']}</span> ${sv}/${mv}</span></div>`;}
   else document.getElementById('evalListScoreSummary').innerHTML=`<div class="score-summary-row"><span class="score-pill twk"><span class="ic-inline">${IMAGES.icon_twkm}</span> ${sTWK}/${mTWK}</span><span class="score-pill tiu"><span class="ic-inline">${IMAGES.icon_tium}</span> ${sTIU}/${mTIU}</span><span class="score-pill tkp"><span class="ic-inline">${IMAGES.icon_tkpm}</span> ${sTKP}/${mTKP}</span><span class="score-pill total">✅ Total ${sTot}/${mTot}</span></div>`;
@@ -10072,7 +10080,7 @@ function resumeQuiz(){
   curQ=Math.min(Math.max(parseInt(r.cur)||0,0),qs.length-1);
   timeLeft=r.tl;
   document.getElementById('evaluasiPanel').style.display='none';document.getElementById('btnCloseEval').style.display='none';
-  document.getElementById('quizTitle').textContent=r.kat?`📖 ${r.kat} - Paket ${r.set}`:`📖 Latihan SKD Paket ${r.set}`;
+  document.getElementById('quizTitle').textContent=r.kat?`📖 ${judulKat_(r.kat,r.set)}`:`📖 Latihan SKD Paket ${r.set}`;
   goTo('quizPage');loadQuestion();updateGrid();
   const timerOn=getTimerEnabled();
   const td=document.getElementById('timerDisplay'),tb=document.getElementById('timerBadge');
@@ -10086,7 +10094,7 @@ function resumeQuiz(){
 async function maybeResumeQuiz_(setId,kat){
   const r=getQuizResume_();
   if(!r||r.set!==setId||(r.kat||null)!==(kat||null))return false;
-  const nama=kat?kat+' Paket '+setId:'Latihan Paket '+setId;
+  const nama=kat?judulKat_(kat,setId):'Latihan Paket '+setId;
   if(await appConfirm(nama+' belum selesai (terjawab '+r.done+' dari '+r.n+' soal).\n\nLanjutkan dari terakhir, atau mulai ulang dari awal?',{tone:'question',title:'Lanjutkan Latihan?',ok:'Lanjutkan',cancel:'Mulai Ulang'})){
     if(resumeQuiz())return true;
     return false;
@@ -10132,9 +10140,9 @@ async function startQuizKategori(setId,kat){
   originals=orig;
   questions=originals.map(q=>shuffleOpts(q));
   curQ=0;userAnswers=Array(questions.length).fill(null);userScores=Array(questions.length).fill(null);
-  timeLeft=getKatMinutes(kat)*60;   // waktu per kategori, bisa diatur di Pengaturan (default TWK 25 / TIU 40 / TKP 35 menit)
+  timeLeft=menitLatihan_(kat,setId)*60;   // waktu per kategori, bisa diatur di Pengaturan (default TWK 25 / TIU 40 / TKP 35 menit)
   document.getElementById('evaluasiPanel').style.display='none';document.getElementById('btnCloseEval').style.display='none';
-  document.getElementById('quizTitle').textContent=`📖 ${kat} - Paket ${setId}`;
+  document.getElementById('quizTitle').textContent=`📖 ${judulKat_(kat,setId)}`;
   goTo('quizPage');loadQuestion();updateGrid();
   const timerOn=getTimerEnabled();
   const td=document.getElementById('timerDisplay'),tb=document.getElementById('timerBadge');
@@ -10358,10 +10366,11 @@ function finishQuiz(){
   resultFromTO=!!toNo;
   const toKat=toNo?toKategori_(toNo):{twk:true,tiu:true,tkp:true};   // kategori yang ada di Try Out ini (Try Out khusus TIU dsb.)
   const toPartial=!!toNo&&!(toKat.twk&&toKat.tiu&&toKat.tkp);
-  const PG=toNo?Object.assign({},PASSING,(toDef_(toNo)||{}).passing||{}):PASSING;   // passing grade bisa diganti per Try Out (opsi "passing" di file soal)
+  const PG=toNo?Object.assign({},PASSING,(toDef_(toNo)||{}).passing||{}):Object.assign({},PASSING);   // passing grade bisa diganti per Try Out (opsi "passing" di file soal)
   const isReview=!!reviewMode;
   const isKat=!!katMode&&!wasSimulasi&&!isReview;
   const curKat=katMode;
+  if(isKat)PG[curKat.kat.toLowerCase()]=pgLatihan_(curKat.kat,curKat.id);
   const curReviewMode=reviewMode;
   if(!isReview&&!wasSimulasi)clearQuizResume_();
   let s;
@@ -10404,7 +10413,7 @@ function finishQuiz(){
   }
   scheduleProgressSync();
   const mTWK=s.mTWK||150,mTIU=s.mTIU||175,mTKP=s.mTKP||225,mTot=s.mTot||(mTWK+mTIU+mTKP);
-  document.getElementById('resultSubtitle').textContent=isReview?(curReviewMode==='wrong'?'🔁 Latihan Ulang - Soal Salah':'🔖 Latihan Ulang - Bookmark'):(wasSimulasi?(toNo?`⏰ Hasil ${toNama_(toNo)}`:'⏰ Hasil Try Out'):(isKat?`📝 ${curKat.kat} - Paket ${curKat.id}`:`📝 Latihan SKD Paket ${activeSet}`));
+  document.getElementById('resultSubtitle').textContent=isReview?(curReviewMode==='wrong'?'🔁 Latihan Ulang - Soal Salah':'🔖 Latihan Ulang - Bookmark'):(wasSimulasi?(toNo?`⏰ Hasil ${toNama_(toNo)}`:'⏰ Hasil Try Out'):(isKat?`📝 ${judulKat_(curKat.kat,curKat.id)}`:`📝 Latihan SKD Paket ${activeSet}`));
   document.getElementById('resTotalScore').textContent=s.total;
   document.getElementById('resPct').textContent=`dari ${mTot} poin (${s.persen}%)`;
   document.getElementById('scoreDetail').innerHTML=isKat?`<h3>📊 Detail Skor</h3><table class="result-table"><tr><td><span class="ic-inline">${IMAGES['icon_'+curKat.kat.toLowerCase()+'m']}${curKat.kat}</span></td><td><strong>${s[curKat.kat.toLowerCase()]}</strong> / ${s['m'+curKat.kat]}</td></tr></table>`:`<h3>📊 Detail Skor</h3><table class="result-table">${toKat.twk?`<tr><td><span class="ic-inline">${IMAGES.icon_twkm}TWK</span></td><td><strong>${s.twk}</strong> / ${mTWK}</td></tr>`:''}${toKat.tiu?`<tr><td><span class="ic-inline">${IMAGES.icon_tium}TIU</span></td><td><strong>${s.tiu}</strong> / ${mTIU}</td></tr>`:''}${toKat.tkp?`<tr><td><span class="ic-inline">${IMAGES.icon_tkpm}TKP</span></td><td><strong>${s.tkp}</strong> / ${mTKP}</td></tr>`:''}<tr><td><strong>✅ TOTAL</strong></td><td><strong>${s.total}</strong> / ${mTot}</td></tr></table>`;
@@ -10417,9 +10426,9 @@ function finishQuiz(){
     playSound('finish');
   } else if(isKat){
     const kl=curKat.kat.toLowerCase();
-    document.getElementById('pgGrid').innerHTML=`<div class="pg-card ${pass[kl]?'pass':'fail'}" style="grid-column:1/-1;"><span class="ic-inline">${IMAGES['icon_'+kl+'m']}${curKat.kat}</span><span class="pg-score">${s[kl]}/${PASSING[curKat.kat]}<strong>${pass[kl]?'✅ Lulus':'❌ Gagal'}</strong></span></div>`;
+    document.getElementById('pgGrid').innerHTML=`<div class="pg-card ${pass[kl]?'pass':'fail'}" style="grid-column:1/-1;"><span class="ic-inline">${IMAGES['icon_'+kl+'m']}${curKat.kat}</span><span class="pg-score">${s[kl]}/${PG[kl]}<strong>${pass[kl]?'✅ Lulus':'❌ Gagal'}</strong></span></div>`;
     bannerEl.className=`pass-banner ${pass.all?'pass':'fail'}`;
-    bannerEl.textContent=pass.all?`🎉 Bagus! Skor ${curKat.kat} sudah di atas passing grade (${PASSING[curKat.kat]}).`:`⚠️ Skor ${curKat.kat} belum mencapai passing grade (${PASSING[curKat.kat]}). Terus berlatih!`;
+    bannerEl.textContent=pass.all?`🎉 Bagus! Skor ${curKat.kat} sudah di atas passing grade (${PG[kl]}).`:`⚠️ Skor ${curKat.kat} belum mencapai passing grade (${PG[kl]}). Terus berlatih!`;
     playSound(pass.all?'finish':'wrong');
     setTimeout(()=>playSound(pass.all?'skor_lulus':'skor_gagal'),600);
   } else {
@@ -10435,7 +10444,7 @@ function finishQuiz(){
   try{
     const rb=document.getElementById('rkResBox');if(rb)rb.style.display='none';
     const tOn=getTimerEnabled();
-    if(isKat){const kl=curKat.kat.toLowerCase();const tot=getKatMinutes(curKat.kat)*60;rkTampilHasil_('rkResBox',{key:rkKeyPaket_(curKat.id,kl),skor:s[kl],max:s['m'+curKat.kat],waktu:tOn?Math.max(0,tot-timeLeft):999999,tb:0});}
+    if(isKat){const kl=curKat.kat.toLowerCase();const tot=menitLatihan_(curKat.kat,curKat.id)*60;rkTampilHasil_('rkResBox',{key:rkKeyPaket_(curKat.id,kl),skor:s[kl],max:s['m'+curKat.kat],waktu:tOn?Math.max(0,tot-timeLeft):999999,tb:0});}
     else if(toNo&&hasilTO){toTampilHasil_('rkResBox',hasilTO);}
     else if(!isReview&&!wasSimulasi){rkTampilHasil_('rkResBox',{key:rkKeyPaket_(activeSet),skor:s.total,max:s.mTot,twk:s.twk,tiu:s.tiu,tkp:s.tkp,waktu:tOn?Math.max(0,6000-timeLeft):999999,tb:0});}
   }catch(e){}
@@ -10446,7 +10455,7 @@ if(isReview){
   addNotif(curReviewMode==='wrong'?'🔁':'🔖', curReviewMode==='wrong'?'Latihan Ulang Selesai':'Review Bookmark Selesai',
     `Skor: ${s.total}/${s.mTot}${masteredCount>0?` · ${masteredCount} soal dikuasai`:''}`);
 } else if(isKat){
-  addNotif('📝', `${curKat.kat} Paket ${curKat.id} Selesai`, `Skor: ${s[curKat.kat.toLowerCase()]}/${s['m'+curKat.kat]}`);
+  addNotif('📝', `${judulKat_(curKat.kat,curKat.id)} Selesai`, `Skor: ${s[curKat.kat.toLowerCase()]}/${s['m'+curKat.kat]}`);
 } else if(!wasSimulasi){
   addNotif('📝', `Paket ${activeSet} Selesai`,
     `Skor: ${s.total}/${s.mTot} · TWK:${s.twk} TIU:${s.tiu} TKP:${s.tkp}`);
@@ -10644,6 +10653,7 @@ async function restoreProgress(){
   location.reload();
 }
 function resetAllProgress(){
+  (typeof LATIHAN_EXTRA!=='undefined'?LATIHAN_EXTRA:[]).forEach(x=>{localStorage.removeItem(`skorKat_${x.kat}_latihan${x.id}`);localStorage.removeItem(`evalData_kat_${x.kat}_${x.id}`);});
   for(let i=1;i<=JUMLAH_PAKET;i++){['bestScore','skorTWK','skorTIU','skorTKP'].forEach(k=>localStorage.removeItem(`${k}_latihan${i}`));localStorage.removeItem(`evalData_latihan${i}`);localStorage.removeItem(`paketUlangi_${i}`);localStorage.removeItem(`riwayat_latihan${i}`);['TWK','TIU','TKP'].forEach(k=>{localStorage.removeItem(`skorKat_${k}_latihan${i}`);localStorage.removeItem(`evalData_kat_${k}_${i}`);});}
   localStorage.removeItem('simulasi_last');localStorage.removeItem('simulasiCount');localStorage.removeItem('simulasiLulusBerturut');localStorage.removeItem('materiOpened');localStorage.removeItem('menuVisited');
   ['twk','tiu','tkp'].forEach(cat=>{[1,3,5,10].forEach(m=>localStorage.removeItem(`qcBest_${cat}_${m}m`));localStorage.removeItem(`qcTotalSesi_${cat}`);localStorage.removeItem(`qcStreakMax_${cat}`);localStorage.removeItem(`qcNoWrong_${cat}`);localStorage.removeItem(`qcAkurasi90_${cat}`);});
